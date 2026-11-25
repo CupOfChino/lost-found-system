@@ -1,0 +1,267 @@
+{
+  "roland:Vibrate": {
+    "NAME": "震颤",
+    "DESCRIPTIONS": [
+      "用于触发 #y心灵震颤 （ #y最多7层 ）"
+    ]
+  },
+
+  "roland:Blue": {
+    "NAME": "苍蓝残响",
+    "DESCRIPTIONS": [
+      "允许触发 #y心灵震颤 ",
+      " NL #y心灵震颤 ：",
+      " NL 对敌出牌前，#y能量 与目标的 #y震颤 层数相差至多 #b1 时触发。群体牌有任一目标符合即触发一次。该牌每次造成伤害 #b+2 。"
+    ]
+  },
+
+  "roland:ResonanceRegulation": {
+    "NAME": "共振调节",
+    "DESCRIPTIONS": [
+      " #y心灵震颤 触发条件的上下限 #y+1 "
+      ]
+  },
+
+  "roland:DissonantHarmony": {
+    "NAME": "不谐和音",
+    "DESCRIPTIONS": [
+      " 触发 #y心灵震颤 时，获得 #b",
+      " 点格挡 "
+    ]
+  },
+
+  "roland:EnergyPower": {
+    "NAME": "能量共振",
+    "DESCRIPTIONS": [
+      " 目标 #y震颤 层数大于等于 #y4 即可触发 #y心灵震颤 "
+    ]
+  },
+
+  "roland:BandInChiefSelf": {
+    "NAME": "乐团总指挥",
+    "DESCRIPTIONS": [
+      " #y心灵震颤 触发时，额外获得 #b",
+      " 点格挡 "
+    ]
+  },
+
+  "roland:BandInChiefOther": {
+    "NAME": "乐团总指挥",
+    "DESCRIPTIONS": [
+      " 打出 #y残响乐团 卡牌时，抽 #b",
+      " 张牌 "
+    ]
+  },
+
+  "roland:Fabric": {
+    "NAME": "沃诺面料",
+    "DESCRIPTIONS": [
+      " 可以消耗 #b",
+      " 点来减少 #b",
+      " 点受到的生命值损伤。"
+    ]
+  },
+
+  "roland:LingeringSounds": {
+    "NAME": "绕梁余音",
+    "DESCRIPTIONS": [
+      " 下 #b",
+      " 次 #y心灵震颤 可以无条件触发 "
+    ]
+  },
+
+  "roland:Contracts_Strength": {
+    "NAME": "力量合同",
+    "DESCRIPTIONS": [
+      " 获得2点敏捷；每回合开始，获得4点临时力量 ",
+      " 受到的所有伤害+4点 "
+    ]
+  },
+
+  "roland:DamageTrackerPower": {
+    "NAME": "力量合同·计数",
+    "DESCRIPTIONS": [
+      " 受到伤害时，使伤害来源的力量合同计数器增加 "
+    ]
+  },
+
+  "roland:ContractBright": {
+    "NAME": "光明合同",
+    "DESCRIPTIONS": [
+      " 回合开始时将你的能量翻倍；",
+      " 回合结束时失去((剩余能量*5)的生命值) #b",
+      " 点生命值 "
+    ]
+  },
+
+  "roland:ContractSpeed": {
+    "NAME": "神速合同",
+    "DESCRIPTIONS": [
+      " 回合开始时额外抽取3张卡牌； ",
+      " 回合内你不能再抽牌 "
+    ]
+  },
+
+  "roland:ContractAmplification": {
+    "NAME": "增幅合同",
+    "DESCRIPTIONS": [
+      " 本回合打出费用为 #b",
+      " 的牌将额外打出一次；费用不为 #b",
+      " 的牌使用时有50%的概率失去6点生命 "
+    ]
+  },
+
+  "roland:ContractFree": {
+    "NAME": "自由合同",
+    "DESCRIPTIONS": [
+      " 本回合所以费用为 #b",
+      " 的牌费用将被设置为0费； ",
+      " 使用非0费的卡牌将失去6点生命 "
+    ]
+  },
+
+  "roland:ScorchingShield": {
+    "NAME": "凤翎之盾",
+    "DESCRIPTIONS": [
+      " 被攻击时，对攻击者施加 #b",
+      " 层 #y烧伤 ;",
+      " 回合结束时，获得 ",
+      " 点 #y格挡 "
+    ]
+  },
+
+  "roland:ThoughtGears": {
+    "NAME": "思想齿轮",
+    "DESCRIPTIONS": [
+      " 造成的攻击伤害提高 #b",
+      " %；受到的伤害降低 #b",
+      "%"
+    ]
+  },
+
+  "roland:Ingredients": {
+    "NAME": "食材",
+    "DESCRIPTIONS": [
+      " 受到的伤害提升 #b",
+      " 点（最高3层） ",
+      "；被 *开饭 击杀时，击杀者将获得 #b",
+      " 点最大生命值上限 "
+    ]
+  },
+
+  "roland:hohei": {
+    "NAME": "吼嘿",
+    "DESCRIPTIONS": [
+      " 下回合开始 #y会 对所有敌人施加1层 虚弱 ",
+      " 下回合开始 #y不会 对所有敌人施加1层 虚弱  "
+    ]
+  },
+
+  "roland:wawu": {
+    "NAME": "汪呜",
+    "DESCRIPTIONS": [
+      " 下回合开始 #y会 对所有敌人施加1层 易伤 ",
+      " 下回合开始 #y不会 对所有敌人施加1层 易伤  "
+    ]
+  },
+
+  "roland:guou": {
+    "NAME": "咕哦",
+    "DESCRIPTIONS": [
+      " 下回合开始 #y会 获得2点临时力量 ",
+      " 下回合开始 #y不会 获得2点临时力量  "
+    ]
+  },
+
+  "roland:BeTempted": {
+    "NAME": "被迷惑",
+    "DESCRIPTIONS": [
+      " 攻击 #y迷惑者 时伤害变成0 "
+    ]
+  },
+
+  "roland:Tempted": {
+    "NAME": "迷惑者",
+    "DESCRIPTIONS": [
+      " 被拥有 #y迷惑 的单位时攻击时，会将伤害转移给其他单位 "
+    ]
+  },
+
+  "roland:GolemLine": {
+    "NAME": "傀儡线",
+    "DESCRIPTIONS": [
+      " 层数大于等于5时，每回合将受到300点伤害 "
+    ]
+  },
+
+  "roland:WolfTime": {
+    "NAME": "狼之时刻",
+    "DESCRIPTIONS": [
+      " 计数能被3整除时，将一张 #y超速进击 加入手牌；",
+      " 计数达到10时，消耗所有的计数将一张 #y痛殴 加入手牌。 "
+    ]
+  },
+
+  "roland:ThirstBlood": {
+    "NAME": "渴血症",
+    "DESCRIPTIONS": [
+      " 造成伤害时，恢复1点生命； #y每回合根据上回合恢复的生命 ，获得额外效果。 ",
+      " #y回合开始时， #g获得 1点 #y力量 ",
+      " #y回合开始时， #r失去 1点 #y力量 ",
+      " #y无额外效果 "
+    ]
+  },
+
+  "roland:Blood": {
+    "NAME": "鲜血",
+    "DESCRIPTIONS": [
+      " 拥有的血液资源；部分卡牌需要消耗的资源 "
+    ]
+  },
+
+  "roland:LoudSounds": {
+    "NAME": "喧闹之声",
+    "DESCRIPTIONS": [
+      " 回合开始，50%使目标失去力量/自身获得力量 #b",
+      " 点 "
+    ]
+  },
+
+  "roland:Mathematician": {
+    "NAME": "带数学家",
+    "DESCRIPTIONS": [
+      " #y心灵震颤 条件改变为： ",
+      " 使用卡牌后的剩余费用与目标 #y震颤 层数相差不大于1，触发 #y心灵震颤 ",
+      " ；回合开始时，如果敌人 #y震颤 层数 #y少于 自身能量，那么使敌人的 #震颤 层数+1；",
+      "如果敌人 #y震颤 层数 #y高于 自身能量，那么使敌人的 #y震颤 层数-1"
+    ]
+  },
+
+  "roland:PsionicResonance": {
+    "NAME": "灵能共鸣",
+    "DESCRIPTIONS": [
+      " #y心灵震颤 触发时，将视为额外触发了 #y",
+      " 次；每触发一次 #y心灵震颤 将对所有敌人造成1点伤害。 "
+    ]
+  },
+
+  "roland:Perpetual_motion": {
+    "NAME": "永动",
+    "DESCRIPTIONS": [
+      " 使用卡牌时，每消耗一点能量，就获得 #y",
+      " 层 #y思想齿轮 。 "
+    ]
+  },
+
+  "roland:Burning_Heart": {
+    "NAME": "燃烧之心",
+    "DESCRIPTIONS": [
+      "受到的烧伤伤害降低 #b",
+      " 点。对敌人施加烧伤时，自身获得 #b",
+      " 层烧伤。自身每层烧伤使输出提高 #b",
+      "%。"
+]
+  }
+
+
+}

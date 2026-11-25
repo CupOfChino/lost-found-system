@@ -1,0 +1,64 @@
+# 模组协作索引
+
+本工程是《杀戮尖塔》一代的《废墟图书馆》双角色模组，角色为罗兰与阿尔加利亚。模组 ID 是 `roland`。首次接手可先看[模组体检与卡组构筑](模组体检与卡组构筑.md)，其中有旧版问题的复现条件和本地修复记录、旧战绩样本和各流派的抓牌思路。
+
+## 项目入口
+
+| 要查什么 | 从哪里开始 |
+| --- | --- |
+| 实际注册了哪些角色、牌、遗物、语言和音效 | [RolandMod.java](src/main/java/demoMod/RolandMod.java)。选项牌也在注册表中，普通战斗奖励池要再看卡牌颜色与稀有度。 |
+| 初始牌组和遗物 | [罗兰](src/main/java/characters/Roland.java)、[阿尔加利亚](src/main/java/characters/Algaria.java) 的 `getStartingDeck` 和 `getStartingRelics`。 |
+| 单卡如何结算 | [卡牌](src/main/java/cards)下分罗兰、`Algaria` 和 `optionCards`。从实际调用的 `use` 追到 [actions](src/main/java/actions)、[powers](src/main/java/powers) 和 [relics](src/main/java/relics)。`addToBot` 会排队，同一个 `use` 中紧接着读取层数会拿到动作执行前的值。 |
+| 跨卡计数、场景、特效 | [patches](src/main/java/patches)、[scene](src/main/java/scene)、[vfx](src/main/java/vfx)。震颤判定在 [BlueResonance](src/main/java/patches/BlueResonance.java)，按场累计次数在 [BattleState](src/main/java/patches/BattleState.java)。 |
+| 玩家看到的文本和素材 | [localization](src/main/resources/localization) 包含中文、英文和作者的 [rizhi](src/main/resources/localization/rizhi)。运行时使用 [resources](src/main/resources) 下的素材，另有原始素材目录 `D:\HuaweiMoveData\Users\huawei\Desktop\做mod图片素材`。 |
+
+## 心灵震颤与烧伤
+
+- 用户确认，打给自身和没有目标的牌不触发心灵震颤，也不消耗「绕梁残音」。单体牌检查选定的活敌，群体牌任一活敌满足即判定成功一次。多段攻击的每一击能获得加伤。
+- [出牌补丁](src/main/java/patches/BlueResonancePatch.java)在标准 `AbstractPlayer.useCard` 中包住实际的 `card.use`。这里已经取得目标和打牌前的能量。无论牌色，普通卡牌自动参与。只有需要额外效果的牌才在自己的 `use` 中读取 `BlueResonance.triggered(this)`。例如「苍蓝轨迹」在牌内只写专属的 +8，通用 +2 由敌方伤害结算统一处理。
+- 延迟动作保留这次出牌的来源，命中时与 StSLib 的伤害来源核对。这样一次群攻只加一次计数，多段伤害逐段吃加成，格挡和无实体均能正常生效。「蓝色音律」用 `GrantsBlueResonance` 标签标明本牌可开启机制。
+- 用户确认，[烧伤](src/main/java/powers/Fire.java)在**持有者回合结束**时结算。怪物和玩家共用引擎的 `atEndOfTurn(boolean)`；层数伤害和衰减提示与结算共用计算方法。
+
+## 工坊反馈修复（本地 1.2.4）
+
+- [工坊反馈汇总](模组体检与卡组构筑.md)保留每项原帖及修复前的复现条件。「共鸣之镰」只取得本场累计加伤，自身不触发或消耗残音；类似例外使用卡牌标签 `CannotTriggerBlueResonance`。
+- 用户确认烧伤的每层 1% 加伤只来自持有者的「燃烧之心」。「复仇」固定为 1.5 倍，打第二张不会继续增加。罗兰「追忆·漆黑噤默」的中英文牌面均指定同名卡共享成长。
+- 与蕾忍同开时，通用包名曾让两个模组争用同一个 Java 类。角色、卡色和图鉴枚举的声明位于 [roland/patches](src/main/java/roland/patches)。保存用的枚举值沿用原名。清理旧的编译输出后再打包，避免把旧声明也塞进 JAR。
+- 「带数学家」在游戏的回合能量回复回调取值。「魔法·进攻」和「轮盘重工」读本次命中实际造成的伤害。背景演出画在当前房间原背景上，原章节场景继续负责后续房间。
+
+## 战斗提示与动作演出（本地 1.2.5）
+
+- **手牌判定**由 [CombatCuePatches](src/main/java/patches/CombatCuePatches.java) 复用实际的震颤和九页记录。瞄准单体时取瞄准的敌人，未瞄准时遍历活敌。费用不足、自身牌和无目标牌不亮。读提示不会消耗残音或计数。九种书页按本轮是否记录显示费用球下方的交叉双剑。图案使用原计数器的剑，整体 70 × 67，与费用球等大。九页清零后重新显示。
+- **卡面和角色**由 [CombatCueRenderer](src/main/java/vfx/CombatCueRenderer.java) 按卡牌局部坐标绘制，卡片倾斜、放大时特效跟随。卡后是轮廓，卡前是墨浪、音符和三线谱。Furioso 在手时罗兰出现聚拢黑烟，手套每第三张攻击另播短暂银光。
+- **动作与来源**以用户指定的本地视频和打点优先，其次看工程原有透明小人。两段视频位于 `D:\HuaweiMoveData\Users\huawei\Desktop\做mod图片素材`。[Furioso 时间轴及姿势图集](src/main/resources/img/effects_Roland/Furioso) 对应大招视频 16.00–25.72 秒；[FuriosoSequence](src/main/java/vfx/FuriosoSequence.java) 管理播放和收刀，[FuriosoStrokes](src/main/java/vfx/FuriosoStrokes.java) 补武器轨迹和命中光。隐藏只依赖当前动作、人物和战斗，提前移除动作即可恢复。新提议的三费按序重放九页仍在讨论。
+- **生死界限**使用同目录绿幕原片。去绿后的 [72 帧图集](src/main/resources/img/effects_Roland/DeathLimit) 按 20 FPS 播放；[追忆·し协会](src/main/java/cards/MemoryDeath_Roland.java) 只有掷到 444 分支才播放，约 1.67 秒横斩时结算命中。持有「生死界限」时 44 点的概率从 25% 升为 92%，444 点始终为 4%。
+- **墨工坊次元斩**由 [MoAttackEffect](src/main/java/vfx/MoAttackEffect.java) 在命中前聚线，0.34 秒时采样敌人附近当帧的战场，把人物和背景沿同一组切面错开，0.90 秒结束。伤害动作紧随前摇，技能接牌的回费和抽牌按原顺序结算。检查渲染时要带敌人和背景，空白画布只能检验斩线。
+- **本地编辑器**从 [打开特效编辑器.cmd](tools/打开特效编辑器.cmd) 启动，可暂停、逐帧和调节强度。卡面是 Canvas 预览，最终混色与遮挡以游戏的 SpriteBatch 渲染为准。编辑器和游戏使用[同一份参数](src/main/resources/effects/combat-cues.properties)，保存后重新打包并启动游戏才会载入。Furioso 的姿势和分镜读取游戏资源中的同一份时间轴。
+
+## 1.2.6 · 角色与武器演出
+
+- **面具**由 [Roland](src/main/java/characters/Roland.java) 管理。开局露脸，第九种书页集齐时立即戴上，满手时也生效。按作者确认，就绪或使用「认知阻碍面具」技能牌都记到本场结束。面具遗物单独按持有状态判断。准备黑烟仍跟随手中的 Furioso。
+- **Furioso** 使用 [时间轴、蒙面姿势及独立墨迹](src/main/resources/img/effects_Roland/Furioso)。1.2.6 常速 4.55 秒，快速 2.275 秒；最后一斩结束即交还战斗人物。改姿势时对照脚点，改方向时对照原图坐标的 `outerPivots` 和 `reveals`。同一挥刀的连续位移共享展开进度。[揭示着色器](src/main/resources/effects/furioso-reveal.frag) 沿突刺方向、挥刀弧或交叉斩交点显出原本墨迹；用同一张技能原画的墨迹逐笔拓宽至约两倍厚，拓边预留白由 `edgePad` 对齐，旋转和翻面时均紧贴原刃。三枪共用[逻辑工作室命中图](src/main/java/vfx/LuoJiAttackEffect.java)。
+- **战斗人物**由 [BattlePortraitMotion](src/main/java/vfx/BattlePortraitMotion.java) 绘制。先按足底对齐再做呼吸和受击后仰，碰撞框独立。实际掉血换受击姿势，完全格挡只轻退，自付生命不触发。作者选定阿尔加利亚以「默认 SD」垂镰待机，受击使用「受击 SD」。两张图按脚底对齐、朝向敌人。
+- **素材出处及维护顺序**：优先使用作者的 `D:\HuaweiMoveData\Users\huawei\Desktop\做mod图片素材`。苍蓝取自其中的 `blue` 素材，罗兰沿用工程站姿和 `新建文件夹/images` 中的旧 PSD 特效。缺失的蒙面/露脸和受击分层取自本机 Project Moon《废墟图书馆》`LibraryOfRuina_Data/StreamingAssets/AssetBundles/char/char_685.pres`（蒙面）与 `char_421.pres`（露脸）。随包出处见 [美术素材说明](src/main/resources/effects/ART-CREDITS.txt)。
+
+## 1.2.7 · Furioso 的突刺与下砸
+
+- [时间轴](src/main/resources/img/effects_Roland/Furioso/timeline.json) 全段常速 3.80 秒，快速 1.90 秒。琅琊两刺分别从 0.440、0.585 秒起，轮盘重工从 2.12 秒抬刀，约 2.30 秒触地。其他挥斩的刃痕在该笔前 28% 的时间内展开。
+- 琅琊沿原枪锋拉出银芯，再依次放出侧锋和余墨。轮盘绕脚点蓄力下挥，触地才绘制贴地冲击和飞屑。[游戏演出](src/main/java/vfx/FuriosoSequence.java) 与[编辑器分镜](tools/vfx-editor/furioso.mjs) 共读两张图集。每条专用动作的 `foot` 记录时间、前移、抬高和仰角，`contactX` 对齐目标，帧偏移从原姿势格左上角量起。左右翻转时武器、动作和落点一起翻转。
+- 调节武器外观时，先对照素材目录的罗兰原片，再看《人格解体》`mods/boss战 瓦伦希娜/招式演出分段.md` 中「尖端打击」的长短双刺时序。重建脚本位于 `D:\codexmcp\slay_furioso_weapon_frames.py`，接受 Furioso 源素材目录与 D 盘临时输出目录两个参数。编辑器能按 120 FPS 选帧，普通速度录像在素材目录的 `预览/slaySpireMod-1.2.7`。
+
+## 1.2.8 · Furioso 收刀与墨工坊
+
+- 作者指定连段特效在收招帧直接撤掉。普通挥斩的笔触沿原方向展开，开场枪火、琅琊的两道刺和轮盘的地墨均保留出手动作。收尾分别由着色器的笔段时长、枪火时长和专用图集的首张空帧控制。
+- 用素材目录 `新建文件夹/images/Mo1.png` 对照确认，墨工坊是时间轴从零计的姿势 4。两次拔刀分别覆盖 0.88–1.07 秒和 2.72–3.05 秒，2.87 秒仅位移，同一道切口持续至收刀。后续更换图集时以 `mookPose` 标记姿势，隐藏该姿势的旧圆环。
+- 连段和单独出牌共用 [MoAttackEffect](src/main/java/vfx/MoAttackEffect.java) 对敌人与背景的实时切片。连段只按笔段进度绘制，完整裂隙保持到切镜；单独出牌按原 0.90 秒播放。录制本地游戏渲染时，目标与背景都应在调用前画到舞台上。最新常速录像位于素材目录 `预览/slaySpireMod-1.2.8`。
+
+## 发布与核对顺序
+
+1. 问某个现象是否出现在玩家机器上，先确认加载的 JAR，再比对同名类、资源和日志。修复前本机盘点时，[清单](src/main/resources/ModTheSpire.json)和两个安装包均标 1.2.2，但 `E:\SteamLibrary\steamapps\common\SlayTheSpire\mods\slaySpireMod.jar` 与 `E:\SteamLibrary\steamapps\workshop\content\646570\3476371730\Roland.jar` 的内容有差异。游戏目录下 `sendToDevs\logs` 有历史日志，`runs\Roland_CLASS`、`runs\Algaria_CLASS` 有旧战绩。
+2. 问**现有工程的行为**，从注册表、可达的代码和本机游戏依赖核对。问**原设计**，先看用户确认的规则，再对照中英文牌面和调整日志。例如日志把「破甲弹改为衍生牌」列在“想法”下，当前仍注册为可获取的罕见牌。
+3. [pom.xml](pom.xml) 依赖本地 Steam 的游戏本体、BaseMod、ModTheSpire、StSLib、ActLikeIt。Maven 的 `package` 阶段会复制 JAR 到游戏的 `mods`。只检查编译时可用 JDK 的 `javac --release 8 -encoding UTF-8`，把这五个 JAR 放入类路径，输出放在下条所列的 D 盘临时目录。
+4. 本项目的临时文件统一放在 `D:\HuaweiMoveData\Users\huawei\Desktop\做mod图片素材\temp`，每次任务单建子目录。修改前的临时备份、编译中间文件和后台测试副本都放在这里，验证通过后清理本次文件。涉及玩法时分别记录编译结果、隔离逻辑测试和实际游戏表现。
+
+本地 1.2.3 的回退文件位于[修复前源码压缩包](备份/1.2.2-修复前源码.zip)。旧本地游戏 JAR 在游戏目录的 `Roland/content/Roland.jar` 有一份已核对哈希的相同副本。

@@ -1,0 +1,263 @@
+{
+  "roland:Vibrate": {
+    "NAME": "Vibration",
+    "DESCRIPTIONS": [
+      "Used to trigger #yResonance (#ymax 7 stacks)"
+    ]
+  },
+
+  "roland:Blue": {
+    "NAME": "Azure Echo",
+    "DESCRIPTIONS": [
+      "Allows triggering #yResonance",
+      " NL #yResonance:",
+      " NL When you play a card targeting enemies, trigger once if any target’s #yTremor is within #b1 of your pre-play #yEnergy. Each hit of that card deals #b2 additional damage."
+    ]
+  },
+
+  "roland:ResonanceRegulation": {
+    "NAME": "Resonance Regulation",
+    "DESCRIPTIONS": [
+      "#yResonance trigger condition range #y+1"
+    ]
+  },
+
+  "roland:DissonantHarmony": {
+    "NAME": "Dissonant Harmony",
+    "DESCRIPTIONS": [
+      "When #yResonance is triggered, gain #b",
+      " block points"
+    ]
+  },
+
+  "roland:EnergyPower": {
+    "NAME": "Energy Resonance",
+    "DESCRIPTIONS": [
+      "If the target's #yVibration stacks are greater than or equal to #y4, trigger #yResonance"
+    ]
+  },
+
+  "roland:BandInChiefSelf": {
+    "NAME": "Conductor of the Ensemble",
+    "DESCRIPTIONS": [
+      "When #yResonance is triggered, additionally gain #b",
+      " block points"
+    ]
+  },
+
+  "roland:BandInChiefOther": {
+    "NAME": "Conductor of the Ensemble",
+    "DESCRIPTIONS": [
+      "When playing an #yEcho #yEnsemble card, draw #b",
+      " cards"
+    ]
+  },
+
+  "roland:Fabric": {
+    "NAME": "Vono Fabric",
+    "DESCRIPTIONS": [
+      "Can consume #b",
+      " points to reduce #b",
+      " points of damage taken"
+    ]
+  },
+
+  "roland:LingeringSounds": {
+    "NAME": "Residual Echoes",
+    "DESCRIPTIONS": [
+      "The next #b",
+      " #yMental Tremor can be triggered unconditionally"
+    ]
+  },
+
+  "roland:Contracts_Strength": {
+    "NAME": "Strength Contract",
+    "DESCRIPTIONS": [
+      "Gain 2 Dexterity; at the start of each turn, gain 4 temporary Strength",
+      "Take +4 damage from all sources"
+    ]
+  },
+
+  "roland:DamageTrackerPower": {
+    "NAME": "Contract Tracker Power",
+    "DESCRIPTIONS": [
+      "When taking damage, increase the counter on the source's contract"
+    ]
+  },
+
+  "roland:ContractBright": {
+    "NAME": "Bright Contract",
+    "DESCRIPTIONS": [
+      "At the start of your turn, double your Energy; at the end of your turn, lose ((remaining Energy * 5) health) #b",
+      " health points"
+    ]
+  },
+
+  "roland:ContractSpeed": {
+    "NAME": "Swift Contract",
+    "DESCRIPTIONS": [
+      "At the start of your turn, draw 3 additional cards;",
+      "You cannot draw cards for the rest of this turn"
+    ]
+  },
+
+  "roland:ContractAmplification": {
+    "NAME": "Amplifying Contract",
+    "DESCRIPTIONS": [
+      "This turn, playing cards with cost #b",
+      " will play them again; playing cards that do not cost #b",
+      " has a 50% chance to lose 6 health"
+    ]
+  },
+
+  "roland:ContractFree": {
+    "NAME": "Freedom Contract",
+    "DESCRIPTIONS": [
+      "This turn, set the cost of all cards costing #b",
+      " to 0; ",
+      " playing non-0-cost cards will lose 6 health "
+    ]
+  },
+
+  "roland:ScorchingShield": {
+    "NAME": "Phoenix Feather Shield",
+    "DESCRIPTIONS": [
+      "When attacked, apply #b",
+      " stacks of #yBurn to the attacker ;",
+      " At end of turn, gain ",
+      " #yBlock "
+    ]
+  },
+
+  "roland:ThoughtGears": {
+    "NAME": "Thought Gears",
+    "DESCRIPTIONS": [
+      "Increase attack damage by #b",
+      "%; reduce incoming damage by #b",
+      "%"
+    ]
+  },
+
+  "roland:Ingredients": {
+    "NAME": "Ingredients",
+    "DESCRIPTIONS": [
+      "Increase damage taken by #b",
+      " (up to 3 stacks)",
+      "; when killed by *Dinner Time, the killer gains #b",
+      " max health"
+    ]
+  },
+
+  "roland:hohei": {
+    "NAME": "Houhei",
+    "DESCRIPTIONS": [
+      "At the start of next turn, apply 1 Weak to all enemies",
+      "At the start of next turn, will NOT apply 1 Weak to all enemies"
+    ]
+  },
+
+  "roland:wawu": {
+    "NAME": "Wangwu",
+    "DESCRIPTIONS": [
+      "At the start of next turn, apply 1 Vulnerable to all enemies",
+      "At the start of next turn, will NOT apply 1 Vulnerable to all enemies"
+    ]
+  },
+
+  "roland:guou": {
+    "NAME": "Guou",
+    "DESCRIPTIONS": [
+      "At the start of next turn, gain 2 temporary Strength",
+      "At the start of next turn, will NOT gain 2 temporary Strength"
+    ]
+  },
+
+  "roland:BeTempted": {
+    "NAME": "Bewitched",
+    "DESCRIPTIONS": [
+      "Attacks against #yBewitcher deal 0 damage"
+    ]
+  },
+
+  "roland:Tempted": {
+    "NAME": "Bewitcher",
+    "DESCRIPTIONS": [
+      "When attacked by units with #yBewitch, redirect the damage to other units"
+    ]
+  },
+
+  "roland:GolemLine": {
+    "NAME": "Puppet Strings",
+    "DESCRIPTIONS": [
+      "When stack count is greater than or equal to 5, take 300 damage per turn"
+    ]
+  },
+
+  "roland:WolfTime": {
+    "NAME": "Wolf Hour",
+    "DESCRIPTIONS": [
+      "When the count is divisible by 3, add a #yHyper #yStrike to your hand;",
+      "When the count reaches 10, consume all counts to add a #yPummel to your hand."
+    ]
+  },
+
+  "roland:ThirstBlood": {
+    "NAME": "Bloodthirst",
+    "DESCRIPTIONS": [
+      "When dealing damage, heal 1 health; #yeach turn based on last turn's healing, gain additional effects.",
+      "#yAt #ythe #ystart #yof #yturn, #ggain #g1 #yStrength",
+      "#yAt #ythe #ystart #yof #yturn, #rlose #r1 #yStrength",
+      "#yNo #yadditional #yeffect"
+    ]
+  },
+
+  "roland:Blood": {
+    "NAME": "Blood",
+    "DESCRIPTIONS": [
+      "Resource representing blood; some cards require this resource"
+    ]
+  },
+
+  "roland:LoudSounds": {
+    "NAME": "Loud Sounds",
+    "DESCRIPTIONS": [
+      "At the start of turn, there's a 50% chance to either lose or gain #b",
+      " Strength points"
+    ]
+  },
+
+  "roland:Mathematician": {
+    "NAME": "Mathematician",
+    "DESCRIPTIONS": [
+      "#yMental Tremor condition changes to:",
+      "After using a card, if the difference between remaining cost and target's #yVibration stacks is no more than 1, trigger #yResonance",
+      "; at the start of turn, if enemy's #yVibration stacks are #yless than own Energy, increase enemy's #yVibration stacks by 1;",
+      "if enemy's #yVibration stacks are #yhigher than own Energy, decrease enemy's #yVibration stacks by 1"
+    ]
+  },
+
+  "roland:PsionicResonance": {
+    "NAME": "Psionic Resonance",
+    "DESCRIPTIONS": [
+      "If #yResonance triggers, It will be considered as having been triggered #r",
+      " times #yextra;If #yResonance triggers, deal 1 damage to all enemies."
+    ]
+  },
+
+  "roland:Perpetual_motion": {
+    "NAME": "Perpetual Motion",
+    "DESCRIPTIONS": [
+      " When using a card, gain #y ",
+      " #yThoughtGears per Energy spent "
+    ]
+  },
+  "roland:Burning_Heart": {
+    "NAME": "Burning Heart",
+    "DESCRIPTIONS": [
+      "Reduce Burn damage taken by #b",
+      " . When you apply Burn to an enemy, gain #b",
+      " Burn. Each stack of Burn on you increases damage dealt by #b",
+      "%."
+]
+  }
+}

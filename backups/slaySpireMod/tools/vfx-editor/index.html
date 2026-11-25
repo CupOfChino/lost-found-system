@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>战斗特效编辑器</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><h1><span class="sigil" aria-hidden="true">✦</span> 战斗特效编辑器</h1><div class="commands"><button id="reload">重新读取</button><button class="primary" id="save" disabled>保存游戏参数</button></div></header>
+<main>
+<nav aria-label="战斗演出"><h2>演出</h2><div id="cue-list"></div></nav>
+<section class="stage"><div class="heading"><div><p id="actor"></p><h2 id="title">未使用书页</h2></div><button id="capture">导出此帧 PNG</button></div>
+<div class="viewport"><canvas width="960" height="540" aria-label="战斗特效预览"></canvas></div>
+<div class="transport">
+<div class="row"><button id="play" class="primary" aria-keyshortcuts="Space">暂停</button><button id="prev" title="上一帧（左方向键）" aria-label="上一帧">◀</button><button id="next" title="下一帧（右方向键）" aria-label="下一帧">▶</button><output id="position">0 / 0</output><label class="speed">速度 <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select> ×</label></div>
+<input id="timeline" type="range" min="0" max="239" value="0" step="1" aria-label="时间轴帧数"><div class="timeinfo"><span id="time"></span><span id="fps"></span></div></div>
+<p class="footnote" id="preview-note"></p></section>
+<aside><h2 id="control-title">参数</h2><div id="controls"></div>
+<label id="beat-label" hidden>跳至分镜<select id="beat"></select></label>
+<h2 class="subheading">预览设置</h2><label id="card-label">卡牌<select id="card"></select></label><label>背景<select id="background"><option value="scene">战斗场景</option><option value="light">浅灰</option><option value="dark">深灰</option></select></label>
+<button id="reset">重置本项参数</button><p class="note" role="status" id="status" aria-live="polite">正在加载游戏资源…</p></aside>
+</main><script type="module" src="/app.mjs"></script></body></html>

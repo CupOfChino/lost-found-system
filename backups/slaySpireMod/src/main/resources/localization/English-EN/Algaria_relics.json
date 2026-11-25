@@ -1,0 +1,51 @@
+{
+  "Headdress": {
+    "NAME": "Headgear",
+    "FLAVOR": "It is said that the headgear from Argalia can resonate with the sound of the scythe",
+    "DESCRIPTIONS": [
+      "Allows triggering #yMental_Tremor",
+      "; Gain [E] at the start of combat"
+    ]
+  },
+
+  "Chef_Front": {
+    "NAME": "Mask of the Eight Great Chefs",
+    "FLAVOR": "With this mask on, you are the genuine Eight Great Chefs!",
+    "DESCRIPTIONS": [
+      "Gain #y6 Max HP upon pickup. ",
+      "At the start of each turn, deal 1 damage to ALL enemies x times (x equals the number of enemies); ",
+      "If this damage #ykills an enemy, gain 4 Max HP."
+    ]
+  },
+
+  "Puppeteer_Front": {
+    "NAME": "Mask of the Puppeteer",
+    "FLAVOR": "Strings wrap tightly around you, protecting you from fatal blows, though they might be a bit too tight...",
+    "DESCRIPTIONS": [
+      "Limited to 2 uses per combat, when receiving a #yfatal blow , negate that damage and #yrecover 10% of your Max HP; ",
+      "; Upon triggering, gain 3 stacks of #yPuppet Strings."
+    ]
+  },
+
+  "BloodNight_Front": {
+    "NAME": "Blood Demon Mask",
+    "FLAVOR": "You feel extremely thirsty...",
+    "DESCRIPTIONS": [
+      " At the start of combat, deal 4 damage to ALL enemies; #yunblocked damage amount will be converted to #gHP "
+    ]
+  },
+  "Bremen_Front": {
+    "NAME": "Bremen Mask",
+    "FLAVOR": "Guou! Wangwu! Houhei!",
+    "DESCRIPTIONS": [
+      " At the start of combat, randomly gain the abilities of #yGuou, #yHouhei, or #yWangwu "
+    ]
+  },
+  "GearGod_Front": {
+    "NAME": "Aileen's Mask",
+    "FLAVOR": "You feel your mind becoming clearer!",
+    "DESCRIPTIONS": [
+      " At the start of combat, gain 10 stacks of #yThoughtGears "
+    ]
+  }
+}

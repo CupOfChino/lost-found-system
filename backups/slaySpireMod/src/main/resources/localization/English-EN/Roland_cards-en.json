@@ -1,0 +1,417 @@
+{
+  "Strike_Roland": {
+    "NAME": "Strike",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+
+  "Defend_Roland": {
+    "NAME": "Defend",
+    "DESCRIPTION": "Gain !B! Block ."
+  },
+
+  "Durandal_Roland": {
+    "NAME": "Durandal",
+    "DESCRIPTION": " Deal !D! damage twice. NL Gain !M! stacks of roland:durandal for each hit of this card. "
+  },
+
+  "Assault_Roland": {
+    "NAME": "Assault",
+    "DESCRIPTION": " Deal !D! Damage. NL Apply 1 Vulnerable and Weak to the enemy. NL Apply 1 Vulnerable to yourself. NL Gain 4 stacks of roland:durandal. "
+  },
+
+  "OldMan_Roland": {
+    "NAME": "Old Boys Workshop",
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL Gain !B! Block. NL Draw 1 cards and gain [E] . NL Consume 4 roland:durandal to draw !M! card.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL Gain !B! Block. NL Draw 1 cards and gain [E] . NL Consume 4 roland:durandal to draw !M! card."
+  },
+
+  "Mo_Roland": {
+    "NAME": "Mook Workshop",
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage NL If the last card played was a Skill , restore [E] [E] and draw 1 card. NL Consume 2 roland:durandal to gain 5 roland:counterattack. ",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage NL If the last card played was a Skill , restore [E] [E] [E] and draw 1 card. NL Consume 2 roland:durandal gain 5 roland:counterattack. "
+  },
+
+  "LangYa_Roland": {
+    "NAME": "Ranga Workshop",
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! Damage !M! times. NL Consume 3 roland:durandal to increase the damage by !M! ",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! Damage !M! times. NL Consume 3 roland:durandal to increase the damage by !M! "
+  },
+
+  "ALS_Roland": {
+    "NAME": "Allas Workshop",
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Reduce the target's Strength by 1. Try to consume 4 roland:durandal to trigger this effect again. ",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Reduce the target's Strength and Weak by 1. Try to consume 4 roland:durandal to trigger this effect again. "
+  },
+
+  "BeechTrees_Roland": {
+    "NAME": "Zelkova Workshop",
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Draw 1 card. NL Consume 2 roland:durandal restore [E]. ",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Draw 1 card. NL Consume 2 roland:durandal restore [E]. "
+  },
+
+  "LuoJi_Roland": {
+    "NAME": "Atelier Logic",
+    "DESCRIPTION": " roland:black_silence_page  NL Consume 2 roland:durandal to apply 1 Vulnerable to all enemies. NL Deal !D! damage !M! times to all enemies.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page  NL Consume 2 roland:durandal to apply 1 Vulnerable to all enemies. NL Deal !D! damage !M! times to all enemies."
+  },
+
+  "KaLiSiTa_Roland": {
+    "NAME": "Crystal Atelier",
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Consume 3 roland:durandal to get 8 roland:counterattack. ",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Consume 3 roland:durandal to get 8 roland:counterattack. "
+  },
+
+  "LunPan_Roland": {
+    "NAME": "Wheels Industry",
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL If your damage exceeds the enemy's attack intent, inflict the enemy with roland:dizziness NL If roland:durandal is greater than 8, reduce the cost by 1.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL If your damage exceeds the enemy's attack intent, inflict the enemy with roland:dizziness NL If roland:durandal is greater than 8, reduce the cost by 1."
+  },
+
+  "Furious_Roland": {
+    "NAME": "Furioso",
+    "DESCRIPTION": "Kill any non-boss enemy. NL Deal !D! damage to bosses and apply 5 Weak and Vulnerable. NL Gain 81 roland:counterattack. NL Retain Exhaust "
+  },
+
+  "Rest_Roland": {
+    "NAME": "Brief Rest",
+    "DESCRIPTION": "Gain !B! Block and !M! Regen. NL Exhaust."
+  },
+
+  "DarkSlientGloves_Roland": {
+    "NAME": "Black Silence’s Gloves",
+    "DESCRIPTION": " Choose 1 roland:black_silence_page into your hand. NL It costs 0 this turn. NL Exhaust Ethereal ",
+    "UPGRADE_DESCRIPTION": " Choose 1 roland:black_silence_page into your hand. NL It costs 0 this turn. NL Exhaust "
+  },
+
+  "FinishWork_Roland": {
+    "NAME": "Finisher",
+    "DESCRIPTION": " The next Attack you play deals double damage.",
+    "UPGRADE_DESCRIPTION": " Draw 1 card. NL The next Attack you play deals double damage. "
+  },
+
+  "GlowBlade_Roland": {
+    "NAME": "Branded Blade",
+    "DESCRIPTION": "Whenever you deal unblocked damage with an attack, inflict !M! roland:burn.",
+    "UPGRADE_DESCRIPTION": "Whenever you deal unblocked damage with an attack, inflict !M! roland:burn."
+  },
+
+  "ScorchSword_Roland": {
+    "NAME": "Scorching Blade",
+    "DESCRIPTION": "Deal !D! damage. NL Apply !M! roland:burn.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Apply !M! roland:burn."
+  },
+
+  "MemoryWithHer_Roland": {
+    "NAME": "Memory with Angelica",
+    "DESCRIPTION": " roland:memory NL Gain [E] ,draw !M! cards NL Gain !M! roland:memories_of_her NL Add 1 *Recollection *- *Black *Silence into your hand. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Gain [E] [E] ,draw !M! cards NL Gain !M! roland:memories_of_her NL Add 1 *Recollection *- *Black *Silence into your hand. NL Exhaust. "
+  },
+
+  "LookBackDarkSlient_Roland": {
+    "NAME": "Recollection - Black Silence",
+    "DESCRIPTION": " roland:memory NL Deal !D! damage !M! times. NL Gain 1 roland:memory_count. NL Return to your draw pile after use and increase the number of hits for cards with the same name. NL Retain. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Deal !D! damage !M! times. NL Gain 1 roland:memory_count. NL Return to your draw pile after use and increase the number of hits for cards with the same name. NL Retain. ",
+    "EXTENDED_DESCRIPTION": [
+      " NL You have used this card ",
+      " times. "
+    ]
+  },
+
+  "HotAttack_Roland": {
+    "NAME": "Blazing Thrust",
+    "DESCRIPTION": "Deal !D! damage. NL Apply !M! roland:burn to the enemy. NL If the enemy has at least 18 roland:burn , gain [E] and draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Apply !M! roland:burn to the enemy. NL If the enemy has at least 18 roland:burn , gain [E] and draw 1 card."
+  },
+
+  "RunWildly_Roland": {
+    "NAME": "Frenzy",
+    "DESCRIPTION": "Deal !D! damage to all enemies X times. NL Gain 1 roland:durandal each time you deal damage.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage to all enemies X times. NL Gain 1 roland:durandal each time you deal damage."
+  },
+
+  "YardToYard_Roland": {
+    "NAME": "Yard To Yard",
+    "DESCRIPTION": " Gain !B! Block. NL Draw 1 cards. NL Gain !M! roland:memory_count. ",
+    "UPGRADE_DESCRIPTION": " Gain !B! Block. NL Draw 1 cards. NL Gain !M! roland:memory_count. "
+  },
+
+  "ProcessingOfDelegations_Roland": {
+    "NAME": "Contract",
+    "DESCRIPTION": " Deal !D! damage. NL Apply roland:assigned_target to the enemy. NL If this card kills an enemy with roland:assigned_target, gain 20 gold.",
+    "UPGRADE_DESCRIPTION": " Deal !D! damage. NL Apply roland:assigned_target to the enemy. NL If this card kills an enemy with roland:assigned_target, gain 20 gold."
+  },
+
+  "MemoryOfPianist_Roland": {
+    "NAME": "The Day...",
+    "DESCRIPTION": "roland:memory NL Gain 4 roland:memory_count and add *Rage *Unbound into your hand. NL Try to spend 8 roland:memory_count to skip both turns. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "roland:memory NL Gain 4 roland:memory_count and add *Rage *Unbound into your hand. NL Try to spend 8 roland:memory_count to skip both turns. NL Exhaust."
+  },
+
+  "Unquenchable_Roland": {
+    "NAME": "Rage Unbound",
+    "DESCRIPTION": " Retain NL Gain 10 roland:durandal . NL Deal roland:durandal + 2 damage to all enemies at the end of each turn. NL Durandal no longer decreses. ",
+    "UPGRADE_DESCRIPTION": " Retain NL Gain 10 roland:durandal . NL Deal roland:durandal + 2 damage to all enemies at the end of each turn. NL Durandal no longer decreses. "
+  },
+
+  "NightSlaughter_Roland": {
+    "NAME": "Night of Slaughter",
+    "DESCRIPTION": " Gain !M! roland:counterattack.",
+    "UPGRADE_DESCRIPTION": " Gain !M! roland:counterattack."
+  },
+
+  "MemoryFinen_Roland": {
+    "NAME": "Memory - Yun’s Office",
+    "DESCRIPTION": " roland:memory NL Gain !B! Block and 2 roland:memory_count NL Consume !M! roland:memory_count to add 1 *Perseverance into your hand NL Exhaust ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Gain !B! Block and 2 roland:memory_count NL Consume !M! roland:memory_count to add 1 *Perseverance into your hand. "
+  },
+
+  "ToStrong_Roland": {
+    "NAME": "Perseverance",
+    "DESCRIPTION": "Gain [E] [E] . NL Draw 2 cards. NL Exhaust Retain.",
+    "UPGRADE_DESCRIPTION": "Gain [E] [E] . NL Draw 2 cards. NL Exhaust Retain."
+  },
+
+  "Revenge_Roland": {
+    "NAME": "Vengeance",
+    "DESCRIPTION": " roland:counterattack is not lost at the start of your turn. NL Damage dealt by roland:counterattack is increased by 50%. Does not stack.",
+    "UPGRADE_DESCRIPTION": " roland:counterattack is not lost at the start of your turn. NL Damage dealt by roland:counterattack is increased by 50%. Does not stack."
+  },
+
+  "MemoryZwei_Roland": {
+    "NAME": "Memory - Zwei Association",
+    "DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count. NL Gain !M! roland:counterattack at the end of your turn. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count. NL Gain !M! roland:counterattack at the end of your turn. "
+  },
+
+  "HundredSlaughtered_Roland": {
+    "NAME": "Slayer of a Hundred",
+    "DESCRIPTION": "Deal !D! damage. NLIf this card kills an enemy, reduce its cost next turn, gain [E] [E] , and gain Block equal to the enemy's max HP. NL After killing an enemy, put this card at the top of your draw pile.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NLIf this card kills an enemy, reduce its cost next turn, gain [E] [E] , and gain Block equal to the enemy's max HP. NL After killing an enemy, put this card at the top of your draw pile."
+  },
+
+  "Resonance_Roland": {
+    "NAME": "Resonant Blade",
+    "DESCRIPTION": "The next !M! roland:black_silence_page will be played an additional time. ",
+    "UPGRADE_DESCRIPTION": "The next !M! roland:black_silence_page will be played an additional time. "
+  },
+
+  "RemnantsPast_Roland": {
+    "NAME": "Fragments of the past",
+    "DESCRIPTION": "Whenever you play a roland:memory card, draw 1 card.",
+    "UPGRADE_DESCRIPTION": "Whenever you play a roland:memory card, draw 1 card."
+  },
+
+  "MemorySun_Roland": {
+    "NAME": "Memory - Dawn Office",
+    "DESCRIPTION": " roland:memory NL Deal !D! damage. NL Apply !M! roland:burn to all enemies and gain 2 roland:memory_count NL Consume 4 roland:memory_count to apply 2 Weak and roland:burn. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Deal !D! damage. Apply !M! roland:burn to all enemies and gain 2 roland:memory_count NL Consume 4 roland:memory_count to apply 2 Weak and roland:burn. "
+  },
+
+  "MemoryShao_Roland": {
+    "NAME": "Memory - Liu Association",
+    "DESCRIPTION": " roland:memory NL All enemies roland:burn is doubled. NL Apply !M! roland:burn stacks to all enemies. NL Consume 8 roland:memory_count to double their roland:burn again. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL All enemies roland:burn is treble. NL Apply !M! roland:burn stacks to all enemies. NL Consume 8 roland:memory_count to treble their roland:burn again. NL Exhaust. "
+  },
+
+  "MemoryDeath_Roland": {
+    "NAME": "Memory - Shi Association",
+    "DESCRIPTION": " roland:memory NL Gain 1 roland:memory_count NL Deal 444 damage with a 4% chance. NL Deal 44 damage with a 25% chance. NL Otherwise, deal 4 damage. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Gain 1 roland:memory_count NL Deal 444 damage with a 4% chance. NL Deal 44 damage with a 25% chance. NL Otherwise, deal 4 damage. NL Shuffle into your draw pile after playing."
+  },
+
+  "MemoryOlivier_Roland": {
+    "NAME": "Memory - Olivier",
+    "DESCRIPTION": "roland:memory NL Gain !M! roland:memory_count NL Add a *Double-edged *Rencounter into your hand. NL Draw !M! cards. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Gain !M! roland:memory_count NL Add a *Double-edged *Rencounter into your hand. NL Draw !M! cards. NL Exhaust. "
+  },
+
+  "Cannibalism_Roland": {
+    "NAME": "Double-edged Rencounter",
+    "DESCRIPTION": " Deal !D! damage. NL Discard all cards in your hand. Gain roland:memory_count equal to !M! times the number of cards discarded NL Try to spend 4 roland:memory_count to draw 3 cards. ",
+    "UPGRADE_DESCRIPTION": " Deal !D! damage. NL Discard all cards in your hand. Gain roland:memory_count equal to !M! times the number of cards discarded NL Try to spend 4 roland:memory_count to draw 3 cards. "
+  },
+
+  "MemoryPurple_Roland": {
+    "NAME": "Memory - The Purple Tear",
+    "DESCRIPTION": " roland:memory NL Deal !D! damage and gain 2 roland:memory_count NL Take !M! x damage based on your current roland:memory_count. NL Spend 4 roland:memory_count to gain Block equal to your roland:memory_count. ",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Deal !D! damage and gain 2 roland:memory_count NL Take !M! x damage based on your current roland:memory_count. NL Spend 4 roland:memory_count to gain Block equal to your roland:memory_count. "
+  },
+
+  "MemoryBlue_Roland": {
+    "NAME": "Memory - The Blue Reverberation",
+    "DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count make the enemy lose 2 Strength. NL Spend !M! roland:memory_count to draw 2 cards.",
+    "UPGRADE_DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count make the enemy lose 2 Strength. NL Spend !M! roland:memory_count to draw 2 cards."
+  },
+
+  "Transformation_Roland": {
+    "NAME": "Transformation",
+    "DESCRIPTION": "If you have !M! stacks of roland:memory_count , consume !M! stacks to gain [E] and draw 1 card. NL Otherwise, consume [E] to gain !M! stacks of roland:memory_count ",
+    "UPGRADE_DESCRIPTION": "If you have !M! stacks of roland:memory_count , consume !M! stacks to gain [E] [E] and draw 1 card. NL Otherwise, consume [E] to gain !M! stacks of roland:memory_count "
+  },
+
+  "Indomitable_Roland": {
+    "NAME": "Indomitable",
+    "DESCRIPTION": "Deal damage equal to twice the amount of missing HP of the enemy.",
+    "UPGRADE_DESCRIPTION": "Deal damage equal to twice the amount of missing HP of the enemy.",
+    "EXTENDED_DESCRIPTION": [
+      " NL can deal ",
+      " damage "
+    ]
+  },
+
+  "Lies_Roland": {
+    "NAME": "Pinocchio",
+    "DESCRIPTION": " Gain roland:pinocchio. NL Add *(Lying is bad!) into your hand. ",
+    "UPGRADE_DESCRIPTION": " Gain roland:pinocchio. NL Add *(Lying is bad!) into your hand. "
+  },
+
+  "NotLies_Roland": {
+    "NAME": "Lying is bad!",
+    "DESCRIPTION": " Retain NL Clear roland:pinocchio . NL Will not be affected by roland:pinocchio. ",
+    "UPGRADE_DESCRIPTION": " Retain NL Clear roland:pinocchio . NL Will not be affected by roland:pinocchio. "
+  },
+
+  "Unsheathed_Roland": {
+    "NAME": "Blade Unsheathed",
+    "DESCRIPTION": " Innate. NL Deal !D! damage and gain 1 roland:durandal. NL If this is the first card you played this turn, double the effect. ",
+    "UPGRADE_DESCRIPTION": " Innate. NL Deal !D! damage and gain 1 roland:durandal. NL If this is the first card you played this turn, double the effect. "
+  },
+
+  "Sharpening_Roland": {
+    "NAME": "Weapon Reforge",
+    "DESCRIPTION": " Gain !M! roland:durandal. NL At start of your turn, gain !M! roland:durandal. ",
+    "UPGRADE_DESCRIPTION": " Gain !M! roland:durandal. NL At start of your turn, gain !M! roland:durandal. "
+  },
+
+  "FireDance_Roland": {
+    "NAME": "Blazing Waltz",
+    "DESCRIPTION": " Deal !D! damage to a random emery !M! times NL Inflict 2 roland:burn with each hit. ",
+    "UPGRADE_DESCRIPTION": " Deal !D! damage to a random emery !M! times NL Inflict 2 roland:burn with each hit.  "
+  },
+
+  "Confrontation_Roland": {
+    "NAME": "Clash",
+    "DESCRIPTION": " Gain !B! Block and 1 roland:durandal X times. ",
+    "UPGRADE_DESCRIPTION": " Gain !B! Block and 1 roland:durandal X times. "
+  },
+
+  "ReflectionShield_Roland": {
+    "NAME": "Smog Shield",
+    "DESCRIPTION": "Prevent the next time you would lose HP. NL Your roland:smoke will not decrease, and it no longer increases damage taken. Instead, it increases damage dealt. NL Gain !M! roland:smoke. ",
+    "UPGRADE_DESCRIPTION": "Prevent the next time you would lose HP. NL Your roland:smoke will not decrease, and it no longer increases damage taken. Instead, it increases damage dealt. NL Gain !M! roland:smoke. "
+  },
+
+  "Smoggy_Roland": {
+    "NAME": "Smoggy",
+    "DESCRIPTION": "Apply !M! Weak and !D! roland:smoke to all enemies. NL Gain 6 roland:smoke. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "Apply !M! Weak and !D! roland:smoke to all enemies. NL Gain 6 roland:smoke. NL Exhaust "
+  },
+
+  "WindPuncture_Roland": {
+    "NAME": "Gale Thrust",
+    "DESCRIPTION": "Deal !D! damage twice. NL Gain 2 roland:durandal NL If the enemy has Block double the damage dealt.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage twice. NL Gain 2 roland:durandal NL If the enemy has Block double the damage dealt."
+  },
+
+  "ArmorDS_Roland": {
+    "NAME": "Armor Piercer",
+    "DESCRIPTION": "Deal !D! damage. NL Remove all Block from the enemy.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Remove all Block from the enemy."
+  },
+
+  "Disappear_Roland": {
+    "NAME": "Vanish in the Fog",
+    "DESCRIPTION": "Gain !M! Intangible. NL All enemies gain 4 Strength. NL Apply 6 roland:smoke to everyone.",
+    "UPGRADE_DESCRIPTION": "Gain !M! Intangible. NL All enemies gain 4 Strength. NL Apply 6 roland:smoke to everyone."
+  },
+
+  "WeaponsRecycle_Roland": {
+    "NAME": "Weapon Recycling",
+    "DESCRIPTION": "Exhaust a card to gain [E] equal to its cost. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "Exhaust a card to gain [E] equal to its cost."
+  },
+
+  "Slash_Roland": {
+    "NAME": "Slash",
+    "DESCRIPTION": " Deal !D! damage NL Draw 1 card. NL Reduce this card's cost and reuse this card by how many copies of it are in your deck.",
+    "UPGRADE_DESCRIPTION": " Deal !D! damage NL Draw 1 card. NL Reduce this card's cost and reuse this card by how many copies of it are in your deck."
+  },
+
+  "Geon_Roland": {
+    "NAME": "Geon",
+    "DESCRIPTION": " roland:four_trigrams NL At the start of your turn, gain !M! temporary Strength. ",
+    "UPGRADE_DESCRIPTION": " roland:four_trigrams NL At the start of your turn, gain !M! temporary Strength. "
+  },
+
+  "Gon_Roland": {
+    "NAME": "Gon",
+    "DESCRIPTION": " roland:four_trigrams NL Reduce damage taken by !M!. ",
+    "UPGRADE_DESCRIPTION": " roland:four_trigrams NL Reduce damage taken by !M!. "
+  },
+
+  "Gam_Roland": {
+    "NAME": "Gam",
+    "DESCRIPTION": " Ethereal NL roland:four_trigrams NL At the start of your turn, gain [E]. ",
+    "UPGRADE_DESCRIPTION": " roland:four_trigrams NL At the start of your turn, gain [E]."
+  },
+
+  "Ri_Roland": {
+    "NAME": "Ri",
+    "DESCRIPTION": " roland:four_trigrams NL At the start of your turn, draw !M! cards. ",
+    "UPGRADE_DESCRIPTION": " roland:four_trigrams NL At the start of your turn, draw !M! cards. "
+  },
+
+  "FourTrigram_Roland": {
+    "NAME": "Four Trigrams Slash",
+    "DESCRIPTION": " roland:trigram_effects NL Deal !D! damage. NL Deal 12 damage again by each roland:four_trugrams ability you have.",
+    "UPGRADE_DESCRIPTION": " roland:trigram_effects NL Deal !D! damage. NL Deal 12 damage again by each roland:four_trugrams ability you have."
+  },
+
+  "DarkMask_Roland": {
+    "NAME": "Perception-blocking Mask",
+    "DESCRIPTION": "Cure all debuffs and gain !M! Artifact. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": "Cure all debuffs and gain !M! Artifact. NL Exhaust. "
+  },
+
+  "DarkPower_Roland": {
+    "NAME": "Dark Bond",
+    "DESCRIPTION": " Lose 3 hp. NL Draw 3 cards ",
+    "UPGRADE_DESCRIPTION": " Lose 3 hp. NL Draw 3 cards "
+  },
+
+  "WhitePower_Roland": {
+    "NAME": "Ashen Bond",
+    "DESCRIPTION": " Restore [E] equal to to half of your current BlackSilenceCounter. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": " Restore [E] equal to to half of your current BlackSilenceCounter. NL Exhaust. "
+  },
+
+  "BESH_Roland": {
+    "NAME": "B.E.S.H",
+    "DESCRIPTION": "Randomly copy and play !M! unplayed roland:black_silence_page card from your deck.",
+    "UPGRADE_DESCRIPTION": "Randomly copy and play !M! unplayed roland:black_silence_page card from your deck."
+  },
+
+  "Durandal_Restrictions_lifted_Roland": {
+    "NAME": "Durandal: Restrictions Lifted",
+    "DESCRIPTION": "Gain !M! roland:durandal. NL You no longer have a maximun amount of strength that you can get from roland:durandal. NL Higher stacks of durandal increase the efficiency of the strength conversation. ",
+    "UPGRADE_DESCRIPTION": "Gain !M! stack of roland:durandal NL The cap on the amount of roland:durandal stacks has been lifted NL Higher stacks of roland:durandal increase Strength conversion efficiency."
+  },
+
+  "Durandal_Erupt_Roland": {
+    "NAME": "Durandal: Eruption",
+    "DESCRIPTION": "!M! turns: Using roland:black_silence_page will trigger additional effects without consuming roland:durandal stacks.",
+    "UPGRADE_DESCRIPTION": "!M! turns: Using roland:black_silence_page will trigger additional effects without consuming roland:durandal stacks."
+  },
+
+  "Durandal_Breakthrough_Shackles_Roland": {
+    "NAME": "Durandal: Breakthrough Shackles",
+    "DESCRIPTION": "Double your roland:durandal stacks NL Exhaust",
+    "UPGRADE_DESCRIPTION": "Double your roland:durandal stacks"
+  },
+
+  "DecisiveBattle_Roland": {
+    "NAME": "Decisive Battle",
+    "DESCRIPTION": "Deal !D! damage NL Gain 6 roland:memory_count NL Consume half of roland:memory_count to gain half as many stacks of roland:durandal.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage NL Gain 6 roland:memory_count NL Consume half of roland:memory_count to gain an equal number of stacks of roland:durandal."
+  }
+}

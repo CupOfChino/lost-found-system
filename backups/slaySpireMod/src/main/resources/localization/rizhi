@@ -1,0 +1,23 @@
+2025/12/28
+过了快半年再度打开发现之前做了什么都忘干了，好在steam更新日志在断更前一直在写
+
+卡牌调整
+FireDance_Roland 炽焰轮舞：
+造成6(9)次伤害，施加2层烧伤 -> 造成3(6)次，施加1层烧伤 //en文本未配置
+
+ALS_Roland 阿拉斯工坊：
+造成5(6)点伤害 -> 4(5)点伤害
+
+想法：
+ArmorDS_Roland 破甲弹 改为衍生卡，使用时获得一层 “破甲弹” 效果，强化下一次 逻辑工作室
+
+2025/12/30
+修复了 LingeringSounds_Algaria 绕梁残音 无法触发的问题
+
+LookBackDarkSlient_Roland 追忆·漆黑噤默 修改卡牌文本描述使其更加符合行为
+ScytheOfResonance_Algaria 共鸣之镰 修改卡牌文本文本描述使其更加符合行为
+
+卡牌调整：
+Durandal_Roland 杜兰达尔:
+基础伤害由7->5
+

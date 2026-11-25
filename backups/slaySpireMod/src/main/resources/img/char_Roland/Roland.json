@@ -1,0 +1,44 @@
+{ "skeleton": { "images": "C:/Users/huawei/IdeaProjects/slaySpireMod/src/main/resources/img/char_Roland/images/" },
+"bones": [
+	{ "name": "root" }
+],
+"slots": [
+	{ "name": "left_shoes", "bone": "root", "attachment": "left_shoes" },
+	{ "name": "right_shoes", "bone": "root", "attachment": "right_shoes" },
+	{ "name": "kuzi", "bone": "root", "attachment": "kuzi" },
+	{ "name": "left_hand", "bone": "root", "attachment": "left_hand" },
+	{ "name": "right_hand", "bone": "root", "attachment": "right_hand" },
+	{ "name": "body", "bone": "root", "attachment": "body" },
+	{ "name": "head", "bone": "root", "attachment": "head" },
+	{ "name": "hair", "bone": "root", "attachment": "hair" }
+],
+"skins": {
+	"default": {
+		"left_shoes": {
+			"left_shoes": { "x": 168, "y": -305, "width": 86, "height": 22 }
+		},
+		"right_shoes": {
+			"right_shoes": { "x": 135.5, "y": -306, "width": 27, "height": 20 }
+		},
+		"kuzi": {
+			"kuzi": { "x": 166.5, "y": -257, "width": 89, "height": 118 }
+		},
+		"left_hand": {
+			"left_hand": { "x": 194, "y": -220.5, "width": 28, "height": 37 }
+		},
+		"right_hand": {
+			"right_hand": { "x": 131.5, "y": -218.5, "width": 27, "height": 33 }
+		},
+		"body": {
+			"body": { "x": 164.5, "y": -178.5, "width": 93, "height": 121 }
+		},
+		"head": {
+			"head": { "x": 164, "y": -99.5, "width": 88, "height": 123 }
+		},
+		"hair": {
+			"hair": { "x": 164.5, "y": -58.5, "width": 109, "height": 103 }
+		}
+	}
+},
+"animations": { "animation": {} }
+}

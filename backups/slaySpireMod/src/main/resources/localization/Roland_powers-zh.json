@@ -1,0 +1,218 @@
+{
+  "roland:DarkSlient": {
+    "NAME": "漆黑噤默",
+    "DESCRIPTIONS": [
+      "下一张攻击牌伤害变成1.25倍"
+    ]
+  },
+
+  "roland:Durandal": {
+    "NAME": "杜兰达尔",
+    "DESCRIPTIONS": [
+      "回合开始时消耗 #y一半层数 来获取 #y消耗层数的一半 的 #y" ,
+      " 点 #y临时力量 （最大5点）（#r消耗层数无上限 ） 。",
+      "回合开始消耗 #y一半层数 来获取消耗层数 #y等量 的 #y",
+      "回合开始消耗 #y一半层数 来获取消耗层数 #y双倍 的 #y",
+      " 点 #y临时力量 （#r消耗层数无上限 ） 。"
+    ]
+  },
+
+  "roland:CounterAttack": {
+    "NAME": "反击",
+    "DESCRIPTIONS": [
+      "当受到攻击时，对敌人造成 #b ",
+      " 点伤害，并减少相应层数来减少受到的伤害。"
+    ]
+  },
+
+  "roland:Kick": {
+    "NAME": "眩晕",
+    "DESCRIPTIONS": [
+      "头昏昏的，攻击力降低100%！"
+    ]
+  },
+
+  "roland:DarkSlientCount": {
+    "NAME": "漆黑噤默计数器",
+    "DESCRIPTIONS": [
+      "已经打出了 #b ",
+      " 张不同的 #y漆黑噤默书页。 ",
+      " 计数器达到9，获得 #r强力卡牌。",
+      " 未使用的卡片:  #r"
+    ]
+  },
+
+  "roland:FinishWork": {
+    "NAME": "收尾工作",
+    "DESCRIPTIONS": [
+      "下 #b ",
+      " 张攻击牌造成双倍伤害。"
+    ]
+  },
+
+  "roland:Fire": {
+    "NAME": "烧伤",
+    "DESCRIPTIONS": [
+      " 回合结束时受到 #b ",
+      " 伤害并减少(1/3) #b ",
+      " 层烧伤 "
+    ]
+  },
+
+  "roland:GlowBlade": {
+    "NAME": "一刀一刀燃烧刀",
+    "DESCRIPTIONS": [
+      " 造成伤害时对目标施加 #b ",
+      " 层 #y烧伤 "
+    ]
+  },
+
+  "roland:MemoryWithHer": {
+    "NAME": "与她的回忆",
+    "DESCRIPTIONS": [
+      "打出攻击牌、技能牌、能力牌分别获得X层 #y杜兰达尔 、抽X张牌、恢复X点生命（X等同于效果层数） "
+    ]
+  },
+
+  "roland:Hunting": {
+    "NAME": "委托目标",
+    "DESCRIPTIONS": [
+      "受到攻击伤害增加3~6点。"
+    ]
+  },
+
+  "roland:MostPainfulMemory": {
+    "NAME": "苦痛记忆",
+    "DESCRIPTIONS": [
+      " #y杜兰达尔 层数不再自动减少；回合开始时， #y杜兰达尔 层数+2；回合结束，对所有敌人造成 #y杜兰达尔 一半层数的伤害(#y最多20点)"
+    ]
+  },
+
+  "roland:Revenge": {
+    "NAME": "复仇",
+    "DESCRIPTIONS": [
+      " #y反击 在回合开始时将不再移除； #y反击 的伤害固定为1.5倍（不叠加） "
+    ]
+  },
+
+  "roland:DefendCounterAttack": {
+    "NAME": "防守反击",
+    "DESCRIPTIONS": [
+      " 回合结束时获得 #y ",
+      " 层反击 "
+    ]
+  },
+
+  "roland:RemnantsPast": {
+    "NAME": "昔日残像",
+    "DESCRIPTIONS": [
+      " 每打出一张 #y记忆 卡牌抽 #b ",
+      " 张牌 "
+    ]
+  },
+
+  "roland:Resonance": {
+    "NAME": "共鸣",
+    "DESCRIPTIONS": [
+      "下 #y ",
+      " 张 #y漆黑噤默书页 将额外打出一次（不会自然消失） "
+    ]
+  },
+
+  "roland:Lies": {
+    "NAME": "撒谎",
+    "DESCRIPTIONS": [
+      " 回合开始以及每次打出手牌时，都可能会变更所有手牌的费用、标签、和升级状态 "
+    ]
+  },
+
+  "roland:Sharpening": {
+    "NAME": "磨刀我杀他去",
+    "DESCRIPTIONS": [
+      " 回合开始获得 #b ",
+      " 层的 #y杜兰达尔 "
+    ]
+  },
+
+  "roland:Geon": {
+    "NAME": "干",
+    "DESCRIPTIONS": [
+      " 回合开始获得 #b ",
+      " 层数临时力量 "
+    ]
+  },
+
+  "roland:Gon": {
+    "NAME": "坤",
+    "DESCRIPTIONS": [
+      " #y减少受到的 #b ",
+      " 点伤害 "
+    ]
+  },
+
+  "roland:Gam": {
+    "NAME": "坎",
+    "DESCRIPTIONS": [
+      " 回合开始获得 #b ",
+      " 点 [E] "
+    ]
+  },
+
+  "roland:Ri": {
+    "NAME": "离",
+    "DESCRIPTIONS": [
+      " 回合开始获得 #y抽取 #b ",
+      " 张 #y卡牌 "
+    ]
+  },
+
+  "roland:Death_power": {
+    "NAME": "生死界限",
+    "DESCRIPTIONS": [
+      " 后续使用的 #b ",
+      " 张 *追忆·し协会 概率变为：4%造成 444 点伤害或者4点伤害，否则，造成 44 点伤害 "
+    ]
+  },
+
+  "roland:MemoryCount": {
+    "NAME": "记忆计数",
+    "DESCRIPTIONS": [
+      " 部分卡牌需要的能量 "
+    ]
+  },
+
+  "roland:Smoke": {
+    "NAME": "烟气",
+    "DESCRIPTIONS": [
+      " 受到的伤害提升 #b ",
+      " % 如果层数等于10层，获得一点临时力量 "
+    ]
+  },
+
+  "roland:DisappearPower": {
+    "NAME": "烟雾缭绕",
+    "DESCRIPTIONS": [
+      " 烟气不再自动减少并且不会使得自身受到伤害增加，而是使得造成的伤害增加 "
+    ]
+  },
+
+  "roland:Durandal_Restrictions_lifted": {
+    "NAME": "杜兰达尔·限制解除",
+    "DESCRIPTIONS": [
+      " 通过 #y杜兰达尔 获取的 #y临时力量 不再拥有上限。 ",
+      " #y杜兰达尔 增益效果变为： ",
+      " 当 #y杜兰达尔 层数 小于20，每消耗2点 #y杜兰达尔 将获得1点 #y临时力量 ",
+      " 当 #y杜兰达尔 层数 在20~40之间，每消耗1点 #y杜兰达尔 将获得1点 #y临时力量 ； ",
+      " 当 #y杜兰达尔 层数 大于40，每消耗1点 #y杜兰达尔 将获得2点 #y临时力量 。 "
+    ]
+  },
+
+  "roland:Durandal_Erupt": {
+    "NAME": "杜兰达尔·爆发",
+    "DESCRIPTIONS": [
+      " 本回合以及后续 #y",
+      " 个回合；使用 #y漆黑噤默书页 不再消耗 #y杜兰达尔 。 ",
+      " #y杜兰达尔 层数不足依然可以触发卡牌的额外效果。 "
+    ]
+  }
+}

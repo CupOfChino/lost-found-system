@@ -1,0 +1,51 @@
+{
+  "DarkSlientGloves": {
+    "NAME": "Black Silence’s Gloves",
+    "FLAVOR": "Contains vast space for storing weapons. Also absorbs combat noise to create unexpected effects.",
+    "DESCRIPTIONS": [
+      "Every #y3rd Attack card you play deals #y1.25x #ydamage.",
+      "At the start of combat, add a #yBlack #ySilence’s #yGloves into your hand."
+    ]
+  },
+
+  "ArchetypalHexagram": {
+    "NAME": "Archetypal Hexagram",
+    "FLAVOR": "A prototype hexagram developed by the Hana Association. The user can choose which hexagram effect to activate — no one knows why it's here.",
+    "DESCRIPTIONS": [
+      "At the start of your turn, choose one of #yGam, #yGeon, #yGon, or #yRi to add into your hand. Once chosen, it won't appear again until all four have been selected. "
+    ]
+  },
+
+  "Mo": {
+    "NAME": "Mook Workshop",
+    "FLAVOR": "This is a Tachi.",
+    "DESCRIPTIONS": [
+      "When obtained, add a #yMook #yWorkshop into your deck.",
+      "Whenever you play an #yAttack card, deal #y1 #ydamage to all enemies."
+    ]
+  },
+
+  "Durandal_Relics": {
+    "NAME": "Durandal",
+    "FLAVOR": "Roland's legendary weapon, modified for battle. It gradually empowers its wielder over time. ",
+    "DESCRIPTIONS": [
+      "When you deal #ymore #ythan #y10 #ydamage with a single attack, gain 1 stack of #yDurandal."
+    ]
+  },
+
+  "DarkMask_relics": {
+    "NAME": "Perception-blocking Mask",
+    "FLAVOR": "Reduces your presence to a minimum. It also conceals your aura, making it hard for others to recognize you.",
+    "DESCRIPTIONS": [
+      "At the start of combat, gain #y1 stack of #yIncorporeal."
+    ]
+  },
+
+  "Death_relics": {
+    "NAME": "Shi Association Badge",
+    "FLAVOR": "A small token given to every Cleaner upon joining the Shi Association.",
+    "DESCRIPTIONS": [
+      "When obtained, gain a #yMemory #y- #yShi #yAssociation .After playing #y4 #yAttack #yor #ySkill cards, the next #yMemory #y- #yShi #yAssociation's effect probabilities will change."
+    ]
+  }
+}

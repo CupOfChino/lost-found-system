@@ -1,0 +1,436 @@
+{
+  "Algaria_Strike": {
+    "NAME": "Strike",
+    "DESCRIPTION": "Deal !D! damage."
+  },
+  "Algaria_Defend": {
+    "NAME": "Defend",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "Largo_Algaria": {
+    "NAME": "Largo",
+    "DESCRIPTION": "Deal !D! damage. NL Reduce roland:vibration by !M!. NL If roland:resonance triggers, draw 1 card and gain [E]. "
+  },
+  "Allegro_Algaria": {
+    "NAME": "Allegro",
+    "DESCRIPTION": "Deal !D! damage twice. NL Apply !M! roland:vibration per attack. NL If roland:resonance triggers, draw 2 cards."
+  },
+  "BlueDance_Algaria": {
+    "NAME": "Blue Dance",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. NL Set the enemies' roland:vibration to !M!. "
+  },
+  "BlueTrails_Algaria": {
+    "NAME": "Azure Trails",
+    "DESCRIPTION": "Deal !D! damage !M! times. NL If roland:resonance triggers, increase damage by 8."
+  },
+  "ResonanceRegulation_Algaria": {
+    "NAME": "Resonance Regulation",
+    "DESCRIPTION": "This turn, the range for roland:resonance is increased by 1. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "This turn, the range for roland:resonance is increased by 1."
+  },
+  "Resonating_Algaria": {
+    "NAME": "Azure Rhythm",
+    "DESCRIPTION": "Innate NL Apply !M! roland:vibration to target. NL If roland:resonance triggers, gain [E] and !B! Block. NL roland:resonance will be allowed when you don't have an exclusive relic. ",
+    "UPGRADE_DESCRIPTION": "Innate NL Apply !M! roland:vibration to target. NL If roland:resonance triggers, gain [E] and !B! Block. NL roland:resonance will be allowed when you don't have an exclusive relic. "
+  },
+  "ScytheOfResonance_Algaria": {
+    "NAME": "Scythe of Resonance",
+    "DESCRIPTION": "Deal !D! damage. NL Damage is increased by !M! for each time roland:resonance has been triggered in this combat. This card cannot trigger roland:resonance.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Damage is increased by !M! for each time roland:resonance has been triggered in this combat. This card cannot trigger roland:resonance.",
+    "EXTENDED_DESCRIPTION": [
+      " NL roland:resonance has been triggered ",
+      " times in total.",
+      " NL Adds ",
+      " bonus damage."
+    ]
+  },
+  "Finale_Algaria": {
+    "NAME": "Finale",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. NL If roland:resonance triggers, increase the damage 10. NL Consume all target's roland:vibration and increase the damage by !M! times the roland:vibration stacks.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage to ALL enemies. NL If roland:resonance triggers, increase the damage 10. NL Consume all target's roland:vibration and increase the damage by !M! times the roland:vibration stacks."
+  },
+  "Crescendo_Algaria": {
+    "NAME": "Crescendo",
+    "DESCRIPTION": "Deal !D! damage NL If roland:resonance triggers, add *Finale to hand. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage NL If roland:mental_tremor triggers, add *Finale+ to hand. NL Exhaust "
+  },
+  "DissonantHarmony_Algaria": {
+    "NAME": "Dissonant Harmony",
+    "DESCRIPTION": "If roland:resonance triggers, gain !M! Block.",
+    "UPGRADE_DESCRIPTION": "If roland:resonance triggers, gain !M! Block."
+  },
+  "Ob_Algaria": {
+    "NAME": "Observe and Wait",
+    "DESCRIPTION": "ALL enemies lose 3 Strength temporarily. NL If roland:resonance triggers, gain !M! roland:counterattack. ",
+    "UPGRADE_DESCRIPTION": "ALL enemies lose 3 Strength temporarily. NL IF roland:resonance triggers, gain !M! roland:counterattack. "
+  },
+  "EnergyPower_Algaria": {
+    "NAME": "Energy Resonance",
+    "DESCRIPTION": "This turn, if target has over 3 roland:vibration, NL roland:mental_tremor can still trigger NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "This turn, if target has over 3 roland:vibration, NL roland:mental_tremor can still trigger"
+  },
+  "RhythmSwitching_Algaria": {
+    "NAME": "Rhythm Switch",
+    "DESCRIPTION": "If roland:resonance triggers, draw !M! cards. NL Halve target's roland:vibration. NL If target has no roland:vibration, apply 2 roland:vibration. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "If roland:resonance triggers, draw !M! cards. NL Halve target's roland:vibration. NL If target has no roland:vibration, apply 2 roland:vibration."
+  },
+  "AdjustPosture_Algaria": {
+    "NAME": "Adjust Posture",
+    "DESCRIPTION": "Deal !D! damage. NL Gain !M! roland:counterattack. NL Double the target's roland:vibration. NL Set your [E] to target's roland:vibration +1.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Gain !M! roland:counterattack. NL Double the target's roland:vibration. NL Set your [E] to target's roland:vibration +2."
+  },
+  "BandInChief_Algaria": {
+    "NAME": "Conductor of the Echo Ensemble",
+    "DESCRIPTION": "Choose: NL Empower self. NL Empower members.",
+    "UPGRADE_DESCRIPTION": "Choose: NL Empower self. NL Empower members."
+  },
+  "ChooseBandInChiefSelf": {
+    "NAME": "Amplify Self",
+    "DESCRIPTION": "When roland:resonance triggers, gain 2 additional Block",
+    "UPGRADE_DESCRIPTION": "When roland:resonance triggers, gain 2 additional Block"
+  },
+  "ChooseBandInChiefOther": {
+    "NAME": "Empower Members",
+    "DESCRIPTION": "When playing roland:echo_ensemble card, draw 1 card",
+    "UPGRADE_DESCRIPTION": "When playing roland:echo_ensemble card, draw 1 card"
+  },
+  "Fabric_Algaria": {
+    "NAME": "Wono Fabric",
+    "DESCRIPTION": "Reduce damage taken by !M!. NL Damage reduction equals to the stacks consumed.",
+    "UPGRADE_DESCRIPTION": "Reduce damage taken by !M!. NL Damage reduction equals to the stacks consumed."
+  },
+  "ScarletNote_Algaria": {
+    "NAME": "Scarlet Note",
+    "DESCRIPTION": "Deal !D! damage. NL Gain !M! roland:counterattack. NL If roland:resonance triggers, gain 2 roland:counterattack and apply 1 roland:vibration.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Gain !M! roland:counterattack. NL If roland:resonance triggers, gain 2 roland:counterattack and apply 1 roland:vibration."
+  },
+  "DullSound_Algaria": {
+    "NAME": "Dull Sound",
+    "DESCRIPTION": "Deal !D! damage. NL Apply 1 roland:vibration. NL If roland:resonance triggers, apply !M! Weak.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Apply 1 roland:vibration. NL If roland:resonance triggers, apply !M! Weak."
+  },
+  "DeadlyMelody_Algaria": {
+    "NAME": "Deadly Melody",
+    "DESCRIPTION": "Deal !D! damage and reduce !M! roland:vibration. NL If roland:resonance triggers, deal 8 more damage and apply !M! Vulnerable.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage and reduce !M! roland:vibration. NL If roland:resonance triggers, deal 8 more damage and apply !M! Vulnerable."
+  },
+  "Parry_Algaria": {
+    "NAME": "Parry",
+    "DESCRIPTION": "Gain !M! roland:counterattack X times. NL Apply 1 roland:vibration to ALL enemies X times.",
+    "UPGRADE_DESCRIPTION": "Gain !M! roland:counterattack X times. NL Apply 1 roland:vibration to ALL enemies X times."
+  },
+  "LingeringSounds_Algaria": {
+    "NAME": "Lingering Echo",
+    "DESCRIPTION": "Next !M! times roland:resonance triggers unconditionally.",
+    "UPGRADE_DESCRIPTION": "Next !M! times roland:resonance triggers unconditionally."
+  },
+  "OnSiteRetrofits_Algaria": {
+    "NAME": "On-site Retrofits",
+    "DESCRIPTION": "Deal !D! damage. NL If roland:resonance triggers, reduce the cost of all cards in hand by 1 this turn.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL If roland:resonance triggers, reduce the cost of all cards in hand by 1 this turn."
+  },
+  "ImpactAbsorption_Algaria": {
+    "NAME": "Impact Absorption",
+    "DESCRIPTION": "Gain 1 Buffer. NL If roland:resonance triggers, consume !M! roland:vibration to gain another Buffer.",
+    "UPGRADE_DESCRIPTION": "Gain 1 Buffer NL If roland:resonance triggers, consume !M! roland:vibration to gain another Buffer."
+  },
+  "StrengthContracts_Algaria": {
+    "NAME": "Unnamed Contract: Strength",
+    "DESCRIPTION": "Gain 2 Dexterity. NL At the start of turn, gain 4 temporary Strength. NL All damage taken is increased by 4.",
+    "UPGRADE_DESCRIPTION": "Gain 2 Dexterity. NL At the start of turn, gain 4 temporary Strength. NL All damage taken is increased by 4."
+  },
+  "BrightContract_Algaria": {
+    "NAME": "Unnamed Contract: Light",
+    "DESCRIPTION": "At the start of turn, double your Energy. NL At the end of your turn, lose 5 HP per unspent Energy.",
+    "UPGRADE_DESCRIPTION": "At the start of turn, double your Energy. NL At the end of your turn, lose 5 HP per unspent Energy."
+  },
+  "SpeedContract_Algaria": {
+    "NAME": "Unnamed Contract: Speed",
+    "DESCRIPTION": "At the start of turn, draw 3 additional cards. NL You cannot draw cards for the rest of turn.",
+    "UPGRADE_DESCRIPTION": "At the start of turn, draw 3 additional cards. NL You cannot draw cards for the rest of turn."
+  },
+  "AmplificationContract_Algaria": {
+    "NAME": "Unnamed Contract: Amplify",
+    "DESCRIPTION": "At start of turn, A random category of fees is selected. NL Any cards with that cost will be played twice. NL You have a 50% chance to lose 6 HP when you play a card that doesn't correspond with the selected number.",
+    "UPGRADE_DESCRIPTION": "At start of turn, A random category of fees is selected. NL Any cards with that cost will be played twice. NL You have a 50% chance to lose 6 HP when you play a card that doesn't correspond with the selected number."
+  },
+  "FreeContract_Algaria": {
+    "NAME": "Unnamed Contract: Freedom",
+    "DESCRIPTION": "At the start of your turn, all cards of a certain cost now cost 0 that turn. NL Lost 6 HP whenever you play a card that doesn't cost 0.",
+    "UPGRADE_DESCRIPTION": "At the start of your turn, all cards of a certain cost now cost 0 that turn. NL Lost 6 HP whenever you play a card that doesn't cost 0."
+  },
+  "UnsignedContract_Algaria": {
+    "NAME": "Unnamed Contract",
+    "DESCRIPTION": "Ethereal NL roland:echo_ensemble NL Choose one: roland:light_contract, roland:strength_contract, roland:speed_contract, roland:amplify_contract, roland:freedom_contract NL The debuff of this effect will apply immediately.  NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Choose one: roland:light_contract, roland:strength_contract, roland:speed_contract, roland:amplify_contract, roland:freedom_contract NL The debuff of this effect will apply immediately. NL Exhaust "
+  },
+  "ScorchingShield_Algaria": {
+    "NAME": "Phoenix Feather Shield",
+    "DESCRIPTION": "When attacked, apply !M! roland:burn to attacker. NL At the end of turn, gain !M! Block. ",
+    "UPGRADE_DESCRIPTION": "When attacked, apply !M! roland:burn to attacker. NL At the end of turn, gain !M! Block."
+  },
+  "GlowBlade_Algaria": {
+    "NAME": "Scorching Blade",
+    "DESCRIPTION": "When dealing damage, apply !M! roland:burn to the target.",
+    "UPGRADE_DESCRIPTION": "When dealing damage, apply !M! roland:burn to the target."
+  },
+  "BurstOfWill_Algaria": {
+    "NAME": "Reignited Will",
+    "DESCRIPTION": "roland:echo_ensemble NL Choose one: NL When attacking, apply 2 roland:burn to enemy. NL At the end of your turn, gain 3 Block. When attacked, apply 3 roland:burn to enemy. ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Choose one: NL When attacking, apply 2 roland:burn to enemy. NL At the end of your turn, gain 3 Block. When attacked, apply 3 roland:burn to enemy."
+  },
+  "ScorchingAshes_Algaria": {
+    "NAME": "Scorching Ashes",
+    "DESCRIPTION": "roland:echo_ensemble NL Apply 6 roland:burn to ALL enemies. NL Deal damage equal to the total roland:burn stacks on ALL enemies. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Apply 6 roland:burn to ALL enemies. NL Deal damage equal to the total roland:burn stacks on ALL enemies. NL Exhaust. "
+  },
+  "FlameOfDespair_Algaria": {
+    "NAME": "Flame of Despair",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal 1 damage to ALL enemies 6 times. NL Each hit applies !M! roland:burn.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal 1 damage to ALL enemies 6 times NL Each hit applies !M! roland:burn."
+  },
+  "RekindleBlow_Algaria": {
+    "NAME": "Reignited Strike",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage NL If roland:resonance triggers, deal 6 more damage. NL If fatal, apply !M! roland:burn to ALL enemies and add *Scorching *Ashes to hand. NL Otherwise, add *Flame *of *Despair to hand. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage NL If roland:resonance triggers, deal 6 more damage. NL If fatal, apply !M! roland:burn to ALL enemies and add *Scorching *Ashes to hand. NL Otherwise, add *Flame *of *Despair to hand. NL Exhaust "
+  },
+  "ThoughtGearsSpeed_Algaria": {
+    "NAME": "Thought Gear: Acceleration",
+    "DESCRIPTION": "roland:echo_ensemble NL Gain !B! Block and !M! roland:thought_gear. NL Draw 1 card. NL If roland:resonance triggers, draw another card.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain !B! Block and !M! roland:thought_gear. NL Draw 1 card. NL If roland:resonance triggers, draw another card."
+  },
+  "ThoughtGearsRevelation_Algaria": {
+    "NAME": "Thought Gear: Revelation",
+    "DESCRIPTION": "roland:echo_ensemble NL Gain !M! roland:thought_gear. NL Draw 1 card. NL Target loses 1 Strength. NL If roland:resonance triggers, apply 1 Weak.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain !M! roland:thought_gear. NL Draw 2 cards. NL Target loses 1 Strength. NL If roland:resonance triggers, apply 1 Weak."
+  },
+  "ThoughtGearsMissionary_Algaria": {
+    "NAME": "Thought Gear: Missionary",
+    "DESCRIPTION": "roland:echo_ensemble NL Gain !M! roland:thought_gear. NL Apply 1 Vulnerable to target. NL If roland:resonance triggers, gain 4 Block and [E].",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain !M! roland:thought_gear. NL Apply 1 Vulnerable to target. NL If roland:resonance triggers, gain 4 Block and [E]."
+  },
+  "ThoughtGearsBrainwash_Algaria": {
+    "NAME": "Thought Gear: Brainwash",
+    "DESCRIPTION": "roland:echo_ensemble NL Apply !M! Weak to all enemies. NL Gain roland:thought_gear equal to twice the number of enemies. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Apply !M! Weak to all enemies. NL Gain roland:thought_gear equal to twice the number of enemies. NL Exhaust "
+  },
+  "ThoughtGearsStrangulation_Algaria": {
+    "NAME": "Thought Gear: Strangulation",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. NL Deal 1 more damager per 5 roland:thought_gear. NL If roland:resonance triggers, deal 1 more damage and gain 2 roland:thought_gear.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. NL Deal 1 more damager per 5 roland:thought_gear. NL If roland:resonance triggers, deal 1 more damage and gain 2 roland:thought_gear."
+  },
+  "ThoughtGearsSeance_Algaria": {
+    "NAME": "Thought Gear: Seance",
+    "DESCRIPTION": "roland:echo_ensemble NL Requires at least 10 roland:thought_gear. NL Consume 10 roland:thought_gear, deal !D! damage to ALL enemies. NL Reduce ALL enemies' damage by 100% this turn.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Requires at least 10 roland:thought_gear. NL Consume 10 roland:thought_gear, deal !D! damage to ALL enemies. NL Reduce ALL enemies' damage by 100% this turn."
+  },
+  "CookingPreparation_Algaria": {
+    "NAME": "Cooking Prep",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Add *Chop *and *Grind to hand. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Add *Chop *and *Grind to hand. NL Exhaust "
+  },
+  "CookingPreparation_1_Algaria": {
+    "NAME": "Chop and Grind",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Add *Seasoning to draw pile. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Add *Seasoning to draw pile. NL Exhaust "
+  },
+  "CookingPreparation_2_Algaria": {
+    "NAME": "Seasoning",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage NL Add *Taste *Test to draw pile. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage NL Add *Taste *Test to draw pile. NL Exhaust. "
+  },
+  "CookingPreparation_3_Algaria": {
+    "NAME": "Taste Test",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Add *Dinner *Time to draw pile. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Add *Dinner *Time to draw pile. NL Exhaust. "
+  },
+  "CookingPreparation_4_Algaria": {
+    "NAME": "Dinner Time",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL If fatal to target with ingredient, gain Max HP equal to 3x roland:ingredient stacks. NL Add a *Cooking *Prep to hand. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL If fatal to target with ingredient, gain Max HP equal to 3x roland:ingredient stacks. NL Add a *Cooking *Prep to hand. NL Exhaust "
+  },
+  "HoHei_Algaria": {
+    "NAME": "Hoohey's Performance",
+    "DESCRIPTION": "Every 2 turns, apply 1 Weak to ALL enemies.",
+    "UPGRADE_DESCRIPTION": "Every 2 turns, apply 1 Weak to ALL enemies."
+  },
+  "WaWu_Algaria": {
+    "NAME": "Wanwu's Performance",
+    "DESCRIPTION": "Every 2 turns, apply 1 Vulnerable to ALL enemies.",
+    "UPGRADE_DESCRIPTION": "Every 2 turns, apply 1 Vulnerable to ALL enemies."
+  },
+  "GuOu_Algaria": {
+    "NAME": "Guru's Performance",
+    "DESCRIPTION": "Every 2 turns, get 2 temporary Strength.",
+    "UPGRADE_DESCRIPTION": "Every 2 turns, get 2 temporary Strength."
+  },
+  "BremenBand_Algaria": {
+    "NAME": "Brehen Band",
+    "DESCRIPTION": "roland:echo_ensemble NL Choose one Bremen member to perform: NL Hoohey: Apply Weak to ALL enemies. NL Wanwu: Apply Vulnerable to ALL enemies. NL Gugu: Gain 2 temporary Strength. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Choose one Bremen member to perform: NL Hoohey: Apply Weak to ALL enemies. NL Wanwu: Apply Vulnerable to ALL enemies. NL Gugu: Gain 2 temporary Strength. NL Exhaust. "
+  },
+  "PeakEnsemble_Algaira": {
+    "NAME": "Peak Ensemble",
+    "DESCRIPTION": "roland:echo_ensemble NL roland:bremen_band NL Deal !D! damage. NL If *Hoohey is present, apply !M! Weak. NL If *Wanwu is present, apply !M! Vulnerable. NL If *Gugu is present, gain !M! Strength.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL roland:bremen_band NL Deal !D! damage. NL If *Hoohey is present, apply !M! Weak. NL If *Wanwu is present, apply !M! Vulnerable. NL If *Gugu is present, gain !M! Strength."
+  },
+  "OpeningCeremony_Algria": {
+    "NAME": "Grand Opening",
+    "DESCRIPTION": "Innate NL roland:echo_ensemble NL Gain !B! Block and !M! roland:counterattack. NL Reduce the cost of all cards in hand by 1 this turn.",
+    "UPGRADE_DESCRIPTION": "Innate NL roland:echo_ensemble NL Gain !B! Block and !M! roland:counterattack. NL Reduce the cost of all cards in hand by 1 this turn."
+  },
+  "HappyTogether_Algaria": {
+    "NAME": "Happy Together",
+    "DESCRIPTION": "roland:echo_ensemble NL Gain [E] [E] [E] NL Apply 1 Weak to self and target.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain [E] [E] [E] [E] NL Apply 1 Weak to target."
+  },
+  "SharpSir_Algaria": {
+    "NAME": "Mr. Blade",
+    "DESCRIPTION": "Consume all energy. NL Deal !D! damage to ALL enemies X + !M! times.",
+    "UPGRADE_DESCRIPTION": "Consume all energy. NL Deal !D! damage to ALL enemies X + !M! times."
+  },
+  "MissMermaid_Algaria": {
+    "NAME": "Miss Mermaid",
+    "DESCRIPTION": "Consume all Energy. NL ALL enemies lose X + !M! Strength this turn.",
+    "UPGRADE_DESCRIPTION": "Consume all Energy. NL ALL enemies lose X + !M! Strength this turn."
+  },
+  "MyFriends_Algaria": {
+    "NAME": "Friends!!!",
+    "DESCRIPTION": "roland:echo_ensemble NL Choose to trigger roland:mr_blade or roland:mermaid_miss.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Choose to trigger roland:mr_blade or roland:mermaid_miss."
+  },
+  "GolemLine_Algaria": {
+    "NAME": "Puppet Strings",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage to ALL enemies. NL Apply 1 roland:puppet_strings to the target. NL Cost increases by 1 each time this card is played.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage to ALL enemies. NL Apply 1 roland:puppet_strings to the target. NL Cost increases by 1 each time this card is played."
+  },
+  "OffensiveMagic_Algaria": {
+    "NAME": "Magic: Offense",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL If roland:resonance triggers, this hit deals 2 additional damage. NL If this deals 15 or more damage, remove a random buff from the target.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL If roland:resonance triggers, this hit deals 2 additional damage. NL If this deals 15 or more damage, remove a random buff from the target."
+  },
+  "DefendMagic_Algaria": {
+    "NAME": "Magic: Defense",
+    "DESCRIPTION": "roland:echo_ensemble NL Gain !M! roland:counterattack. NL If you have a debuff and more than 1 energy, consume [E] to remove a debuff.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain !M! roland:counterattack NL If you have a debuff and more than 1 energy, consume [E] to remove a debuff."
+  },
+  "Punch_Algaria": {
+    "NAME": "Punch",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Gain 1 temporary Strength. NL Add a *Kick to discard pile.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Gain 1 temporary Strength. NL Add a *Kick to discard pile."
+  },
+  "Kicks_Algaria": {
+    "NAME": "Kick",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Target loses 1 Strength this turn. NL Add a *Punch to the discard pile.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Target loses 1 Strength this turn. NL Add a *Punch to the discard pile."
+  },
+  "WolfTime_Algaira": {
+    "NAME": "Wolf Hour",
+    "DESCRIPTION": "roland:echo_ensemble NL Replace all basic Attacks by *Punch and all Defends by *Kick. NL Add 2 *Punch and *Kick to your hand.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Replace all basic Attacks by *Punch and all Defends by *Kick. NL Add 2 *Punch and *Kick to your hand."
+  },
+  "Overdrive_Algaria": {
+    "NAME": "Overdrive",
+    "DESCRIPTION": "roland:echo_ensemble NL Draw !M! cards. NL Exhaust. ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Draw !M! cards. NL Exhaust. "
+  },
+  "Beaten_Algaria": {
+    "NAME": "Beaten",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Gain roland:counterattack equal to damage dealt. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Gain roland:Coucounterattacknter equal to damage dealt. NL Exhaust "
+  },
+  "ThirstBlood_Algaria": {
+    "NAME": "Bloodthirst",
+    "DESCRIPTION": "roland:echo_ensemble NL When dealing damage, heal 1 HP (max 10 per turn). NL If you heal less than 5 HP, lose 1 Strength. NL If you heal 10 HP, gain 1 Strength.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL When dealing damage, heal 1 HP (max 10 per turn). NL If you heal less than 5 HP, lose 1 Strength. NL If you heal 10 HP, gain 1 Strength."
+  },
+  "ScarletClaws_Algaria": {
+    "NAME": "Scarlet Claws",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. NL Heal 2 HP per hit.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. NL Heal 2 HP per hit."
+  },
+  "BloodAbsorption_Algaria": {
+    "NAME": "Blood Absorption",
+    "DESCRIPTION": "roland:echo_ensemble NL Consume all roland:blood, drain !M! + consumed roland:blood /10 Max HP from target. NL If roland:blood is lower than 10 lose 8 HP to gain 16 roland:blood.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Consume all roland:blood, drain !M! + consumed roland:blood /10 Max HP from target. NL If roland:blood is lower than 10 lose 8 HP to gain 16 roland:blood."
+  },
+  "LoudSounds_Algaria": {
+    "NAME": "Loud Sounds",
+    "DESCRIPTION": "roland:echo_ensemble NL At turn start, 50% chance: NL Random enemy loses !M! Strength temporarily NL Or player gain !M! temporary Strength.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL At turn start, 50% chance: NL Random enemy loses !M! Strength temporarily NL Or player gain !M! temporary Strength."
+  },
+  "Mathematician_Algaria": {
+    "NAME": "Mathematician",
+    "DESCRIPTION": "The check for roland:resonance happens after spending your energy for the card instead of before spending your energy. NL At the start of your turn, increase or decrese the enemy’s roland:vibration by 1 based on the difference between your Energy and their roland:vibration. NL Playing this card again reverts the effect. ",
+    "UPGRADE_DESCRIPTION": "The check for roland:resonance happens after spending your energy for the card instead of before spending your energy. NL At the start of your turn, increase or decrese the enemy’s roland:vibration by 1 based on the difference between your Energy and their roland:vibration. NL Playing this card again reverts the effect."
+  },
+
+  "Psionic_Resonance_Algaria": {
+    "NAME": "Psionic Resonance",
+    "DESCRIPTION": " When roland:resonance triggers, it will be considered as triggered !M! extra times and deal 1 damage to all enemies.",
+    "UPGRADE_DESCRIPTION": " When roland:resonance triggers, it will be considered as triggered !M! extra times and deal 1 damage to all enemies."
+  },
+
+  "Anger_Branding_Algaria": {
+    "NAME": "Anger Branding",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL If target has roland:burn, gain [E] and draw 1 card. NL If roland:resonance triggers, apply !M! roland:burn to enemy.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL If target has roland:burn, gain [E] and draw 1 card. NL If roland:resonance triggers, apply !M! roland:burn to enemy."
+  },
+  "Stepped_forward_Algaria": {
+    "NAME": "Stand Forward",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage to ALL enemies. NL Damage increases by !M! for each enemy intending to Attack.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage to ALL enemies. NL Damage increases by !M! for each enemy intending to Attack."
+  },
+  "Scorching_Shield_Algaria": {
+    "NAME": "Scorching Shield",
+    "DESCRIPTION": "roland:echo_ensemble NL Gain Block equal to total roland:burn stacks on ALL enemies.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain Block equal to twice the total roland:burn stacks on ALL enemies."
+  },
+  "Blazing_Sword_Algaria": {
+    "NAME": "Blazing Sword",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage and apply !M! roland:burn 3 times. NL If roland:resonance triggers, apply 1 additional roland:burn.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage and apply !M! roland:burn 3 times. NL If roland:resonance triggers, apply 1 additional roland:burn."
+  },
+  "Grieving_Remnant_Sun_Algaria": {
+    "NAME": "Grieving Remnant Sun",
+    "DESCRIPTION": "roland:echo_ensemble NL Playable only if hand contains no other Skill cards! NL Apply roland:burn to ALL enemies equal to !M! times the number of roland:resonance triggered this combat. NL Add a *Burning *Blow to hand. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Playable only if hand contains no other Skill cards! NL Apply roland:burn to ALL enemies equal to !M! times the number of roland:resonance triggered this combat. NL Add a *Burning *Blow to hand. NL Exhaust ",
+    "EXTENDED_DESCRIPTION": [
+      " NL Triggered ",
+      " times of roland:resonance ",
+      " NL Will apply ",
+      " stacks of roland:burn "
+    ]
+  },
+  "Burning_Blow_Algaria": {
+    "NAME": "Burning Blow",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage (based on total roland:burn applied by *Grieving *Remnant *Sun). NL If roland:resonance triggers, apply 8 roland:burn.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage (based on total roland:burn applied by *Grieving *Remnant *Sun). NL If roland:resonance triggers, apply 8 roland:burn."
+  },
+  "Shackled_Algaria": {
+    "NAME": "Shackled",
+    "DESCRIPTION": "roland:echo_ensemble NL Apply 1 Weak to target per !M! roland:burn it has. NL Exhaust ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Apply 1 Weak to target per !M! roland:burn it has. NL Exhaust "
+  },
+  "No_Fear_Regrets_Algaria": {
+    "NAME": "No Fear, No Regrets",
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Damage increases by !M! per Weak on target. NL If roland:resonance triggers, apply 1 Weak.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Damage increases by !M! per Weak on target. NL If roland:resonance triggers, apply 1 Weak."
+  },
+  "ThoughtGearsPerpetual_motion_Algaria": {
+    "NAME": "Thought Gear: Perpetual Motion",
+    "DESCRIPTION": "roland:echo_ensemble NL When playing a card, gain !M! roland:thought_gear per [E] spent.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL When playing a card, gain !M! roland:thought_gear per [E] spent."
+  },
+  "Steam_Eruption_Algaria": {
+    "NAME": "Steam Eruption",
+    "DESCRIPTION": "roland:echo_ensemble NL Apply !M! roland:smoke to self and ALL enemies. NL Reduce self-applied roland:smoke by 1 per 5 roland:thought_gear.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Apply !M! roland:smoke to self and ALL enemies. NL Reduce self-applied roland:smoke by 1 per 5 roland:thought_gear."
+  },
+
+  "Burning_Heart_Algaria": {
+    "NAME": "Burning_Heart",
+    "DESCRIPTION": "roland:echo_ensemble NL Gain 1 roland:burn when you Apply roland:burn to enemies. NL roland:burn damage taken on self is reduced by 20 NL For every 1 layer of roland:burn ;Damage increased by 1% ",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain 1 roland:burn when you Apply roland:burn to enemies. NL roland:burn damage taken on self is reduced by 20 NL For every 1 layer of roland:burn ;Damage increased by 1% "
+  }
+}

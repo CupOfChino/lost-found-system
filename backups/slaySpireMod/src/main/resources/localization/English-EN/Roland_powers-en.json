@@ -1,0 +1,218 @@
+{
+  "roland:DarkSlient": {
+    "NAME": "Black Silence",
+    "DESCRIPTIONS": [
+      "The next Attack card you play deals #y1.25x damage."
+    ]
+  },
+
+  "roland:Durandal": {
+    "NAME": "Durandal",
+    "DESCRIPTIONS": [
+      "At the start of your turn, consume #yhalf of your stacks to gain #yhalf as many  #y",
+      " point(s) of #ytemporary #yStrength ( #rmax #r5 points) ( #rno #rupper #rlimit #ron #rconsumed #rstacks). ",
+      "At the start of your turn, consume #yhalf of your stacks to gain an amount of #yequal  #y",
+      "At the start of your turn, consume #yhalf of your stacks to gain #dtwice  #y",
+      " point(s) of #ytemporary #yStrength (#rno upper limit on consumed stacks). "
+    ]
+  },
+
+  "roland:CounterAttack": {
+    "NAME": "Counterattack",
+    "DESCRIPTIONS": [
+      "When attacked, deal #b ",
+      " damage and reduce that many stacks to decrease damage taken."
+    ]
+  },
+
+  "roland:Kick": {
+    "NAME": "Dizziness",
+    "DESCRIPTIONS": [
+      "Your dealt damage is reduced by #y100%!"
+    ]
+  },
+
+  "roland:DarkSlientCount": {
+    "NAME": "Black Silence Counter",
+    "DESCRIPTIONS": [
+      "You have played #b ",
+      " different Black Silence’s Page cards. ",
+      "If the counter reaches 9, gain a powerful card.",
+      "Unused cards: "
+    ]
+  },
+
+  "roland:FinishWork": {
+    "NAME": "Finisher",
+    "DESCRIPTIONS": [
+      "Next #b ",
+      " Attack cards deal double damage."
+    ]
+  },
+
+  "roland:Fire": {
+    "NAME": "Burn",
+    "DESCRIPTIONS": [
+      "At the end of your turn, take #b ",
+      " damage and lose (1/3) #b ",
+      " stacks."
+    ]
+  },
+
+  "roland:GlowBlade": {
+    "NAME": "Blade of Searing Heat",
+    "DESCRIPTIONS": [
+      "Deal damage and apply #b ",
+      " layers of #yBurn to the target."
+    ]
+  },
+
+  "roland:MemoryWithHer": {
+    "NAME": "Memories of Her",
+    "DESCRIPTIONS": [
+      "Playing an Attack, Skill, or Power card grants X #yDurandal stacks, draws X cards, or heals X HP respectively (X equals current stacks)."
+    ]
+  },
+
+  "roland:Hunting": {
+    "NAME": "Assigned Target",
+    "DESCRIPTIONS": [
+      "Take #b+3~6 more damage from attacks."
+    ]
+  },
+
+  "roland:MostPainfulMemory": {
+    "NAME": "Most Painful Memory",
+    "DESCRIPTIONS": [
+      "#yDurandal stacks no longer naturally decrease; at the start of your turn, #yDurandal +2; at the end of your turn, deal half its value as damage to all enemies.(#ymax 20)"
+    ]
+  },
+
+  "roland:Revenge": {
+    "NAME": "Vengeance",
+    "DESCRIPTIONS": [
+      "#yCounterattack will not fade at the start of your turn; its damage increases by #b1.5x. Does not stack."
+    ]
+  },
+
+  "roland:DefendCounterAttack": {
+    "NAME": "Defensive Counter",
+    "DESCRIPTIONS": [
+      "At the end of your turn, gain #y ",
+      " stacks of #yCounterattack."
+    ]
+  },
+
+  "roland:RemnantsPast": {
+    "NAME": "Echoes of the Past",
+    "DESCRIPTIONS": [
+      "Each time you play a #yMemory card, draw #b ",
+      " cards."
+    ]
+  },
+
+  "roland:Resonance": {
+    "NAME": "Resonance",
+    "DESCRIPTIONS": [
+      "Next #y ",
+      " Black Silence’s Page will be played an additional time (will not exhaust naturally)."
+    ]
+  },
+
+  "roland:Lies": {
+    "NAME": "Lies",
+    "DESCRIPTIONS": [
+      "At the start of your turn and after playing any hand card, randomly change all cards' cost, type, and upgrade state."
+    ]
+  },
+
+  "roland:Sharpening": {
+    "NAME": "Weapon Sharpening",
+    "DESCRIPTIONS": [
+      "At the start of your turn, gain #b ",
+      " stacks of #yDurandal."
+    ]
+  },
+
+  "roland:Geon": {
+    "NAME": "Geon",
+    "DESCRIPTIONS": [
+      "At the start of your turn, gain #b ",
+      " stacks of temporary Strength."
+    ]
+  },
+
+  "roland:Gon": {
+    "NAME": "Gon",
+    "DESCRIPTIONS": [
+      "#yReduce damage taken by #b ",
+      " points."
+    ]
+  },
+
+  "roland:Gam": {
+    "NAME": "Gam",
+    "DESCRIPTIONS": [
+      "At the start of your turn, gain #b ",
+      " Energy."
+    ]
+  },
+
+  "roland:Ri": {
+    "NAME": "Ri",
+    "DESCRIPTIONS": [
+      "At the start of your turn, draw #b ",
+      " cards."
+    ]
+  },
+
+  "roland:Death_power": {
+    "NAME": "Life and Death Threshold",
+    "DESCRIPTIONS": [
+      "Subsequent uses of #b ",
+      " copies of *Memory - Shi Association have a 4% chance to deal 4 or 444 damage, otherwise deal 44 damage."
+    ]
+  },
+
+  "roland:MemoryCount": {
+    "NAME": "Memory Count",
+    "DESCRIPTIONS": [
+      "Energy required for some cards."
+    ]
+  },
+
+  "roland:Smoke": {
+    "NAME": "Smoke",
+    "DESCRIPTIONS": [
+      "Take #b ",
+      "% more damage. If you have 10 stacks, gain 1 temporary Strength."
+    ]
+  },
+
+  "roland:DisappearPower": {
+    "NAME": "Veil of Smoke",
+    "DESCRIPTIONS": [
+      "Smoke no longer decreases automatically and does not increase damage taken. Instead, it increases damage dealt."
+    ]
+  },
+
+  "roland:Durandal_Restrictions_lifted": {
+    "NAME": "Durandal: Restrictions Lifted",
+    "DESCRIPTIONS": [
+      " The cap on #ytemporary #yStrength gained through #yDurandal has been removed. ",
+      " #yDurandal's effect changes to: ",
+      " When #yDurandal stacks are less than 20, consuming 2 #yDurandal grants 1 #ytemporary #yStrength. ",
+      " When #yDurandal stacks are between 20 and 40, consuming 1 #yDurandal grants 1 #ytemporary #yStrength; ",
+      " When #yDurandal stacks exceed 40, consuming 1 #yDurandal grants 2 #ytemporary #yStrength. "
+    ]
+  },
+
+  "roland:Durandal_Erupt": {
+    "NAME": "Durandal: Eruption",
+    "DESCRIPTIONS": [
+      " For this turn and the next #y",
+      " turns, using #yBlackSilencePage will not consume #yDurandal stacks. ",
+      " You can still trigger its additional effects even if you don't have enough #yDurandal. "
+    ]
+  }
+}
