@@ -32,7 +32,7 @@ public class Indomitable_Roland extends CustomCard {
     public static final String IMG_PATH = "img/cards_Roland/Indomitable_Roland.png";
 
     public Indomitable_Roland() {
-        super(ID, NAME, IMG_PATH, 3, DESCRIPTION,
+        super(ID, NAME, IMG_PATH, 2, DESCRIPTION,
                 CardType.ATTACK,
                 AbstractCardEnum.Roland_COLOR,
                 CardRarity.COMMON,
@@ -44,17 +44,23 @@ public class Indomitable_Roland extends CustomCard {
     public void upgrade() {
         if (!upgraded) {
             upgradeName();
-            upgradeBaseCost(2);
+            rawDescription = UPGRADE_DESCRIPTION;
+            initializeDescription();
         }
     }
+    private int damageFromMissingHp(AbstractPlayer player) {
+        int missing = Math.max(0, player.maxHealth - player.currentHealth);
+        return upgraded ? missing + missing / 2 : missing;
+    }
+
     @Override
-    public void applyPowers(){
+    public void applyPowers() {
         super.applyPowers();
-        int count = 0;
-        count = (AbstractDungeon.player.maxHealth - AbstractDungeon.player.currentHealth)*2;
-        this.rawDescription = cardStrings.DESCRIPTION;
-        this.rawDescription += cardStrings.EXTENDED_DESCRIPTION[0] + count;
-        this.rawDescription += cardStrings.EXTENDED_DESCRIPTION[1];
+        rawDescription = upgraded ? UPGRADE_DESCRIPTION : DESCRIPTION;
+        if (AbstractDungeon.player != null) {
+            rawDescription += cardStrings.EXTENDED_DESCRIPTION[0] + damageFromMissingHp(AbstractDungeon.player)
+                    + cardStrings.EXTENDED_DESCRIPTION[1];
+        }
         initializeDescription();
     }
 
@@ -67,15 +73,7 @@ public class Indomitable_Roland extends CustomCard {
     public void use(AbstractPlayer abstractPlayer, AbstractMonster abstractMonster) {
         if (abstractPlayer == null || abstractMonster == null) return;
 
-        // 计算已损失的生命值
-        int lostHealth = abstractPlayer.maxHealth - abstractPlayer.currentHealth;
-
-        // 双倍伤害
-        int damageAmount = lostHealth * 2;
-
-        // 创建伤害信息
-        DamageInfo info = new DamageInfo(abstractPlayer, damageAmount, this.damageTypeForTurn);
-
+        DamageInfo info = new DamageInfo(abstractPlayer, damageFromMissingHp(abstractPlayer), damageTypeForTurn);
         addToBot(new DamageAction(abstractMonster, info, AbstractGameAction.AttackEffect.BLUNT_LIGHT));
     }
 

@@ -15,10 +15,13 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import roland.patches.AbstractCardEnum;
 import powers.CounterAttack;
 import powers.DarkSlientCount;
-import powers.Durandal;
-import powers.Durandal_Erupt;
 
-public class OldMan_Roland extends CustomCard {
+public class OldMan_Roland extends CustomCard implements ResourceBonus.DurandalPage {
+    @Override
+    public int requiredStacks() {
+        return 4;
+    }
+
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("OldMan_Roland");
 
     public static final String NAME = cardStrings.NAME;
@@ -34,8 +37,6 @@ public class OldMan_Roland extends CustomCard {
                 AbstractCardEnum.Roland_COLOR, CardRarity.UNCOMMON, CardTarget.ENEMY);
         this.baseDamage = 4;
         this.baseBlock = 2;
-        this.baseMagicNumber = 1;
-        this.magicNumber = this.baseMagicNumber;
         this.cardsToPreview = (AbstractCard) new Furious_Roland();
     }
 
@@ -66,32 +67,13 @@ public class OldMan_Roland extends CustomCard {
         // 使用卡牌时记录这张书页
         power.addPage(currentCardID);
 
-        // 主要伤害 + 护盾 + 能量 + 抽牌
+        // 主要伤害 + 格挡 + 抽牌
         addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
         AbstractDungeon.actionManager.addToBottom(new GainBlockAction(p, p, this.block));
-        addToBot(new GainEnergyAction(1));
         addToBot(new DrawCardAction(p, 1));
 
-        boolean triggered = false;
-
-        // 检查是否有 Durandal_Erupt
-        for (AbstractPower pow : p.powers) {
-            if (pow.ID.equals(Durandal_Erupt.POWER_ID)) {
-                // 有 Erupt，直接触发效果，不判断 Durandal
-                addToBot(new DrawCardAction(p, this.magicNumber));
-                pow.flash(); // 可选：闪烁一下提示
-                triggered = true;
-                break;
-            }
-        }
-
-        // 如果没有触发过，并且有 Durandal 且层数足够
-        if (!triggered) {
-            Durandal durandal = (Durandal) p.getPower("roland:Durandal");
-            if (durandal != null && durandal.amount >= 4) {
-                addToBot(new ApplyPowerAction(p, p, new Durandal(p, -4), -4));
-                addToBot(new DrawCardAction(p, this.magicNumber));
-            }
+        if (activateDurandalBonus(p)) {
+            addToBot(new GainEnergyAction(2));
         }
     }
 
@@ -101,7 +83,6 @@ public class OldMan_Roland extends CustomCard {
             upgradeName();
             this.upgradeDamage(2);
             this.upgradeBlock(2);
-            this.upgradeMagicNumber(1);
         }
     }
 

@@ -49,8 +49,9 @@ public class SlashAction extends AbstractGameAction {
         }
 
         // 添加抽牌动作
-        if (count > 0) {
-            addToTop(new DrawCardAction(player, count));
+        int draws = count / 2;
+        if (draws > 0) {
+            addToTop(new DrawCardAction(player, draws));
         }
 
         isDone = true;

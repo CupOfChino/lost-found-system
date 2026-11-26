@@ -21,50 +21,50 @@
 
   "OldMan_Roland": {
     "NAME": "老男孩工坊",
-    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 NL 获得 !B! 点 格挡  NL 抽1张牌，恢复 [E] NL 消耗4点 roland:杜兰达尔 抽取 !M! 张牌 ",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 NL 获得 !B! 点 格挡  NL 抽1张牌，恢复 [E] NL 消耗4点 roland:杜兰达尔 抽取 !M! 张牌 "
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害，获得 !B! 点 格挡 ，抽1张牌。 NL 消耗4层 roland:杜兰达尔 恢复 [E] [E] 。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害，获得 !B! 点 格挡 ，抽1张牌。 NL 消耗4层 roland:杜兰达尔 恢复 [E] [E] 。"
   },
 
   "Mo_Roland": {
     "NAME": "墨工坊",
-    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 NL 如果上一牌打出的是技能牌，恢复 [E] [E] ，抽1张牌 NL 消耗2层 roland:杜兰达尔 获得5层 roland:反击 ",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 NL 如果上一牌打出的是技能牌，恢复 [E] [E] [E] ，抽1张牌。 NL 消耗2层 roland:杜兰达尔 获得5层 roland:反击 "
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害。 NL 若本回合上一张牌是技能牌，抽1张牌并恢复 [E] 。 NL 消耗2层 roland:杜兰达尔 额外抽1张牌。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害。 NL 若本回合上一张牌是技能牌，抽1张牌并恢复 [E] [E] 。 NL 消耗2层 roland:杜兰达尔 额外抽1张牌。"
   },
 
   "LangYa_Roland": {
     "NAME": "琅琊工坊",
-    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 !M! 次 NL 消耗3层 roland:杜兰达尔 使得伤害提高 !M! 点 ",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 !M! 次 NL 消耗3层 roland:杜兰达尔 使得伤害提高 !M! 点 "
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 !M! 次。 NL 消耗4层 roland:杜兰达尔 ，每段伤害提高 !M! 点。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害 !M! 次。 NL 消耗4层 roland:杜兰达尔 ，每段伤害提高 !M! 点。"
   },
 
   "ALS_Roland": {
     "NAME": "阿拉斯工坊",
-    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次。 NL 造成伤害减少目标一点 力量 。 NL 消耗4层 roland:杜兰达尔 额外触发一次 ",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次。 NL 造成伤害减少目标一点 力量 施加一层 虚弱 NL 消耗4层 roland:杜兰达尔 额外触发一次 "
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次。每段未被完全格挡的伤害施加1层 虚弱 。 NL 消耗4层 roland:杜兰达尔 ，每段打穿格挡时额外降低1点 力量 。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次。每段未被完全格挡的伤害施加1层 虚弱 。 NL 消耗4层 roland:杜兰达尔 ，每段打穿格挡时额外降低1点 力量 。"
   },
 
   "BeechTrees_Roland": {
     "NAME": "榉树工坊",
-    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次。 NL 获得 !M! 层 roland:反击 NL 抽一张牌 NL 消耗2层 roland:杜兰达尔 恢复 [E] ",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次。 NL 获得 !M! 层 roland:反击 NL 抽一张牌 NL 消耗2层 roland:杜兰达尔 恢复 [E] "
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次，抽1张牌。 NL 消耗3层 roland:杜兰达尔 获得 !M! 层 roland:反击 。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次，抽1张牌。 NL 消耗3层 roland:杜兰达尔 获得 !M! 层 roland:反击 。"
   },
 
   "LuoJi_Roland": {
     "NAME": "逻辑工作室",
-    "DESCRIPTION": " roland:漆黑噤默书页  NL 消耗2点 roland:杜兰达尔 对所有敌人施加一层 易伤 NL 造成 !D! 点伤害 !M! 次",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页  NL 消耗2点 roland:杜兰达尔 对所有敌人施加一层 易伤 NL 造成 !D! 点伤害 !M! 次"
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 消耗2层 roland:杜兰达尔 ，先对所有敌人施加1层 易伤 。 NL 对所有敌人造成 !D! 点伤害 !M! 次。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 消耗2层 roland:杜兰达尔 ，先对所有敌人施加1层 易伤 。 NL 对所有敌人造成 !D! 点伤害 !M! 次。"
   },
 
   "KaLiSiTa_Roland": {
     "NAME": "卡莉斯塔工作室",
-    "DESCRIPTION": " roland:漆黑噤默书页  NL 造成 !D! 点伤害两次。 NL 获得 !M! 层 roland:反击 NL 尝试消耗3点 roland:杜兰达尔 额外获得8层 roland:反击 ",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页  NL 造成 !D! 点伤害两次。 NL 获得 !M! 层 roland:反击 NL 尝试消耗3点 roland:杜兰达尔 额外获得8层 roland:反击 "
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次，获得 !M! 层 roland:反击 。 NL 消耗3层 roland:杜兰达尔 额外获得4层 roland:反击 。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害两次，获得 !M! 层 roland:反击 。 NL 消耗3层 roland:杜兰达尔 额外获得6层 roland:反击 。"
   },
 
   "LunPan_Roland": {
     "NAME": "轮盘重工",
-    "DESCRIPTION": " roland:漆黑噤默书页  NL 造成 !D! 点伤害。 NL 当伤害大于敌人攻击意图数值时，让敌人 roland:眩晕 NL 如果 roland:杜兰达尔 大于8，费用降低1点 ",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页  NL 造成 !D! 点伤害。 NL 当伤害大于敌人攻击意图数值时，让敌人 roland:眩晕 NL 如果 roland:杜兰达尔 大于8，费用降低1点 "
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害。若实际伤害超过目标攻击意图的单段伤害，其意图变为眩晕，原招延后一回合。 NL 至少有9层 roland:杜兰达尔 时少耗 [E] 。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害。若实际伤害超过目标攻击意图的单段伤害，其意图变为眩晕，原招延后一回合。 NL 至少有9层 roland:杜兰达尔 时少耗 [E] 。"
   },
 
   "Furious_Roland": {
@@ -102,9 +102,9 @@
   },
 
   "MemoryWithHer_Roland": {
-    "NAME": "与她的回忆",
-    "DESCRIPTION": " roland:记忆 NL 获得 [E] ，抽 !M! 张牌 NL 获得 !M! 层 roland:与她的回忆 NL 添加1张 *追忆·漆黑噤默 到手牌 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 获得 [E] [E] ，抽 !M! 张牌 NL 获得 !M! 层 roland:与她的回忆 NL 添加1张 *追忆·漆黑噤默+ 到手牌 NL 消耗 "
+    "NAME": "回忆",
+    "DESCRIPTION": "roland:记忆 NL 恢复 [E] ，抽 !M! 张牌，获得 !M! 层 roland:回忆 。 NL 将一张 *追忆·漆黑噤默 加入手牌。 NL 消耗",
+    "UPGRADE_DESCRIPTION": "roland:记忆 NL 恢复 [E] [E] ，抽 !M! 张牌，获得 !M! 层 roland:回忆 。 NL 将一张 *追忆·漆黑噤默+ 加入手牌。 NL 消耗"
   },
 
   "LookBackDarkSlient_Roland": {
@@ -251,8 +251,8 @@
 
   "Indomitable_Roland": {
     "NAME": "百折不挠",
-    "DESCRIPTION": " 对敌人造成已损失生命值*2的伤害 ",
-    "UPGRADE_DESCRIPTION": " 对敌人造成已损失生命值*2的伤害 ",
+    "DESCRIPTION": "造成等同于自身已损失生命值的伤害。",
+    "UPGRADE_DESCRIPTION": "造成自身已损失生命值1.5倍的伤害（向下取整）。",
     "EXTENDED_DESCRIPTION": [
       " NL 可以造成 ",
       " 点伤害 "
@@ -333,8 +333,8 @@
 
   "Slash_Roland": {
     "NAME": "连击",
-    "DESCRIPTION": " 造成 !D! 点伤害，抽1张牌 NL 费用降低量和重复使用次数等同于卡组中同名卡牌的数量 ",
-    "UPGRADE_DESCRIPTION": " 造成 !D! 点伤害，抽1张牌 NL 费用降低量和重复使用次数等同于卡组中同名卡牌的数量 "
+    "DESCRIPTION": "主牌组每有1张同名牌，本牌少耗1费，造成一次 !D! 点伤害。每有2张同名牌，抽1张牌。",
+    "UPGRADE_DESCRIPTION": "主牌组每有1张同名牌，本牌少耗1费，造成一次 !D! 点伤害。每有2张同名牌，抽1张牌。"
   },
 
   "Geon_Roland": {

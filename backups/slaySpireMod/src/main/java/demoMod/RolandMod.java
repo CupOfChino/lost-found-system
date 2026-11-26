@@ -40,7 +40,7 @@ import powers.DarkSlientCount;
 import relics.*;
 
 @SpireInitializer
-public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber,AddAudioSubscriber, PostExhaustSubscriber, PostBattleSubscriber, PostDungeonInitializeSubscriber, EditCharactersSubscriber, PostInitializeSubscriber, EditRelicsSubscriber, EditCardsSubscriber, EditStringsSubscriber, OnCardUseSubscriber, EditKeywordsSubscriber, OnPowersModifiedSubscriber, PostDrawSubscriber, PostEnergyRechargeSubscriber {
+public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber,AddAudioSubscriber, PostExhaustSubscriber, PostBattleSubscriber, OnStartBattleSubscriber, PostDungeonInitializeSubscriber, EditCharactersSubscriber, PostInitializeSubscriber, EditRelicsSubscriber, EditCardsSubscriber, EditStringsSubscriber, OnCardUseSubscriber, EditKeywordsSubscriber, OnPowersModifiedSubscriber, PostDrawSubscriber, PostEnergyRechargeSubscriber {
 
     private static final String MOD_BADGE = "img/UI_Roland/badge.png";
     //攻击、技能、能力牌的图片(512)
@@ -176,7 +176,7 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber,A
         BaseMod.addKeyword("roland", "Finisher", new String[]{"finisher"}, "Your next #yX Attack cards deal double damage.");
         BaseMod.addKeyword("roland", "Burn", new String[]{"burn"}, "Take #ydamage #yequal #yto #ythis #ydebuff's #yamount at the end of your turn.");
         BaseMod.addKeyword("roland", "BladeOfSearingHeat", new String[]{"blade_of_searing_heat"}, "Apply #yX Burn whenever you deal unblocked damage.");
-        BaseMod.addKeyword("roland", "MemoriesOfHer", new String[]{"memories_of_her"}, "#yGain #yX #yDurandal when playing an #yAttack, #ydraw #yX #ycards when playing a #ySkill, and #yheal #yX #yHP when playing a #yPower. X equals this #yeffect's #yamount.");
+        BaseMod.addKeyword("roland", "Recollection", new String[]{"recollection", "memories_of_her"}, "#yGain #yX #yDurandal when playing an #yAttack, #ydraw #y1 #ycard when playing a #ySkill, and #yheal #yX #yHP when playing a #yPower. X equals this #yeffect's #yamount.");
         BaseMod.addKeyword("roland", "Memory", new String[]{"memory"}, "Cards with the Memory keyword.");
         BaseMod.addKeyword("roland", "AssignedTarget", new String[]{"assigned_target"}, "Your target is assigned. All attacks deal #y+3~6 more damage to you.");
         BaseMod.addKeyword("roland", "MadOrlando", new String[]{"mad_or_lando"}, " #yDurandal no longer decreases. At the start of your turn, gain #y2 #yDurandal . At the end of your turn, deal #yDurandal #y+ #y2 damage to all enemies.");
@@ -214,7 +214,7 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber,A
         BaseMod.addKeyword("roland", "收尾", new String[]{"收尾"}, "使用的下 #yX张攻击牌 造成双倍伤害。");
         BaseMod.addKeyword("roland", "烧伤", new String[]{"烧伤"}, "回合结束时受到等同于层数的伤害。");
         BaseMod.addKeyword("roland", "燃烧刀", new String[]{"燃烧刀"}, "造成未被格挡的伤害时施加 #yX层烧伤 。");
-        BaseMod.addKeyword("roland", "与她的回忆", new String[]{"与她的回忆"}, "打出攻击牌、技能牌、能力牌分别获得X层杜兰达尔 、抽X张牌、恢复X点生命（X等同于效果层数）");
+        BaseMod.addKeyword("roland", "回忆", new String[]{"回忆", "与她的回忆"}, "打出攻击牌、技能牌、能力牌分别获得X层杜兰达尔 、抽1张牌、恢复X点生命（X等同于效果层数）");
         BaseMod.addKeyword("roland", "记忆", new String[]{"记忆"}, "记忆类卡牌");
         BaseMod.addKeyword("roland", "委托目标", new String[]{"委托目标"}, "受到攻击伤害增加 #y3~6 点");
         BaseMod.addKeyword("roland", "疯狂的奥兰多", new String[]{"疯狂的奥兰多"}, " #y杜兰达尔 不再减少，回合开始时获得 #y2层 #y杜兰达尔 ;回合结束时对所有敌人造成 #y杜兰达尔 #y+2 伤害");
@@ -520,6 +520,11 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber,A
 
     }
 
+
+    @Override
+    public void receiveOnBattleStart(AbstractRoom room) {
+        actions.BloodAbsorption_Action.resetForCombat();
+    }
 
     @Override
     public void receivePostBattle(AbstractRoom room) {

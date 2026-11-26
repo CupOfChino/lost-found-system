@@ -13,15 +13,17 @@ import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import roland.patches.AbstractCardEnum;
-import powers.CounterAttack;
 import powers.DarkSlientCount;
-import powers.Durandal;
 import vfx.MoAttackEffect;
 
-import java.awt.*;
 import java.util.List;
 
-public class Mo_Roland extends CustomCard {
+public class Mo_Roland extends CustomCard implements ResourceBonus.DurandalPage {
+    @Override
+    public int requiredStacks() {
+        return 2;
+    }
+
 
     public static final String ID = "Mo_Roland";
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
@@ -33,7 +35,7 @@ public class Mo_Roland extends CustomCard {
 
     private static final int COST = 2;
     private static final int DAMAGE = 11;
-    private static final int MAGIC_NUMBER = 2;
+    private static final int MAGIC_NUMBER = 1;
     private static final int UPGRADE_DAMAGE = 4;
     private static final int UPGRADE_MAGIC = 1;
 
@@ -47,7 +49,6 @@ public class Mo_Roland extends CustomCard {
         this.magicNumber = this.baseMagicNumber;
         this.cardsToPreview = new Furious_Roland();
 
-        // 初始化时也检查一次发光状态
     }
 
     @Override
@@ -84,16 +85,13 @@ public class Mo_Roland extends CustomCard {
             addToBot(new DrawCardAction(p, 1));
         }
 
-        Durandal durandal = (Durandal) p.getPower("roland:Durandal");
-
-        if (durandal != null && durandal.amount >= 2) {
-            addToBot(new ApplyPowerAction(p, p, new Durandal(p, -2), -2));
-            addToTop(new ApplyPowerAction(p, p, new CounterAttack(p, 5)));
+        if (activateDurandalBonus(p)) {
+            addToBot(new DrawCardAction(p, 1));
         }
     }
 
     /**
-     * 检查上一张是否是技能牌
+     * 手牌高亮读末张；引擎在 use 前已将本牌入列，结算读倒数第二张。
      */
     private boolean previousCardWasSkill(int offset) {
         List<AbstractCard> played = AbstractDungeon.actionManager.cardsPlayedThisTurn;

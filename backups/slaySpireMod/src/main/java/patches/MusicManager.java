@@ -39,7 +39,7 @@ public class MusicManager implements PostBattleSubscriber, StartGameSubscriber {
 
     @Override
     public void receivePostBattle(AbstractRoom room) {
-        if (CustomScene.active()) {
+        if (CustomScene.belongsTo(room)) {
             CardCrawlGame.music.silenceTempBgmInstantly();
             AbstractDungeon.scene.fadeInAmbiance();
         }

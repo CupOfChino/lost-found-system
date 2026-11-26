@@ -13,16 +13,19 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.StrengthPower;
 import com.megacrit.cardcrawl.powers.VulnerablePower;
 import roland.patches.AbstractCardEnum;
 import patches.CardsTagsEnum;
 import powers.DarkSlientCount;
-import powers.Durandal;
 import powers.MemoryCount;
 
-public class MemoryFinen_Roland extends CustomCard {
+public class MemoryFinen_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return magicNumber;
+    }
+
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("MemoryFinen_Roland");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -64,11 +67,10 @@ public class MemoryFinen_Roland extends CustomCard {
 
         addToBot(new ApplyPowerAction(p, p, new MemoryCount(p, 2), 2));
 
-        MemoryCount memoryCount = (MemoryCount) p.getPower("roland:MemoryCount");
 
-        if (memoryCount != null && memoryCount.amount >= this.magicNumber) {
+        if (resourceBonusReady(p)) {
             addToBot(new ApplyPowerAction(p, p,
-                    new MemoryCount(p, -this.magicNumber), -this.magicNumber));
+                    new MemoryCount(p, -requiredStacks()), -requiredStacks()));
 
             AbstractCard toStrong_Roland = new ToStrong_Roland();
             addToBot(new MakeTempCardInHandAction(toStrong_Roland));

@@ -24,7 +24,7 @@ public class Anger_Branding_Algaria extends CustomCard {
     public static final String UPGRADE_DESCRIPTION = cardStrings.UPGRADE_DESCRIPTION;
     public static final String IMG_PATH = "img/cards_Roland/cards_Algaria/Anger_Branding_Algaria.png";
     private static final int COST = 1;
-    private static final int ATTACK_DMG = 5;
+    private static final int ATTACK_DMG = 4;
     private static final int UPGRADE_PLUS_DMG = 2;
     private static final int BASE_MAGIC = 2;
     private static final int UPGRADE_MAGIC = 1;

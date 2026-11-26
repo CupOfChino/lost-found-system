@@ -17,10 +17,14 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import roland.patches.AbstractCardEnum;
 import patches.CardsTagsEnum;
-import powers.Durandal;
 import powers.MemoryCount;
 
-public class MemoryPurple_Roland extends CustomCard {
+public class MemoryPurple_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return 4;
+    }
+
 
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("MemoryPurple_Roland");
     public static final String NAME = cardStrings.NAME;
@@ -77,9 +81,9 @@ public class MemoryPurple_Roland extends CustomCard {
                 new DamageInfo(abstractPlayer, totalDamage, DamageInfo.DamageType.NORMAL),
                 AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
 
-        if (power != null && power.amount >= 4) {
+        if (resourceBonusReady(abstractPlayer)) {
             addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
-                    new MemoryCount(abstractPlayer, -4), -4));
+                    new MemoryCount(abstractPlayer, -requiredStacks()), -requiredStacks()));
             AbstractDungeon.actionManager.addToBottom((AbstractGameAction)new GainBlockAction((AbstractCreature)abstractPlayer, (AbstractCreature)abstractPlayer, power.amount));
         }
     }

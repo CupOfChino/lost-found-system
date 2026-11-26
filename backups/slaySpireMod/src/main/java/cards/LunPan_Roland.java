@@ -3,7 +3,6 @@ package cards;
 import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.animations.VFXAction;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.evacipated.cardcrawl.mod.stslib.actions.common.DamageCallbackAction;
 import com.megacrit.cardcrawl.actions.utility.ShakeScreenAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -17,12 +16,15 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import roland.patches.AbstractCardEnum;
 import powers.DarkSlientCount;
-import powers.Durandal;
-import powers.Durandal_Erupt;
-import powers.Kick;
+import patches.WheelInterrupt;
 import vfx.LunPanEffect;
 
-public class LunPan_Roland extends CustomCard {
+public class LunPan_Roland extends CustomCard implements ResourceBonus.DurandalPage {
+    @Override
+    public int requiredStacks() {
+        return 9;
+    }
+
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("LunPan_Roland");
 
     public static final String NAME = cardStrings.NAME;
@@ -67,9 +69,7 @@ public class LunPan_Roland extends CustomCard {
         if (!ours) ownDiscountedCost = -1;
         if (!ours && (costForTurn != cost || isCostModifiedForTurn)) return;
 
-        AbstractPower durandal = player.getPower(Durandal.POWER_ID);
-        boolean discount = player.hasPower(Durandal_Erupt.POWER_ID)
-                || (durandal != null && durandal.amount > 8);
+        boolean discount = resourceBonusReady(player);
         if (discount && cost > 0) {
             ownDiscountedCost = cost - 1;
             costForTurn = ownDiscountedCost;
@@ -121,11 +121,11 @@ public class LunPan_Roland extends CustomCard {
         AbstractDungeon.actionManager.addToBottom(
                 new ShakeScreenAction(0.25F, ScreenShake.ShakeDur.SHORT, ScreenShake.ShakeIntensity.MED));
 
-        int intentDamage = m.getIntentDmg();
+        int intentDamage = WheelInterrupt.attackDamage(m);
         DamageInfo hit = new DamageInfo(p, damage, damageTypeForTurn);
         addToBot(new DamageCallbackAction(m, hit, AbstractGameAction.AttackEffect.NONE, dealt -> {
-            if (intentDamage >= 0 && dealt > intentDamage && !m.isDeadOrEscaped()) {
-                addToTop(new ApplyPowerAction(m, p, new Kick(m, p, 1), 1));
+            if (intentDamage >= 0 && dealt > intentDamage) {
+                WheelInterrupt.interrupt(m);
             }
         }));
     }

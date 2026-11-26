@@ -54,6 +54,11 @@ public class Roland extends CustomPlayer {
             "img/char_Roland/Roland-hit.png", "img/char_Roland/Roland-mask-hit.png");
     private final Texture bareFace;
     private static Texture maskedFace;
+    private static final String[] SLASH_PATHS = {
+            "img/char_Roland/Roland-attack.png", "img/char_Roland/Roland-mask-attack.png"
+    };
+    private static final Texture[] slashPoses = new Texture[SLASH_PATHS.length];
+    private float slashTime;
     private AbstractRoom maskedInRoom;
 
     public Roland(String name) {
@@ -80,6 +85,7 @@ public class Roland extends CustomPlayer {
     @Override
     public void preBattlePrep() {
         maskedInRoom = null;
+        slashTime = 0f;
         portrait.reset();
         super.preBattlePrep();
     }
@@ -98,16 +104,36 @@ public class Roland extends CustomPlayer {
 
         boolean ready = inHand && !AbstractDungeon.isScreenUp;
         if (ready) vfx.CombatCueRenderer.aura(sb, this, false);
-        if (img == bareFace || (maskedFace != null && img == maskedFace)) portrait.render(sb, this, masked ? 1 : 0);
-        else super.renderPlayerImage(sb);
+        if (img == bareFace || (maskedFace != null && img == maskedFace)) {
+            int skin = masked ? 1 : 0;
+            Texture slash = null;
+            if (fighting && slashTime > 0f && !(cardInUse instanceof cards.Furious_Roland)) {
+                if (slashPoses[skin] == null) slashPoses[skin] = ImageMaster.loadImage(SLASH_PATHS[skin]);
+                slash = slashPoses[skin];
+            }
+            portrait.render(sb, this, skin, slash, 32);
+        } else {
+            super.renderPlayerImage(sb);
+        }
         if (ready) vfx.CombatCueRenderer.aura(sb, this, true);
     }
 
 
     @Override
+    public void useFastAttackAnimation() {
+        if (img == bareFace || (maskedFace != null && img == maskedFace)) {
+            slashTime = Settings.FAST_MODE ? .15f : .22f;
+        } else {
+            super.useFastAttackAnimation();
+        }
+    }
+
+    @Override
     public void update() {
         super.update();
-        portrait.advance(Gdx.graphics.getDeltaTime());
+        float dt = Gdx.graphics.getDeltaTime();
+        slashTime = Math.max(0f, slashTime - dt);
+        portrait.advance(dt);
     }
 
     @Override

@@ -17,10 +17,14 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import roland.patches.AbstractCardEnum;
 import patches.CardsTagsEnum;
-import powers.Durandal;
 import powers.MemoryCount;
 
-public class Cannibalism_Roland extends CustomCard {
+public class Cannibalism_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return magicNumber * 2;
+    }
+
 
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Cannibalism_Roland");
     public static final String NAME = cardStrings.NAME;
@@ -57,9 +61,8 @@ public class Cannibalism_Roland extends CustomCard {
             addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer, new MemoryCount(abstractPlayer, discardedCardsCount * magicNumber), discardedCardsCount * magicNumber));
         }
 
-        MemoryCount memoryCount = (MemoryCount) abstractPlayer.getPower("roland:MemoryCount");
-        if (memoryCount != null && memoryCount.amount >= this.magicNumber*2) {
-            int num = this.magicNumber*2;
+        if (resourceBonusReady(abstractPlayer)) {
+            int num = requiredStacks();
             addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
                     new MemoryCount(abstractPlayer, -num), -num));
             addToBot(new DrawCardAction(abstractPlayer, this.magicNumber));

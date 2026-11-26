@@ -1,6 +1,7 @@
 package patches;
 
 import basemod.ReflectionHacks;
+import cards.ResourceBonus;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
@@ -20,6 +21,10 @@ import powers.Blue;
 import vfx.CombatCueRenderer;
 
 public class CombatCuePatches {
+    private static final int UNUSED_PAGE = 1;
+    private static final int RESONANCE = 2;
+    private static final int RESOURCE_SMOKE = 4;
+
     public static boolean inCombat() {
         return AbstractDungeon.player != null && AbstractDungeon.currMapNode != null
                 && AbstractDungeon.getCurrRoom().phase == AbstractRoom.RoomPhase.COMBAT
@@ -87,8 +92,11 @@ public class CombatCuePatches {
                 aimed = ReflectionHacks.getPrivate(player, AbstractPlayer.class, "hoveredMonster");
             boolean unused = DarkSlientCount.isUnplayedPage(player, __instance.cardID);
             boolean resonance = showResonance(__instance, player, aimed);
-            DrawState.layers.set(__instance, (unused ? 1 : 0) | (resonance ? 2 : 0));
-            if (unused || resonance) CombatCueRenderer.outline(sb, __instance, unused, resonance);
+            boolean smoke = __instance instanceof ResourceBonus
+                    && ((ResourceBonus) __instance).resourceBonusReady(player);
+            DrawState.layers.set(__instance, (unused ? UNUSED_PAGE : 0) | (resonance ? RESONANCE : 0)
+                    | (smoke ? RESOURCE_SMOKE : 0));
+            if (smoke || resonance) CombatCueRenderer.outline(sb, __instance, smoke, resonance);
         }
     }
 
@@ -98,8 +106,9 @@ public class CombatCuePatches {
         public static void postfix(AbstractCard __instance, SpriteBatch sb) {
             int layers = DrawState.layers.get(__instance);
             if (layers == 0 || !visibleHandCard(__instance)) return;
-            CombatCueRenderer.face(sb, __instance, (layers & 1) != 0, (layers & 2) != 0);
-            if ((layers & 1) != 0) CombatCueRenderer.pageIcon(sb, __instance);
+            if ((layers & (RESOURCE_SMOKE | RESONANCE)) != 0)
+                CombatCueRenderer.face(sb, __instance, (layers & RESOURCE_SMOKE) != 0, (layers & RESONANCE) != 0);
+            if ((layers & UNUSED_PAGE) != 0) CombatCueRenderer.pageIcon(sb, __instance);
         }
     }
 }

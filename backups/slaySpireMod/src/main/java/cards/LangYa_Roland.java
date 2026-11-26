@@ -16,11 +16,14 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.VulnerablePower;
 import roland.patches.AbstractCardEnum;
 import powers.DarkSlientCount;
-import powers.Durandal;
-import powers.Durandal_Erupt;
 import vfx.DurandalEffect;
 
-public class LangYa_Roland extends CustomCard {
+public class LangYa_Roland extends CustomCard implements ResourceBonus.DurandalPage {
+    @Override
+    public int requiredStacks() {
+        return 4;
+    }
+
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("LangYa_Roland");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -35,7 +38,7 @@ public class LangYa_Roland extends CustomCard {
     public LangYa_Roland() {
         super(ID, NAME, IMG_PATH, 1, DESCRIPTION, AbstractCard.CardType.ATTACK,
                 AbstractCardEnum.Roland_COLOR, CardRarity.COMMON, CardTarget.ENEMY);
-        this.baseDamage = 4;
+        this.baseDamage = 3;
         this.baseMagicNumber = BASEMAGIC;
         this.magicNumber = this.baseMagicNumber;
         this.damage = this.baseDamage;
@@ -69,34 +72,14 @@ public class LangYa_Roland extends CustomCard {
         // 使用卡牌时记录这张书页
         power.addPage(currentCardID);
 
-        boolean triggered = false;
-
-        // 检查是否有 Durandal_Erupt
-        for (AbstractPower pow : p.powers) {
-            if (pow.ID.equals(Durandal_Erupt.POWER_ID)) {
-                // 有 Erupt，直接触发效果，不判断 Durandal
-                this.damage += this.magicNumber;
-                triggered = true;
-                pow.flash(); // 可选：闪烁一下提示
-                break;
-            }
-        }
-
-        // 如果没有触发过，并且有 Durandal 且层数足够
-        if (!triggered) {
-            Durandal durandal = (Durandal) p.getPower("roland:Durandal");
-            if (durandal != null && durandal.amount >= 3) {
-                addToBot(new ApplyPowerAction(p, p, new Durandal(p, -3), -3));
-                this.damage += this.magicNumber;
-            }
-        }
+        int hitDamage = this.damage + (activateDurandalBonus(p) ? this.magicNumber : 0);
 
         // 添加多段攻击特效和伤害
         for (int i = 0; i < magicNumber; i++) {
             if (!m.isDeadOrEscaped()) {
                 String path = "img/effects_Roland/LangYa_Attack_" + (i % 3 + 1) + ".png";
                 addToTop(new VFXAction(new DurandalEffect(m, path, "LangYa_Attack"), 0.2f));
-                addToBot(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn)));
+                addToBot(new DamageAction(m, new DamageInfo(p, hitDamage, this.damageTypeForTurn)));
             } else {
                 break;
             }

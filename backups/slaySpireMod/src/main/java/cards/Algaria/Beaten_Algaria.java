@@ -7,15 +7,12 @@ import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import roland.patches.AbstractCardEnum;
 import powers.CounterAttack;
-import powers.Kick;
 
 public class Beaten_Algaria extends CustomCard {
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Beaten_Algaria");
@@ -53,25 +50,12 @@ public class Beaten_Algaria extends CustomCard {
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        DamageInfo damageInfo = new DamageInfo(p, this.damage, DamageInfo.DamageType.NORMAL);
-
-        DamageAction damageAction = new DamageAction(m, damageInfo, AbstractGameAction.AttackEffect.SLASH_HORIZONTAL);
-        addToBot(damageAction);
-
-        addToBot(new AbstractGameAction() {
-            @Override
-            public void update() {
-                if (damageAction.isDone) {
-                    int actualDamage = damageInfo.output;
-                    if (actualDamage > 0) {
-                        AbstractPower counterAttackPower = new CounterAttack(p, actualDamage);
-                        addToTop(new ApplyPowerAction(p, p, counterAttackPower));
-                    }
-
-                    isDone = true;
-                }
-            }
-        });
+        addToBot(new DamageAction(m, new DamageInfo(p, damage, damageTypeForTurn),
+                AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
+        int counter = damage / 2;
+        if (counter > 0) {
+            addToBot(new ApplyPowerAction(p, p, new CounterAttack(p, counter)));
+        }
         addToBot(new ApplyPowerAction(m, p, new WeakPower(m, this.magicNumber, false), this.magicNumber));
     }
 }

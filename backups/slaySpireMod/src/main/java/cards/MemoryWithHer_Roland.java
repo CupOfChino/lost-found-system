@@ -41,6 +41,7 @@ public class MemoryWithHer_Roland extends CustomCard {
         if (!this.upgraded) {
             this.upgradeName();
             this.upgradeMagicNumber(UPGRADE_MAGIC);
+            rawDescription = UPGRADED_DESCRIPTION;
             initializeDescription();
         }
     }
@@ -54,7 +55,7 @@ public class MemoryWithHer_Roland extends CustomCard {
     public void use(AbstractPlayer abstractPlayer, AbstractMonster abstractMonster) {
         //
         addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
-                new MemoryWithHer(abstractPlayer, this.magicNumber), 1));
+                new MemoryWithHer(abstractPlayer, this.magicNumber), this.magicNumber));
 
         // 恢复能量
         addToBot(new GainEnergyAction(this.magicNumber));

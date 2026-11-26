@@ -21,7 +21,12 @@ import patches.CardsTagsEnum;
 import powers.Fire;
 import powers.MemoryCount;
 
-public class MemorySun_Roland extends CustomCard {
+public class MemorySun_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return 4;
+    }
+
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("MemorySun_Roland");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -71,14 +76,13 @@ public class MemorySun_Roland extends CustomCard {
             }
         }
 
-        MemoryCount memoryCount = (MemoryCount) abstractPlayer.getPower("roland:MemoryCount");
         addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
                 new MemoryCount(abstractPlayer, 2), 2));
 
         // 对所有敌人施加两层虚弱效果
-        if (memoryCount != null && memoryCount.amount >= 4) {
+        if (resourceBonusReady(abstractPlayer)) {
             addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
-                    new MemoryCount(abstractPlayer, -4), -4));
+                    new MemoryCount(abstractPlayer, -requiredStacks()), -requiredStacks()));
 
             for (AbstractMonster m : AbstractDungeon.getCurrRoom().monsters.monsters) {
                 if (!m.isDead && !m.isDying) {

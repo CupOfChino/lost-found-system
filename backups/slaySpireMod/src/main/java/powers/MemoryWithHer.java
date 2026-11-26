@@ -49,8 +49,7 @@ public class MemoryWithHer extends AbstractPower {
             // 如果打出的是攻击牌，则获得等同于层数的杜兰达尔
             addToBot(new ApplyPowerAction(owner, owner, new Durandal(owner, this.amount), this.amount));
         } else if (card.type == AbstractCard.CardType.SKILL) {
-            // 如果打出的是技能牌，则抽等同于层数的卡
-            addToBot(new DrawCardAction(owner, this.amount));
+            addToBot(new DrawCardAction(owner, 1));
         } else if (card.type == AbstractCard.CardType.POWER) {
             // 如果打出的是能力牌，则恢复等同于层数的生命值
             addToBot(new HealAction(owner, owner, this.amount));

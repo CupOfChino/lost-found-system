@@ -1,6 +1,15 @@
 package powers;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.evacipated.cardcrawl.mod.stslib.powers.interfaces.HealthBarRenderPower;
+import com.evacipated.cardcrawl.mod.stslib.patches.core.AbstractCreature.TempHPField;
+import com.megacrit.cardcrawl.characters.AbstractPlayer;
+import com.megacrit.cardcrawl.powers.BufferPower;
+import com.megacrit.cardcrawl.powers.IntangiblePower;
+import com.megacrit.cardcrawl.powers.IntangiblePlayerPower;
+import com.megacrit.cardcrawl.powers.InvinciblePower;
+import com.megacrit.cardcrawl.relics.TungstenRod;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.megacrit.cardcrawl.actions.common.*;
 import com.megacrit.cardcrawl.cards.DamageInfo;
@@ -10,7 +19,8 @@ import com.megacrit.cardcrawl.localization.PowerStrings;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 
-public class Fire extends AbstractPower {
+public class Fire extends AbstractPower implements HealthBarRenderPower {
+    private static final Color BURN_ORANGE = new Color(1.0f, 0.51f, 0.10f, 1.0f);
 
     public static final String POWER_ID = "roland:Fire";
     private static final PowerStrings powerStrings = CardCrawlGame.languagePack.getPowerStrings(POWER_ID);
@@ -66,6 +76,24 @@ public class Fire extends AbstractPower {
     private int tickDamage() {
         AbstractPower heart = owner.getPower(Burning_Heart.POWER_ID);
         return Math.max(0, amount - (heart == null ? 0 : heart.amount * 20));
+    }
+
+    @Override
+    public int getHealthBarAmount() {
+        if (owner.currentHealth <= 0 || owner.hasPower(BufferPower.POWER_ID)) return 0;
+        int hit = tickDamage();
+        if (owner.hasPower(IntangiblePlayerPower.POWER_ID) || owner.hasPower(IntangiblePower.POWER_ID))
+            hit = Math.min(hit, 1);
+        hit = Math.max(0, hit - owner.currentBlock);
+        AbstractPower invincible = owner.getPower(InvinciblePower.POWER_ID);
+        if (invincible != null) hit = Math.min(hit, invincible.amount);
+        if (owner instanceof AbstractPlayer && ((AbstractPlayer) owner).hasRelic(TungstenRod.ID)) hit--;
+        return Math.max(0, Math.min(owner.currentHealth, hit - TempHPField.tempHp.get(owner)));
+    }
+
+    @Override
+    public Color getColor() {
+        return BURN_ORANGE;
     }
 
     private int decay() {

@@ -68,10 +68,8 @@
   },
 
   "roland:MemoryWithHer": {
-    "NAME": "Memories of Her",
-    "DESCRIPTIONS": [
-      "Playing an Attack, Skill, or Power card grants X #yDurandal stacks, draws X cards, or heals X HP respectively (X equals current stacks)."
-    ]
+    "NAME": "Recollection",
+    "DESCRIPTIONS": ["This turn, playing an Attack grants %1$d #yDurandal. Playing a Skill draws 1 card. Playing a Power heals %1$d HP."]
   },
 
   "roland:Hunting": {

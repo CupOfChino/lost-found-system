@@ -21,50 +21,50 @@
 
   "OldMan_Roland": {
     "NAME": "Old Boys Workshop",
-    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL Gain !B! Block. NL Draw 1 cards and gain [E] . NL Consume 4 roland:durandal to draw !M! card.",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL Gain !B! Block. NL Draw 1 cards and gain [E] . NL Consume 4 roland:durandal to draw !M! card."
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. Gain !B! Block. Draw 1 card. NL Spend 4 roland:durandal to gain [E] [E] .",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. Gain !B! Block. Draw 1 card. NL Spend 4 roland:durandal to gain [E] [E] ."
   },
 
   "Mo_Roland": {
     "NAME": "Mook Workshop",
-    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage NL If the last card played was a Skill , restore [E] [E] and draw 1 card. NL Consume 2 roland:durandal to gain 5 roland:counterattack. ",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage NL If the last card played was a Skill , restore [E] [E] [E] and draw 1 card. NL Consume 2 roland:durandal gain 5 roland:counterattack. "
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. If the previous card this turn was a Skill, draw 1 card and gain [E] . NL Spend 2 roland:durandal to draw 1 more card.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. If the previous card this turn was a Skill, draw 1 card and gain [E] [E] . NL Spend 2 roland:durandal to draw 1 more card."
   },
 
   "LangYa_Roland": {
     "NAME": "Ranga Workshop",
-    "DESCRIPTION": " roland:black_silence_page NL Deal !D! Damage !M! times. NL Consume 3 roland:durandal to increase the damage by !M! ",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! Damage !M! times. NL Consume 3 roland:durandal to increase the damage by !M! "
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage !M! times. NL Spend 4 roland:durandal to deal !M! more damage per hit.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage !M! times. NL Spend 4 roland:durandal to deal !M! more damage per hit."
   },
 
   "ALS_Roland": {
     "NAME": "Allas Workshop",
-    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Reduce the target's Strength by 1. Try to consume 4 roland:durandal to trigger this effect again. ",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Reduce the target's Strength and Weak by 1. Try to consume 4 roland:durandal to trigger this effect again. "
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. Each unblocked hit applies 1 Weak. NL Spend 4 roland:durandal to also reduce Strength by 1 per unblocked hit.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. Each unblocked hit applies 1 Weak. NL Spend 4 roland:durandal to also reduce Strength by 1 per unblocked hit."
   },
 
   "BeechTrees_Roland": {
     "NAME": "Zelkova Workshop",
-    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Draw 1 card. NL Consume 2 roland:durandal restore [E]. ",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Draw 1 card. NL Consume 2 roland:durandal restore [E]. "
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. Draw 1 card. NL Spend 3 roland:durandal to gain !M! roland:counterattack.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. Draw 1 card. NL Spend 3 roland:durandal to gain !M! roland:counterattack."
   },
 
   "LuoJi_Roland": {
     "NAME": "Atelier Logic",
-    "DESCRIPTION": " roland:black_silence_page  NL Consume 2 roland:durandal to apply 1 Vulnerable to all enemies. NL Deal !D! damage !M! times to all enemies.",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page  NL Consume 2 roland:durandal to apply 1 Vulnerable to all enemies. NL Deal !D! damage !M! times to all enemies."
+    "DESCRIPTION": " roland:black_silence_page NL Spend 2 roland:durandal to apply 1 Vulnerable to ALL enemies first. NL Deal !D! damage to ALL enemies !M! times.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Spend 2 roland:durandal to apply 1 Vulnerable to ALL enemies first. NL Deal !D! damage to ALL enemies !M! times."
   },
 
   "KaLiSiTa_Roland": {
     "NAME": "Crystal Atelier",
-    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Consume 3 roland:durandal to get 8 roland:counterattack. ",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. NL Gain !M! roland:counterattack. NL Consume 3 roland:durandal to get 8 roland:counterattack. "
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. Gain !M! roland:counterattack. NL Spend 3 roland:durandal to gain 4 more roland:counterattack.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage twice. Gain !M! roland:counterattack. NL Spend 3 roland:durandal to gain 6 more roland:counterattack."
   },
 
   "LunPan_Roland": {
     "NAME": "Wheels Industry",
-    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL If your damage exceeds the enemy's attack intent, inflict the enemy with roland:dizziness NL If roland:durandal is greater than 8, reduce the cost by 1.",
-    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. NL If your damage exceeds the enemy's attack intent, inflict the enemy with roland:dizziness NL If roland:durandal is greater than 8, reduce the cost by 1."
+    "DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. If unblocked damage exceeds the enemy’s attack Intent per hit, Stun it and delay that move by 1 turn. NL Costs [E] less with 9 or more roland:durandal.",
+    "UPGRADE_DESCRIPTION": " roland:black_silence_page NL Deal !D! damage. If unblocked damage exceeds the enemy’s attack Intent per hit, Stun it and delay that move by 1 turn. NL Costs [E] less with 9 or more roland:durandal."
   },
 
   "Furious_Roland": {
@@ -102,9 +102,9 @@
   },
 
   "MemoryWithHer_Roland": {
-    "NAME": "Memory with Angelica",
-    "DESCRIPTION": " roland:memory NL Gain [E] ,draw !M! cards NL Gain !M! roland:memories_of_her NL Add 1 *Recollection *- *Black *Silence into your hand. NL Exhaust. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Gain [E] [E] ,draw !M! cards NL Gain !M! roland:memories_of_her NL Add 1 *Recollection *- *Black *Silence into your hand. NL Exhaust. "
+    "NAME": "Recollection",
+    "DESCRIPTION": "roland:memory NL Gain [E] . Draw !M! card. Gain !M! roland:recollection. Add *Recollection *- *Black *Silence to your hand. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "roland:memory NL Gain [E] [E] . Draw !M! cards. Gain !M! roland:recollection. Add *Recollection *- *Black *Silence+ to your hand. NL Exhaust."
   },
 
   "LookBackDarkSlient_Roland": {
@@ -251,8 +251,8 @@
 
   "Indomitable_Roland": {
     "NAME": "Indomitable",
-    "DESCRIPTION": "Deal damage equal to twice the amount of missing HP of the enemy.",
-    "UPGRADE_DESCRIPTION": "Deal damage equal to twice the amount of missing HP of the enemy.",
+    "DESCRIPTION": "Deal damage equal to your missing HP.",
+    "UPGRADE_DESCRIPTION": "Deal damage equal to 1.5 times your missing HP, rounded down.",
     "EXTENDED_DESCRIPTION": [
       " NL can deal ",
       " damage "
@@ -333,8 +333,8 @@
 
   "Slash_Roland": {
     "NAME": "Slash",
-    "DESCRIPTION": " Deal !D! damage NL Draw 1 card. NL Reduce this card's cost and reuse this card by how many copies of it are in your deck.",
-    "UPGRADE_DESCRIPTION": " Deal !D! damage NL Draw 1 card. NL Reduce this card's cost and reuse this card by how many copies of it are in your deck."
+    "DESCRIPTION": "For each copy in your master deck, cost 1 less and deal !D! damage once. Draw 1 card per 2 copies.",
+    "UPGRADE_DESCRIPTION": "For each copy in your master deck, cost 1 less and deal !D! damage once. Draw 1 card per 2 copies."
   },
 
   "Geon_Roland": {

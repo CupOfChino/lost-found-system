@@ -18,13 +18,11 @@ public class HappyTogether_Algaria extends CustomCard {
     public static final String UPGRADE_DESCRIPTION = cardStrings.UPGRADE_DESCRIPTION;
     public static final String IMG_PATH = "img/cards_Roland/cards_Algaria/HappyTogether_Algaria.png";
     private static final int COST = 1;
-    private static final int BASE_MAGIC = 3;
-    private static final int UPGRADE_MAGIC = 1;
+    private static final int ENERGY_GAIN = 3;
     public static final String ID = "HappyTogether_Algaria";
 
     public HappyTogether_Algaria() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, AbstractCard.CardType.SKILL, AbstractCardEnum.Algaria_COLOR, AbstractCard.CardRarity.UNCOMMON, CardTarget.ENEMY);
-        this.magicNumber = this.baseMagicNumber = BASE_MAGIC;
     }
 
     @Override
@@ -36,7 +34,6 @@ public class HappyTogether_Algaria extends CustomCard {
     public void upgrade() {
         if (!upgraded) {
             upgradeName();
-            upgradeMagicNumber(UPGRADE_MAGIC);
             rawDescription = UPGRADE_DESCRIPTION;
             initializeDescription();
         }
@@ -48,6 +45,6 @@ public class HappyTogether_Algaria extends CustomCard {
             addToTop(new ApplyPowerAction(p, p, new WeakPower(p, 1, false), 1));
         }
         addToTop(new ApplyPowerAction(m, p, new WeakPower(m, 1, false), 1));
-        addToBot(new GainEnergyAction(this.magicNumber));
+        addToBot(new GainEnergyAction(ENERGY_GAIN));
     }
 }

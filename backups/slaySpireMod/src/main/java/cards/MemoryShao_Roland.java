@@ -27,7 +27,12 @@ import patches.CardsTagsEnum;
 import powers.Fire;
 import powers.MemoryCount;
 
-public class MemoryShao_Roland extends CustomCard {
+public class MemoryShao_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return 8;
+    }
+
 
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("MemoryShao_Roland");
     public static final String NAME = cardStrings.NAME;
@@ -52,7 +57,6 @@ public class MemoryShao_Roland extends CustomCard {
                 new VFXAction(abstractPlayer, new ScreenOnFireEffect(), 1.0F)
         );
 
-        MemoryCount memoryCount = (MemoryCount) abstractPlayer.getPower("roland:MemoryCount");
 
         if(!upgraded) {
             addToBot(new MemoryShaoAction(abstractPlayer, 2));
@@ -67,9 +71,9 @@ public class MemoryShao_Roland extends CustomCard {
             }
         }
 
-        if (memoryCount != null && memoryCount.amount >= 8) {
+        if (resourceBonusReady(abstractPlayer)) {
             addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
-                    new MemoryCount(abstractPlayer, -8), -8));
+                    new MemoryCount(abstractPlayer, -requiredStacks()), -requiredStacks()));
 
             if(!upgraded) {
                 addToBot(new MemoryShaoAction(abstractPlayer, 2));

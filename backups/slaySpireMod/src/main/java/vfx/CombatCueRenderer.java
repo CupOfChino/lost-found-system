@@ -74,10 +74,10 @@ public final class CombatCueRenderer {
         return (float)Math.pow(a*a*a*a*a+b*b*b*b*b,-0.2);
     }
 
-    public static void outline(SpriteBatch sb, AbstractCard card, boolean unused, boolean resonance) {
+    public static void outline(SpriteBatch sb, AbstractCard card, boolean resourceReady, boolean resonance) {
         transform(card.current_x,card.current_y,card.drawScale*Settings.scale,card.angle);
         float t=time(), opacity=card.transparency, saved=sb.getPackedColor();
-        if (unused) {
+        if (resourceReady) {
             for (int i=0;i<24;i++) {
                 float phase=cycle(t*0.41f+i*0.618f), theta=i*TAU/24 + 0.05f*wave(t+i);
                 float c=MathUtils.cos(theta), s=wave(theta), r=contour(c,s);
@@ -116,12 +116,12 @@ public final class CombatCueRenderer {
     }
 
     /** 前景只扫过卡图和侧缘，费用、标题和正文保留读牌空间。 */
-    public static void face(SpriteBatch sb, AbstractCard card, boolean unused, boolean resonance) {
+    public static void face(SpriteBatch sb, AbstractCard card, boolean resourceReady, boolean resonance) {
         if (CombatCueSettings.FACE <= 0) return;
         transform(card.current_x, card.current_y, card.drawScale*Settings.scale, card.angle);
         float t = time(), saved = sb.getPackedColor();
         float cover = CombatCueSettings.FACE;
-        if (unused && CombatCueSettings.PAGE_SMOKE > 0) {
+        if (resourceReady && CombatCueSettings.PAGE_SMOKE > 0) {
             float alpha = Math.min(1f, card.transparency*CombatCueSettings.PAGE_SMOKE);
             for (int i=0;i<7;i++) {
                 float u=cycle(t*0.46f+i*0.367f), side=i%2==0?-1:1;

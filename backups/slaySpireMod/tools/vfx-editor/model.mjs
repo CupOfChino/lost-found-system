@@ -11,7 +11,7 @@ export const parameters = {
 };
 
 export const cues = {
-  page: { name: '未使用书页', actor: '罗兰', fps: 60, frames: 240, image: 'durandal', params: ['pageSmokeIntensity','pageSmokeReach','cardFaceCoverage'] },
+  page: { name: '书页双剑与资源黑气', actor: '罗兰', fps: 60, frames: 240, image: 'durandal', params: ['pageSmokeIntensity','pageSmokeReach','cardFaceCoverage'] },
   staff: { name: '心灵震颤', actor: '阿尔加利亚', fps: 60, frames: 360, image: 'largo', params: ['staffIntensity','staffSpeed','cardFaceCoverage'] },
   aura: { name: 'Furioso 就绪', actor: '罗兰', fps: 60, frames: 240, image: 'roland', params: ['auraIntensity','auraReach'] },
   glove: { name: '手套第三次攻击', actor: '罗兰', fps: 60, frames: 44, image: 'gloves', params: ['gloveReach'] },
@@ -44,7 +44,7 @@ export const assets = {
 
 export const cards = {
   durandal: ['杜兰达尔',2,['漆黑噤默书页','造成 5 点伤害 2 次','造成伤害时，获得 3 层杜兰达尔。']],
-  mook: ['墨工坊',2,['漆黑噤默书页 · 造成 11 点伤害','上一张为技能牌时恢复 2 能量，抽 1 张牌','消耗 2 层杜兰达尔获得 5 层反击']],
+  mook: ['墨工坊',2,['漆黑噤默书页 · 造成 11 点伤害','上一张为技能牌时恢复 1 能量，抽 1 张牌','消耗 2 层杜兰达尔额外抽 1 张牌']],
   largo: ['Largo',0,['造成 7 点伤害','命中时震颤层数减少 1 层','触发心灵震颤时抽 1 张牌，获得 1 能量']],
-  note: ['血红音符',1,['造成 5 点伤害','获得 5 层反击','触发心灵震颤时反击层数 +2','并施加 1 层震颤']]
+  note: ['血红音符',1,['造成 5 点伤害','获得 3 层反击','触发心灵震颤时反击层数 +2','并施加 1 层震颤']]
 };

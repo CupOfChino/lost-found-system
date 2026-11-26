@@ -54,11 +54,37 @@
 - 用素材目录 `新建文件夹/images/Mo1.png` 对照确认，墨工坊是时间轴从零计的姿势 4。两次拔刀分别覆盖 0.88–1.07 秒和 2.72–3.05 秒，2.87 秒仅位移，同一道切口持续至收刀。后续更换图集时以 `mookPose` 标记姿势，隐藏该姿势的旧圆环。
 - 连段和单独出牌共用 [MoAttackEffect](src/main/java/vfx/MoAttackEffect.java) 对敌人与背景的实时切片。连段只按笔段进度绘制，完整裂隙保持到切镜；单独出牌按原 0.90 秒播放。录制本地游戏渲染时，目标与背景都应在调用前画到舞台上。最新常速录像位于素材目录 `预览/slaySpireMod-1.2.8`。
 
+## 1.2.9 · 手牌资源提示
+
+- 费用下的交叉双剑只读本轮九页记录。卡边和卡面黑气由 [ResourceBonus](src/main/java/cards/ResourceBonus.java) 查询持有者当前资源，有门槛的卡在 use 或费用计算中复用相同判断。新增卡按自身需求实现 DurandalPage 或 MemoryCard。产层牌不冒黑气。
+- 「杜兰达尔·爆发」覆盖各书页的资源奖励。墨工坊在爆发期间无需持有或扣除 2 层即可拿额外抽牌。前一张技能的回费过牌独立判断。
+
+## 1.2.12 · 攻击切图和八张牌
+
+- [罗兰](src/main/java/characters/Roland.java)复用引擎打攻击牌时调用的 useFastAttackAnimation。普通站姿原地切到杜兰达尔第一段，标准速度 0.22 秒，快速模式 0.15 秒；受击和 Furioso 各有自己的显示优先级。1.2.13 把露脸和蒙面首斩统一成与站姿相同的朝右素材。导出时围绕脚点将整张画布水平翻转，战斗中再跟随角色转身。两张材质共用脚点，翻转和原版染色由 [BattlePortraitMotion](src/main/java/vfx/BattlePortraitMotion.java) 处理。露脸帧来自作者的 roland/17.webp，蒙面头部取自已有 Furioso 姿势图集第 10 格（从 0 起算）。重建脚本在 D:/codexmcp/slay_durandal_pose_1212.py。
+- [本版八张牌](模组体检与卡组构筑.md#1212-已实装的八张牌)记录白板、升级和计数顺序。血液吸收的上限转移由 BaseMod 战斗开始回调重置，同一场的所有副本共用一次；足量鲜血的治疗可以重复。血红之爪在每段实际伤害回调检查已有鲜血，再给该段的 2 层。
+- 「回忆」沿用原有卡牌和状态 ID，与「记忆」标签分开。技能固定抽 1，核对中英文卡牌、状态和 RolandMod 注册的关键词时应使用同一口径。
+
+## 1.2.11 · 反击与卡池评估
+
+- [反击清单](模组体检与卡组构筑.md#1211-九页之外能获得反击的卡)记录该版实装规则。已确认的五张为肃杀之夜、血红音符、招架、开幕盛典及痛殴。
+- [痛殴](src/main/java/cards/Algaria/Beaten_Algaria.java)按出牌时的攻击数值除以 2、向下取整。敌人格挡不影响反击，结算 0 层时不创建状态。检查血红音符时要分别核对卡牌基础收益、震颤额外收益和本地特效编辑器里显示的白板。
+
+## 1.2.10 · 书页平衡、烧伤血条与背景
+
+- 九页、升级、费用和其他反击来源见[书页及反击清单](模组体检与卡组构筑.md#1210-漆黑噤默书页调整清单)。墨工坊可出且接技能时由原版手牌检查显示金色描边，杜兰达尔达标单独显示黑气。手中判断查本回合最后一张，出牌结算时引擎已记录本牌，需要查倒数第二张。
+- [轮盘](src/main/java/patches/WheelInterrupt.java)借用原版 STUN 意图。只遮盖出招显示、跳过这一次 takeTurn，保留原有招式名、段数及历史，下一次敌方行动照常打出蓄好的大招。改动回归时检查含人工制品的多段攻击、恰好等伤、非攻击意图。
+- [烧伤](src/main/java/powers/Fire.java)通过 StSLib 的 HealthBarRenderPower 画橙色扣血段，与中毒的绿色分段共存。预览取当前燃烧之心减免、格挡、无实体、缓冲等状态，不调用会扣资源的受击回调。
+- [战斗背景](src/main/java/scene/CustomScene.java)仅在触发演出的战斗房间上覆盖贴图，沿横向往返平移，原章节场景对象一直保留。战斗结束先停止绘制，再由 [MusicManager](src/main/java/patches/MusicManager.java) 用回调所属房间匹配并清理贴图和音乐；不要用固定章节构造器还原。
+
+- 本地编辑器选墨工坊，可分别切换「本轮书页」与「资源门槛」，检验双剑、黑气的四种组合。
+
 ## 发布与核对顺序
 
 1. 问某个现象是否出现在玩家机器上，先确认加载的 JAR，再比对同名类、资源和日志。修复前本机盘点时，[清单](src/main/resources/ModTheSpire.json)和两个安装包均标 1.2.2，但 `E:\SteamLibrary\steamapps\common\SlayTheSpire\mods\slaySpireMod.jar` 与 `E:\SteamLibrary\steamapps\workshop\content\646570\3476371730\Roland.jar` 的内容有差异。游戏目录下 `sendToDevs\logs` 有历史日志，`runs\Roland_CLASS`、`runs\Algaria_CLASS` 有旧战绩。
 2. 问**现有工程的行为**，从注册表、可达的代码和本机游戏依赖核对。问**原设计**，先看用户确认的规则，再对照中英文牌面和调整日志。例如日志把「破甲弹改为衍生牌」列在“想法”下，当前仍注册为可获取的罕见牌。
 3. [pom.xml](pom.xml) 依赖本地 Steam 的游戏本体、BaseMod、ModTheSpire、StSLib、ActLikeIt。Maven 的 `package` 阶段会复制 JAR 到游戏的 `mods`。只检查编译时可用 JDK 的 `javac --release 8 -encoding UTF-8`，把这五个 JAR 放入类路径，输出放在下条所列的 D 盘临时目录。
 4. 本项目的临时文件统一放在 `D:\HuaweiMoveData\Users\huawei\Desktop\做mod图片素材\temp`，每次任务单建子目录。修改前的临时备份、编译中间文件和后台测试副本都放在这里，验证通过后清理本次文件。涉及玩法时分别记录编译结果、隔离逻辑测试和实际游戏表现。
+5. 作者希望减少长期留存的本地备份。小改动只保留修改前的临时副本，验证通过即清理。每完成一批已验证的修改，向 [GitHub 模组备份目录](https://github.com/CupOfChino/lost-found-system/tree/main/backups/slaySpireMod) 提交源码和对应的可安装 JAR；JAR 沿用 Git LFS，核对远端提交和安装包的 SHA-256。
 
 本地 1.2.3 的回退文件位于[修复前源码压缩包](备份/1.2.2-修复前源码.zip)。旧本地游戏 JAR 在游戏目录的 `Roland/content/Roland.jar` 有一份已核对哈希的相同副本。

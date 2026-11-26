@@ -68,10 +68,8 @@
   },
 
   "roland:MemoryWithHer": {
-    "NAME": "与她的回忆",
-    "DESCRIPTIONS": [
-      "打出攻击牌、技能牌、能力牌分别获得X层 #y杜兰达尔 、抽X张牌、恢复X点生命（X等同于效果层数） "
-    ]
+    "NAME": "回忆",
+    "DESCRIPTIONS": ["本回合打出攻击牌获得 %1$d 层 #y杜兰达尔 ，打出技能牌抽 1 张，打出能力牌恢复 %1$d 点生命。"]
   },
 
   "roland:Hunting": {

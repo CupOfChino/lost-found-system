@@ -91,8 +91,8 @@
 
   "AdjustPosture_Algaria": {
     "NAME": "调整身姿",
-    "DESCRIPTION": " 造成 !D! 点伤害 NL 获得 !M! 层 roland:反击 NL 令目标的 roland:震颤 层数翻倍 NL 将自身 [E] 设为目标  roland:震颤 层数+1 ",
-    "UPGRADE_DESCRIPTION": " 造成 !D! 点伤害 NL 获得 !M! 层 roland:反击 NL 令目标的 roland:震颤 层数翻倍 NL 将自身 [E] 设为目标  roland:震颤 层数+2 "
+    "DESCRIPTION": "造成 !D! 点伤害，获得 !M! 层 roland:反击 。 NL 将目标的 roland:震颤 翻倍（上限7层），结算后每2层恢复 [E] 。",
+    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害，获得 !M! 层 roland:反击 。 NL 将目标的 roland:震颤 翻倍（上限7层），结算后每2层恢复 [E] 。"
   },
 
   "BandInChief_Algaria": {
@@ -331,14 +331,14 @@
 
   "OpeningCeremony_Algria": {
     "NAME": "开幕盛典",
-    "DESCRIPTION": " 固有 NL roland:残响乐团 NL 获得 !B! 点 格挡 NL 获得 !M! 层 roland:反击 NL 使用后，当前手牌的卡牌费用在这一回合降低1点 ",
-    "UPGRADE_DESCRIPTION": " 固有 NL roland:残响乐团 NL 获得 !B! 点 格挡 NL 获得 !M! 层 roland:反击 NL 使用后，当前手牌的卡牌费用在这一回合降低1点 "
+    "DESCRIPTION": "固有 NL roland:残响乐团 NL 获得 !B! 点 格挡 。 NL 当前手牌本回合少耗1点能量。",
+    "UPGRADE_DESCRIPTION": "固有 NL roland:残响乐团 NL 获得 !B! 点 格挡 。 NL 当前手牌本回合少耗1点能量。"
   },
 
   "HappyTogether_Algaria": {
     "NAME": "一起嗨皮",
     "DESCRIPTION": " roland:残响乐团 NL 获得 [E] [E] [E] NL 给予自己与目标1层 虚弱 ",
-    "UPGRADE_DESCRIPTION": " roland:残响乐团 NL 获得 [E] [E] [E] [E] NL 给予目标1层 虚弱 "
+    "UPGRADE_DESCRIPTION": "roland:残响乐团 NL 获得 [E] [E] [E] 。 NL 给予目标1层 虚弱 。"
   },
 
   "SharpSir_Algaria": {
@@ -403,8 +403,8 @@
 
   "Beaten_Algaria": {
     "NAME": "痛殴",
-    "DESCRIPTION": " roland:残响乐团 NL 造成 !D! 点伤害 NL 获得等同于此次伤害的 roland:反击 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": " roland:残响乐团 NL 造成 !D! 点伤害 NL 获得等同于此次伤害的 roland:反击 NL 消耗 "
+    "DESCRIPTION": "roland:残响乐团 NL 造成 !D! 点伤害。获得攻击数值一半的 roland:反击 （向下取整）。 NL 施加 !M! 层 虚弱 。 NL 消耗",
+    "UPGRADE_DESCRIPTION": "roland:残响乐团 NL 造成 !D! 点伤害。获得攻击数值一半的 roland:反击 （向下取整）。 NL 施加 !M! 层 虚弱 。 NL 消耗"
   },
 
   "ThirstBlood_Algaria": {
@@ -415,14 +415,14 @@
 
   "ScarletClaws_Algaria": {
     "NAME": "血红之爪",
-    "DESCRIPTION": " roland:残响乐团 NL 造成 !D! 点伤害 !M! 次 NL 每次攻击都会恢复2点生命值 ",
-    "UPGRADE_DESCRIPTION": " roland:残响乐团 NL 造成 !D! 点伤害 !M! 次 NL 每次攻击都会恢复2点生命值 "
+    "DESCRIPTION": "roland:残响乐团 NL 造成 !D! 点伤害 !M! 次。每段打穿格挡时，若已有至少10层 roland:鲜血 ，恢复2点生命。 NL 每段命中后获得2层 roland:鲜血 。",
+    "UPGRADE_DESCRIPTION": "roland:残响乐团 NL 造成 !D! 点伤害 !M! 次。每段打穿格挡时，若已有至少10层 roland:鲜血 ，恢复2点生命。 NL 每段命中后获得2层 roland:鲜血 。"
   },
 
   "BloodAbsorption_Algaria": {
     "NAME": "血液吸收",
-    "DESCRIPTION": " roland:残响乐团 NL 消耗所有的 roland:鲜血 ，吸取目标 !M! + 消耗 roland:鲜血 层数十分之一的最大生命值 NL 如果 roland:鲜血 低于10层；失去8点生命获得16层 roland:鲜血 ",
-    "UPGRADE_DESCRIPTION": " roland:残响乐团 NL 消耗所有的 roland:鲜血 ，吸取目标 !M! + 消耗 roland:鲜血 层数十分之一的最大生命值 NL 如果 roland:鲜血 低于10层；失去8点生命获得16层 roland:鲜血 "
+    "DESCRIPTION": "roland:残响乐团 NL 不足10层 roland:鲜血 时，失去8点生命，获得16层 roland:鲜血 。 NL 否则消耗全部 roland:鲜血 ，造成 !M! + 每10层1点伤害并等量回血。每场首次另吸取等量生命上限。",
+    "UPGRADE_DESCRIPTION": "roland:残响乐团 NL 不足10层 roland:鲜血 时，失去8点生命，获得16层 roland:鲜血 。 NL 否则消耗全部 roland:鲜血 ，造成 !M! + 每10层1点伤害并等量回血。每场首次另吸取等量生命上限。"
   },
 
   "LoudSounds_Algaria": {

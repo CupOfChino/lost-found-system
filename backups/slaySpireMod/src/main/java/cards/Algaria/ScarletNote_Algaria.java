@@ -23,10 +23,10 @@ public class ScarletNote_Algaria extends CustomCard {
     public static final String UPGRADE_DESCRIPTION = cardStrings.UPGRADE_DESCRIPTION;
     public static final String IMG_PATH = "img/cards_Roland/cards_Algaria/ScarletNote_Algaria.png";
     private static final int COST = 1;
-    private static final int BASE_MAGIC = 5;
+    private static final int BASE_MAGIC = 3;
     private static final int BASE_DAMAGE = 5;
     private static final int UPGRADE_DAMGE = 2;
-    private static final int UPGRADE_MAGIC = 2;
+    private static final int UPGRADE_MAGIC = 1;
 
     public static final String ID = "ScarletNote_Algaria";
     public ScarletNote_Algaria() {

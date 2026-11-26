@@ -76,8 +76,8 @@
   },
   "AdjustPosture_Algaria": {
     "NAME": "Adjust Posture",
-    "DESCRIPTION": "Deal !D! damage. NL Gain !M! roland:counterattack. NL Double the target's roland:vibration. NL Set your [E] to target's roland:vibration +1.",
-    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Gain !M! roland:counterattack. NL Double the target's roland:vibration. NL Set your [E] to target's roland:vibration +2."
+    "DESCRIPTION": "Deal !D! damage. Gain !M! roland:counterattack. NL Double the target's roland:vibration (max 7). Gain [E] per 2 resulting stacks.",
+    "UPGRADE_DESCRIPTION": "Deal !D! damage. Gain !M! roland:counterattack. NL Double the target's roland:vibration (max 7). Gain [E] per 2 resulting stacks."
   },
   "BandInChief_Algaria": {
     "NAME": "Conductor of the Echo Ensemble",
@@ -276,13 +276,13 @@
   },
   "OpeningCeremony_Algria": {
     "NAME": "Grand Opening",
-    "DESCRIPTION": "Innate NL roland:echo_ensemble NL Gain !B! Block and !M! roland:counterattack. NL Reduce the cost of all cards in hand by 1 this turn.",
-    "UPGRADE_DESCRIPTION": "Innate NL roland:echo_ensemble NL Gain !B! Block and !M! roland:counterattack. NL Reduce the cost of all cards in hand by 1 this turn."
+    "DESCRIPTION": "Innate. NL roland:echo_ensemble NL Gain !B! Block. NL Reduce the cost of cards in your hand by 1 this turn.",
+    "UPGRADE_DESCRIPTION": "Innate. NL roland:echo_ensemble NL Gain !B! Block. NL Reduce the cost of cards in your hand by 1 this turn."
   },
   "HappyTogether_Algaria": {
     "NAME": "Happy Together",
     "DESCRIPTION": "roland:echo_ensemble NL Gain [E] [E] [E] NL Apply 1 Weak to self and target.",
-    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain [E] [E] [E] [E] NL Apply 1 Weak to target."
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Gain [E] [E] [E] . NL Apply 1 Weak to the target."
   },
   "SharpSir_Algaria": {
     "NAME": "Mr. Blade",
@@ -336,8 +336,8 @@
   },
   "Beaten_Algaria": {
     "NAME": "Beaten",
-    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Gain roland:counterattack equal to damage dealt. NL Exhaust ",
-    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. NL Gain roland:Coucounterattacknter equal to damage dealt. NL Exhaust "
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. Gain roland:counterattack equal to half this attack's damage before Block, rounded down. NL Apply !M! Weak. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage. Gain roland:counterattack equal to half this attack's damage before Block, rounded down. NL Apply !M! Weak. NL Exhaust."
   },
   "ThirstBlood_Algaria": {
     "NAME": "Bloodthirst",
@@ -346,13 +346,13 @@
   },
   "ScarletClaws_Algaria": {
     "NAME": "Scarlet Claws",
-    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. NL Heal 2 HP per hit.",
-    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. NL Heal 2 HP per hit."
+    "DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. Each unblocked hit heals 2 HP if you have at least 10 roland:blood. Gain 2 roland:blood after each hit.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Deal !D! damage !M! times. Each unblocked hit heals 2 HP if you have at least 10 roland:blood. Gain 2 roland:blood after each hit."
   },
   "BloodAbsorption_Algaria": {
     "NAME": "Blood Absorption",
-    "DESCRIPTION": "roland:echo_ensemble NL Consume all roland:blood, drain !M! + consumed roland:blood /10 Max HP from target. NL If roland:blood is lower than 10 lose 8 HP to gain 16 roland:blood.",
-    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Consume all roland:blood, drain !M! + consumed roland:blood /10 Max HP from target. NL If roland:blood is lower than 10 lose 8 HP to gain 16 roland:blood."
+    "DESCRIPTION": "roland:echo_ensemble NL Below 10 roland:blood: lose 8 HP and gain 16 roland:blood. NL Otherwise, spend all roland:blood. Deal !M! damage plus 1 per 10 spent and heal that much. Once per combat, also steal that much Max HP.",
+    "UPGRADE_DESCRIPTION": "roland:echo_ensemble NL Below 10 roland:blood: lose 8 HP and gain 16 roland:blood. NL Otherwise, spend all roland:blood. Deal !M! damage plus 1 per 10 spent and heal that much. Once per combat, also steal that much Max HP."
   },
   "LoudSounds_Algaria": {
     "NAME": "Loud Sounds",

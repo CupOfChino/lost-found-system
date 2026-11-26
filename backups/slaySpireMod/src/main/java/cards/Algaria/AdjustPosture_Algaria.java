@@ -55,6 +55,6 @@ public class AdjustPosture_Algaria extends CustomCard {
         addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn),
                 AbstractGameAction.AttackEffect.SLASH_DIAGONAL));
         addToTop(new ApplyPowerAction(p, p, new CounterAttack(p, this.magicNumber)));
-        addToBot(new ModifyEnergyToVibrateAction(m, p, this.upgraded));
+        addToBot(new ModifyEnergyToVibrateAction(m));
     }
 }

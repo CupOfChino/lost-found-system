@@ -18,10 +18,14 @@ import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import roland.patches.AbstractCardEnum;
 import patches.CardsTagsEnum;
-import powers.Durandal;
 import powers.MemoryCount;
 
-public class MemoryOfPianist_Roland extends CustomCard {
+public class MemoryOfPianist_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return 8;
+    }
+
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("MemoryOfPianist_Roland");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -40,12 +44,11 @@ public class MemoryOfPianist_Roland extends CustomCard {
     public void use(AbstractPlayer p, AbstractMonster m) {
         AbstractCard unquenchable = new Unquenchable_Roland();
         addToBot(new MakeTempCardInHandAction(unquenchable));
-        MemoryCount memoryCount = (MemoryCount) p.getPower("roland:MemoryCount");
         addToBot(new ApplyPowerAction(p, p,
                 new MemoryCount(p, 4), 4));
-        if (memoryCount != null && memoryCount.amount >= 8) {
+        if (resourceBonusReady(p)) {
             addToBot(new ApplyPowerAction(p, p,
-                    new MemoryCount(p, -8), -8));
+                    new MemoryCount(p, -requiredStacks()), -requiredStacks()));
             addToBot(new PressEndTurnButtonAction());
             addToBot(new SkipEnemiesTurnAction());
         }

@@ -26,8 +26,8 @@ public class NightSlaughter_Roland extends CustomCard {
     public static final String ID = "NightSlaughter_Roland";
     public static final String IMG_PATH = "img/cards_Roland/NightSlaughter_Roland.png";
 
-    public static final int BASEMAGIC = 9;
-    public static final int UPGRADE_MAGIC = 3;
+    public static final int BASEMAGIC = 4;
+    public static final int UPGRADE_MAGIC = 2;
 
     public NightSlaughter_Roland() {
         super(ID, NAME, IMG_PATH, 1, DESCRIPTION, CardType.SKILL, AbstractCardEnum.Roland_COLOR, CardRarity.COMMON, CardTarget.SELF);

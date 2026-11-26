@@ -21,13 +21,17 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.VulnerablePower;
 import roland.patches.AbstractCardEnum;
 import powers.DarkSlientCount;
-import powers.Durandal;
 import powers.Durandal_Erupt;
 import powers.MemoryCount;
 import vfx.LoJiRolandEffect;
 import vfx.LuoJiAttackEffect;
 
-public class LuoJi_Roland extends CustomCard {
+public class LuoJi_Roland extends CustomCard implements ResourceBonus.DurandalPage {
+    @Override
+    public int requiredStacks() {
+        return 2;
+    }
+
 
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("LuoJi_Roland");
     public static final String NAME = cardStrings.NAME;
@@ -36,8 +40,6 @@ public class LuoJi_Roland extends CustomCard {
     public static final String ID = "LuoJi_Roland";
     public static final String IMG_PATH = "img/cards_Roland/LuoJi_Roland.png";
 
-    // 升级增加的段数
-    private static final int UPGRADE_MAGIC = 1;
 
     public LuoJi_Roland() {
         super(ID, NAME, IMG_PATH, 2, DESCRIPTION,
@@ -46,8 +48,9 @@ public class LuoJi_Roland extends CustomCard {
                 CardRarity.UNCOMMON,
                 CardTarget.ALL_ENEMY); // 全体敌人
 
-        this.baseDamage = 7;
-        this.baseMagicNumber = 2;
+        this.isMultiDamage = true;
+        this.baseDamage = 4;
+        this.baseMagicNumber = 3;
         this.magicNumber = this.baseMagicNumber;
         this.damage = this.baseDamage;
         this.cardsToPreview = (AbstractCard) new Furious_Roland();
@@ -73,18 +76,7 @@ public class LuoJi_Roland extends CustomCard {
         // 使用卡牌时记录这张书页
         power.addPage(this.cardID);
 
-        boolean hasErupt = false;
-
-        // 检查是否有 Durandal_Erupt
-        for (AbstractPower pow : p.powers) {
-            if (pow.ID.equals(Durandal_Erupt.POWER_ID)) {
-                hasErupt = true;
-                break;
-            }
-        }
-
-        if (hasErupt || (p.getPower("roland:Durandal") != null && ((Durandal) p.getPower("roland:Durandal")).amount >= 2)) {
-            // 如果有 Erupt 或者 Durandal 数量足够，则施加脆弱状态
+        if (resourceBonusReady(p)) {
             for (AbstractMonster monster : AbstractDungeon.getCurrRoom().monsters.monsters) {
                 if (!monster.isDeadOrEscaped()) {
                     addToTop(new ApplyPowerAction(monster, p, new VulnerablePower(monster, 1, false), 1));
@@ -92,8 +84,8 @@ public class LuoJi_Roland extends CustomCard {
             }
 
             // 如果只是因为 Erupt 触发的效果，则不减少 Durandal 层数
-            if (!hasErupt) {
-                addToTop(new ApplyPowerAction(p, p, new Durandal(p, -2), -2));
+            if (!p.hasPower(Durandal_Erupt.POWER_ID)) {
+                addToTop(durandalPayment(p));
             }
         }
 
@@ -101,14 +93,15 @@ public class LuoJi_Roland extends CustomCard {
         addToBot(new AbstractGameAction() {
             @Override
             public void update() {
-                for (int i = 0; i < magicNumber; i++) {
-                    for (AbstractMonster monster : AbstractDungeon.getCurrRoom().monsters.monsters) {
-                        if (!monster.isDeadOrEscaped()) {
-                            DamageInfo info = new DamageInfo(p, damage, damageTypeForTurn);
-                            info.applyPowers(p, monster);
-
-                            addToTop(new VFXAction(new LuoJiAttackEffect(monster), 0.1F));
-                            addToTop(new DamageAction(monster, info));
+                calculateCardDamage(null);
+                java.util.List<AbstractMonster> enemies = AbstractDungeon.getCurrRoom().monsters.monsters;
+                for (int hit = 0; hit < magicNumber; hit++) {
+                    for (int i = 0; i < enemies.size(); i++) {
+                        AbstractMonster enemy = enemies.get(i);
+                        if (!enemy.isDeadOrEscaped()) {
+                            DamageInfo shot = new DamageInfo(p, multiDamage[i], damageTypeForTurn);
+                            addToTop(new DamageAction(enemy, shot));
+                            addToTop(new VFXAction(new LuoJiAttackEffect(enemy), 0.1F));
                         }
                     }
                 }
@@ -121,7 +114,6 @@ public class LuoJi_Roland extends CustomCard {
     public void upgrade() {
         if (!this.upgraded) {
             this.upgradeName();
-            this.upgradeMagicNumber(UPGRADE_MAGIC);
             this.upgradeDamage(1);
             this.rawDescription = UPGRADED_DESCRIPTION;
             initializeDescription();

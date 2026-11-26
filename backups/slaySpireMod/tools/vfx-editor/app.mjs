@@ -8,7 +8,7 @@ const images={};
 let key='page', frame=0, playing=true, steps=0, previousTime=0;
 let values=null, baseline=null, revision='', busy=false;
 let storyboard=null;
-const choice={page:'durandal',staff:'largo'};
+const choice={page:'mook',staff:'largo'};
 const cue=()=>cues[key];
 const beats=()=>key==='furioso'?storyboard.beats:key==='mook'?mookStages:[];
 const weaponNames={2:'琅琊 · 第一刺',3:'琅琊 · 追刺',6:'轮盘 · 下砸'};
@@ -18,7 +18,8 @@ function message(text,error=false){$('status').textContent=text;$('status').clas
 function syncSave(){ $('save').disabled=busy||!dirty();$('reload').disabled=busy; }
 function draw(){
   if(!values)return;
-  render(canvas,images,key,choice[key],frame,cue().fps,values,$('background').value,storyboard);
+  render(canvas,images,key,choice[key],frame,cue().fps,values,$('background').value,storyboard,
+    {unused:$('record').value==='unused',ready:$('resource').value==='ready'});
   $('timeline').value=frame;
   $('position').textContent=frame+' / '+(cue().frames-1);
   $('time').textContent=(frame/cue().fps).toFixed(2)+' 秒';
@@ -99,6 +100,7 @@ function selectCue(id){
     $('beat').add(new Option(beat.time.toFixed(2)+' 秒 · '+(beat.name||weapon||'姿势 '+(beat.pose+1)),i));
   });
   $('reset').hidden=!cue().params.length;
+  $('record-label').hidden=key!=='page';$('resource-label').hidden=key!=='page';
   $('card-label').hidden=!(key in choice);$('card').replaceChildren();
   if(key in choice){
     for(const art of (key==='page'?['durandal','mook']:['largo','note']))$('card').add(new Option(cards[art][0],art));
@@ -119,6 +121,7 @@ $('prev').onclick=()=>setFrame(frame-1);$('next').onclick=()=>setFrame(frame+1);
 $('timeline').oninput=e=>setFrame(Number(e.target.value));
 $('card').onchange=e=>{choice[key]=e.target.value;draw();};
 $('background').onchange=draw;
+$('record').onchange=draw;$('resource').onchange=draw;
 $('beat').onchange=e=>setFrame(Math.ceil(beats()[e.target.selectedIndex].time*cue().fps));
 $('reset').onclick=()=>{for(const name of cue().params)values[name]=parameters[name][4];controls();syncSave();draw();message(dirty()?'已还原本项默认值，保存后写入游戏参数。':'参数与游戏配置一致。');};
 $('save').onclick=async()=>{

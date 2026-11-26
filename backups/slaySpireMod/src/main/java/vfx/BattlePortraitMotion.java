@@ -49,6 +49,10 @@ public final class BattlePortraitMotion {
     }
 
     public void render(SpriteBatch sb, AbstractPlayer p, int skin) {
+        render(sb, p, skin, null, foot);
+    }
+
+    public void render(SpriteBatch sb, AbstractPlayer p, int skin, Texture attackPose, int attackFoot) {
         AbstractRoom room = AbstractDungeon.currMapNode == null ? null : AbstractDungeon.getCurrRoom();
         boolean active = room != null && room.phase == AbstractRoom.RoomPhase.COMBAT && !room.isBattleOver;
         float duration = stagger ? HIT_TIME : BLOCK_TIME;
@@ -56,12 +60,14 @@ public final class BattlePortraitMotion {
         boolean hit = active && remaining > 0f;
         // 前两帧快速后撤，随后卸力回正。连续命中会从新的接触点重新收力。
         float recoil = hit ? Math.min(1f, age / .036f) * (remaining / duration) : 0f;
-        Texture pose = p.img;
+        boolean attacking = active && !hit && attackPose != null;
+        Texture pose = attacking ? attackPose : p.img;
+        int ground = attacking ? attackFoot : foot;
         if (hit && stagger && remaining > .065f) {
             if (hits[skin] == null) hits[skin] = ImageMaster.loadImage(hitPaths[skin]);
             pose = hits[skin];
         }
-        float breath = active ? MathUtils.sin(clock * MathUtils.PI2 / period) * (1f - recoil) : 0f;
+        float breath = active && !attacking ? MathUtils.sin(clock * MathUtils.PI2 / period) * (1f - recoil) : 0f;
         float sign = p.flipHorizontal ? -1f : 1f;
         float old = sb.getPackedColor();
         float color = p.tint.color.toFloatBits();
@@ -69,7 +75,7 @@ public final class BattlePortraitMotion {
         float scale = Settings.scale;
         for (int i=0; i<=STRIPS; i++) {
             float level = (float)i / STRIPS;
-            float height = pose.getHeight() * level - foot;
+            float height = pose.getHeight() * level - ground;
             float upper = MathUtils.clamp(height / 285f, 0f, 1f);
             float chest = upper * (2f - upper);
             float mid = 4f * upper * (1f - upper);

@@ -16,11 +16,14 @@ import com.megacrit.cardcrawl.powers.VulnerablePower;
 import roland.patches.AbstractCardEnum;
 import powers.CounterAttack;
 import powers.DarkSlientCount;
-import powers.Durandal;
-import powers.Durandal_Erupt;
 import vfx.KaLiSiTaEffect;
 
-public class KaLiSiTa_Roland extends CustomCard{
+public class KaLiSiTa_Roland extends CustomCard implements ResourceBonus.DurandalPage {
+    @Override
+    public int requiredStacks() {
+        return 3;
+    }
+
 
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("KaLiSiTa_Roland");
     public static final String NAME = cardStrings.NAME;
@@ -30,7 +33,7 @@ public class KaLiSiTa_Roland extends CustomCard{
     public static final String IMG_PATH = "img/cards_Roland/KaLiSiTa_Roland.png";
     private static final int COST = 3;
     private static final int BASE_DAMAGE = 9;
-    private static final int BASE_MAGIC_NUMBER = 11;
+    private static final int BASE_MAGIC_NUMBER = 5;
 
     public KaLiSiTa_Roland() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, AbstractCard.CardType.ATTACK,
@@ -77,25 +80,8 @@ public class KaLiSiTa_Roland extends CustomCard{
         // 添加基础反击层数
         addToTop(new ApplyPowerAction(p, p, new CounterAttack(p, this.magicNumber)));
 
-        // 检查是否有 Durandal_Erupt
-        boolean hasErupt = false;
-        for (AbstractPower pow : p.powers) {
-            if (pow.ID.equals(Durandal_Erupt.POWER_ID)) {
-                hasErupt = true;
-                break;
-            }
-        }
-
-        if (hasErupt) {
-            // 如果有 Durandal_Erupt，直接触发额外效果，不判断 Durandal 层数
-            addToTop(new ApplyPowerAction(p, p, new CounterAttack(p, 8)));
-        } else {
-            // 否则按原逻辑判断 Durandal 层数
-            Durandal durandal = (Durandal) p.getPower("roland:Durandal");
-            if (durandal != null && durandal.amount >= 3) {
-                addToBot(new ApplyPowerAction(p, p, new Durandal(p, -3), -3));
-                addToTop(new ApplyPowerAction(p, p, new CounterAttack(p, 8)));
-            }
+        if (activateDurandalBonus(p)) {
+            addToTop(new ApplyPowerAction(p, p, new CounterAttack(p, upgraded ? 6 : 4)));
         }
     }
 
@@ -103,8 +89,10 @@ public class KaLiSiTa_Roland extends CustomCard{
     public void upgrade() {
         if (!upgraded) {
             upgradeName();
-            upgradeMagicNumber(5);
+            upgradeMagicNumber(2);
             upgradeDamage(2);
+            rawDescription = UPGRADED_DESCRIPTION;
+            initializeDescription();
         }
     }
 

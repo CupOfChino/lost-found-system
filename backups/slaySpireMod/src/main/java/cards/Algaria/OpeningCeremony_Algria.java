@@ -2,7 +2,6 @@ package cards.Algaria;
 
 import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.GainBlockAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -12,7 +11,6 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import roland.patches.AbstractCardEnum;
-import powers.CounterAttack;
 
 public class OpeningCeremony_Algria extends CustomCard {
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("OpeningCeremony_Algria");
@@ -23,14 +21,11 @@ public class OpeningCeremony_Algria extends CustomCard {
     private static final int COST = 2;
     private static final int BASE_BLOCK = 10;
     private static final int UPGRADE_BLOCK = 4;
-    private static final int BASE_MAGIC = 10;
-    private static final int UPGRADE_MAGIC = 4;
     public static final String ID = "OpeningCeremony_Algria";
 
     public OpeningCeremony_Algria() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, CardType.SKILL, AbstractCardEnum.Algaria_COLOR, CardRarity.RARE, CardTarget.SELF);
         this.block = this.baseBlock = BASE_BLOCK;
-        this.magicNumber = this.baseMagicNumber = BASE_MAGIC;
         this.isInnate = true;
     }
 
@@ -44,7 +39,6 @@ public class OpeningCeremony_Algria extends CustomCard {
         if (!upgraded) {
             upgradeName();
             upgradeBlock(UPGRADE_BLOCK);
-            upgradeMagicNumber(UPGRADE_MAGIC);
             rawDescription = UPGRADE_DESCRIPTION;
             initializeDescription();
         }
@@ -59,6 +53,5 @@ public class OpeningCeremony_Algria extends CustomCard {
             }
         }
         AbstractDungeon.actionManager.addToBottom((AbstractGameAction)new GainBlockAction((AbstractCreature)p, (AbstractCreature)p, this.block));
-        addToTop(new ApplyPowerAction(p, p, new CounterAttack(p, this.magicNumber)));
     }
 }

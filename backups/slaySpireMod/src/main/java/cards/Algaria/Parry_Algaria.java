@@ -27,8 +27,8 @@ public class Parry_Algaria extends CustomCard {
     public static final String IMG_PATH = "img/cards_Roland/cards_Algaria/Parry_Algaria.png";
     private static final int COST = -1;
 
-    public static final int BASE_MAGIC = 6;
-    public static final int UPGRADE_MAGIC = 3;
+    public static final int BASE_MAGIC = 4;
+    public static final int UPGRADE_MAGIC = 1;
     public static final String ID = "Parry_Algaria";
     public Parry_Algaria() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, CardType.SKILL, AbstractCardEnum.Algaria_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);

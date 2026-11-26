@@ -20,6 +20,8 @@ public class CustomScene {
     private static Texture background;
     private static AbstractRoom room;
     private static float progress;
+    private static float driftTime;
+    private static final float DRIFT_PERIOD = 14f;
 
     public static void show(String path) {
         Texture next = new Texture(path);
@@ -33,10 +35,16 @@ public class CustomScene {
         background = null;
         room = null;
         progress = 0f;
+        driftTime = 0f;
     }
 
     public static boolean active() {
-        return background != null && room == AbstractDungeon.getCurrRoom();
+        return AbstractDungeon.currMapNode != null && belongsTo(AbstractDungeon.getCurrRoom())
+                && room.phase == AbstractRoom.RoomPhase.COMBAT;
+    }
+
+    public static boolean belongsTo(AbstractRoom candidate) {
+        return background != null && room != null && room == candidate;
     }
 
     @SpireInstrumentPatch
@@ -54,10 +62,24 @@ public class CustomScene {
 
     public static void renderOverlay(SpriteBatch sb) {
         if (!active()) return;
-        progress = Math.min(1f, progress + Gdx.graphics.getDeltaTime() / 1.5f);
-        int revealed = Math.max(1, MathUtils.ceil(background.getWidth() * progress));
+        float dt = Gdx.graphics.getDeltaTime();
+        progress = Math.min(1f, progress + dt / 1.5f);
+        driftTime = (driftTime + dt) % DRIFT_PERIOD;
+
+        int textureWidth = background.getWidth(), textureHeight = background.getHeight();
+        // 等比铺满后多留 3% 作为平移余量。只移动取样窗口，画面边缘始终有图。
+        float fit = 1.03f * Math.max((float) Settings.WIDTH / textureWidth,
+                (float) Settings.HEIGHT / textureHeight);
+        int viewWidth = MathUtils.clamp(Math.round(Settings.WIDTH / fit), 1, textureWidth);
+        int viewHeight = MathUtils.clamp(Math.round(Settings.HEIGHT / fit), 1, textureHeight);
+        float wave = MathUtils.sin(MathUtils.PI2 * driftTime / DRIFT_PERIOD);
+        int viewX = Math.round((textureWidth - viewWidth) * 0.5f)
+                + Math.round(Math.min(textureWidth - viewWidth, viewWidth * 0.03f) * 0.5f * wave);
+        viewX = MathUtils.clamp(viewX, 0, textureWidth - viewWidth);
+        int revealed = MathUtils.clamp(Math.round(viewWidth * progress), 1, viewWidth);
         float width = Settings.WIDTH * progress;
         sb.draw(background, Settings.WIDTH - width, 0, width, Settings.HEIGHT,
-                background.getWidth() - revealed, 0, revealed, background.getHeight(), false, false);
+                viewX + viewWidth - revealed, (textureHeight - viewHeight) / 2,
+                revealed, viewHeight, false, false);
     }
 }

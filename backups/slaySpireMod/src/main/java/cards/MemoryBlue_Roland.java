@@ -19,10 +19,14 @@ import com.megacrit.cardcrawl.powers.StrengthPower;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import roland.patches.AbstractCardEnum;
 import patches.CardsTagsEnum;
-import powers.Durandal;
 import powers.MemoryCount;
 
-public class MemoryBlue_Roland extends CustomCard {
+public class MemoryBlue_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return magicNumber;
+    }
+
 
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("MemoryBlue_Roland");
     public static final String NAME = cardStrings.NAME;
@@ -60,16 +64,15 @@ public class MemoryBlue_Roland extends CustomCard {
 
     @Override
     public void use(AbstractPlayer abstractPlayer, AbstractMonster abstractMonster) {
-        MemoryCount memoryCount = (MemoryCount) abstractPlayer.getPower("roland:MemoryCount");
         addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
                 new MemoryCount(abstractPlayer, 2), 2));
 
         addToBot(new ApplyPowerAction(abstractMonster, abstractPlayer,
                 new StrengthPower(abstractMonster, -2), -2));
 
-        if (memoryCount != null && memoryCount.amount >= this.magicNumber) {
+        if (resourceBonusReady(abstractPlayer)) {
             addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer,
-                    new MemoryCount(abstractPlayer, -this.magicNumber), -this.magicNumber));
+                    new MemoryCount(abstractPlayer, -requiredStacks()), -requiredStacks()));
             addToBot((AbstractGameAction)new DrawCardAction((AbstractCreature)abstractPlayer, 2));
         }
     }

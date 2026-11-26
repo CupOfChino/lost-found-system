@@ -17,10 +17,14 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import roland.patches.AbstractCardEnum;
 import patches.CardsTagsEnum;
-import powers.Durandal;
 import powers.MemoryCount;
 
-public class Transformation_Roland extends CustomCard {
+public class Transformation_Roland extends CustomCard implements ResourceBonus.MemoryCard {
+    @Override
+    public int requiredStacks() {
+        return upgraded ? 6 : 3;
+    }
+
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Transformation_Roland");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -57,30 +61,14 @@ public class Transformation_Roland extends CustomCard {
 
     @Override
     public void use(AbstractPlayer player, AbstractMonster monster) {
-        int MemoryCountAmount = 0;
-        MemoryCount memoryCount = (MemoryCount) player.getPower("roland:MemoryCount");
-        if (memoryCount != null) {
-            MemoryCountAmount = memoryCount.amount;
-        }
-
-        if (!this.upgraded) {
-            if (MemoryCountAmount >= 3) {
-                addToBot(new ApplyPowerAction(player, player, new MemoryCount(player, -3), -3));
-                addToBot(new GainEnergyAction(1));
-                addToBot((AbstractGameAction)new DrawCardAction((AbstractCreature)player, 1));
-            } else {
-                addToBot(new ApplyPowerAction(player, player, new MemoryCount(player, 6), 6));
-                addToBot(new GainEnergyAction(-1));
-            }
+        if (resourceBonusReady(player)) {
+            int cost = requiredStacks();
+            addToBot(new ApplyPowerAction(player, player, new MemoryCount(player, -cost), -cost));
+            addToBot(new GainEnergyAction(upgraded ? 2 : 1));
+            addToBot(new DrawCardAction(player, 1));
         } else {
-            if (MemoryCountAmount >= 6) {
-                addToBot(new ApplyPowerAction(player, player, new MemoryCount(player, -6), -6));
-                addToBot(new GainEnergyAction(2));
-                addToBot((AbstractGameAction)new DrawCardAction((AbstractCreature)player, 1));
-            } else {
-                addToBot(new ApplyPowerAction(player, player, new MemoryCount(player, 6), 6));
-                addToBot(new GainEnergyAction(-1));
-            }
+            addToBot(new ApplyPowerAction(player, player, new MemoryCount(player, 6), 6));
+            addToBot(new GainEnergyAction(-1));
         }
     }
 }

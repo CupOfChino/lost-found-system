@@ -202,9 +202,10 @@ function staff(c,t,p,front){
   }
 }
 
-function card(c,images,key,art,t,p){
+function card(c,images,key,art,t,p,page){
+  const smoke=art==='mook'&&page.ready;
   const blue=key==='staff';c.save();c.translate(480,250);c.scale(.88,.88);
-  if(blue)staff(c,t,p,false);else pageSmoke(c,t,p,false);
+  if(blue)staff(c,t,p,false);else if(smoke)pageSmoke(c,t,p,false);
   c.drawImage(images[blue?'blueFrame':'frame'],-256,-256,512,512);
   c.drawImage(images[art],-124,-125,248,189);
   c.fillStyle=blue?'#172937':'#212226';c.fillRect(-135,-173,270,39);
@@ -216,7 +217,7 @@ function card(c,images,key,art,t,p){
   const lines=cards[art][2];
   lines.forEach((line,i)=>c.fillText(line,0,143+(i-(lines.length-1)/2)*20,250));
   if(blue)staff(c,t,p,true);
-  else {pageSmoke(c,t,p,true);c.drawImage(images.counter,-168,-153,70,67);}
+  else {if(smoke)pageSmoke(c,t,p,true);if(page.unused)c.drawImage(images.counter,-168,-153,70,67);}
   c.restore();
 }
 function aura(c,images,t,p){
@@ -270,14 +271,14 @@ function glove(c,images,t,p){
   c.restore();
 }
 
-export function render(canvas,images,key,art,frame,fps,p,bg,storyboard){
+export function render(canvas,images,key,art,frame,fps,p,bg,storyboard,page={unused:true,ready:true}){
   const c=canvas.getContext('2d');
   c.save();c.lineCap='round';
   c.fillStyle='#2a3036';c.fillRect(0,0,canvas.width,canvas.height);
   if(bg==='scene'){c.drawImage(images.scene,106,0,1707,960,0,0,canvas.width,canvas.height);c.fillStyle='rgba(20,22,28,.16)';c.fillRect(0,0,960,540);}
   else{c.fillStyle=bg==='light'?'#afb5b8':'#2a3036';c.fillRect(0,0,960,540);}
   const t=frame/fps;
-  if(key==='page'||key==='staff')card(c,images,key,art,t,p);
+  if(key==='page'||key==='staff')card(c,images,key,art,t,p,page);
   else if(key==='aura')aura(c,images,t,p);
   else if(key==='glove')glove(c,images,t,p);
   else if(key==='furioso')drawFurioso(c,images,storyboard,t);
