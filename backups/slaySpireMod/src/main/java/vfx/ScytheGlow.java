@@ -49,6 +49,14 @@ final class ScytheGlow {
     private static final float[] BAND = {-3.9f,-1.7f,-.58f,-.18f,.18f,.58f,1.7f,3.9f};
     private final float[] firstSlice = new float[BAND.length * 3], secondSlice = new float[BAND.length * 3];
     private final float[] quad = new float[20];
+    // 按三张原画的凸侧外锋取点。三条路径都由刃根通向刃尖。
+    private static final float[][] OUTER_EDGE = {
+        {348,487, 336,502, 317,511, 288,517, 260,524, 239,522, 214,517, 188,510, 170,495, 150,467},
+        {751,434, 750,421, 748,405, 744,389, 738,373, 730,358, 721,345, 710,335, 700,327, 689,319},
+        {135,64, 152,45, 181,31, 214,18, 244,10, 274,13, 303,17, 328,28, 343,39, 355,52}
+    };
+    private float[] edgePixels = OUTER_EDGE[0];
+    private final float[] edgeProjected = new float[OUTER_EDGE[0].length];
     private Section[] pose = idle;
     private final int[] emission = new int[3];
     private final float[] startX = new float[3], startY = new float[3];
@@ -59,22 +67,28 @@ final class ScytheGlow {
 
     void selectPose(boolean attacking, boolean staggered) {
         pose = attacking ? attack : staggered ? hit : idle;
+        edgePixels = OUTER_EDGE[attacking ? 1 : staggered ? 2 : 0];
     }
 
     /** 使用 SpriteBatch 同一条带的顶点和 UV，把刃线映射到当前呼吸、受击和翻转后的屏幕位置。 */
-    void projectStrip(Texture texture, float[] quad) {
+    void projectStrip(Texture texture, float[] quad, boolean blue, boolean red) {
+        if (blue) {
+            for (Section section : pose) projectPoints(texture, quad, section.pixels, section.projected);
+        }
+        if (red) projectPoints(texture, quad, edgePixels, edgeProjected);
+    }
+
+    private void projectPoints(Texture texture, float[] quad, float[] pixels, float[] projected) {
         float v0 = quad[4], v1 = quad[9];
-        for (Section section : pose) {
-            for (int i = 0; i < section.pixels.length; i += 2) {
-                float v = section.pixels[i+1] / texture.getHeight();
-                float t = (v - v0) / (v1 - v0);
-                if (t < 0f || t > 1f) continue;
-                float left = MathUtils.lerp(quad[0], quad[5], t);
-                float right = MathUtils.lerp(quad[15], quad[10], t);
-                float u = section.pixels[i] / texture.getWidth();
-                section.projected[i] = MathUtils.lerp(left, right, quad[3] == 0f ? u : 1f-u);
-                section.projected[i+1] = MathUtils.lerp(quad[1], quad[6], t);
-            }
+        for (int i = 0; i < pixels.length; i += 2) {
+            float v = pixels[i+1] / texture.getHeight();
+            float t = (v - v0) / (v1 - v0);
+            if (t < 0f || t > 1f) continue;
+            float left = MathUtils.lerp(quad[0], quad[5], t);
+            float right = MathUtils.lerp(quad[15], quad[10], t);
+            float u = pixels[i] / texture.getWidth();
+            projected[i] = MathUtils.lerp(left, right, quad[3] == 0f ? u : 1f-u);
+            projected[i+1] = MathUtils.lerp(quad[1], quad[6], t);
         }
     }
 
@@ -120,6 +134,46 @@ final class ScytheGlow {
         quad[index+3]=.5f; quad[index+4]=.5f;
     }
 
+    void renderHotEdge(SpriteBatch sb, float opacity) {
+        float t = CombatCueRenderer.time();
+        float[] prev = firstSlice, next = secondSlice;
+        int steps = 36;
+        for (int i = 0; i <= steps; i++) {
+            float u = (float)i / steps;
+            float lo = Math.max(0f, u - .007f), hi = Math.min(1f, u + .007f);
+            float dx = point(edgeProjected, hi, 0) - point(edgeProjected, lo, 0);
+            float dy = point(edgeProjected, hi, 1) - point(edgeProjected, lo, 1);
+            float length = Math.max(.001f, (float)Math.sqrt(dx*dx + dy*dy));
+            float x = point(edgeProjected, u, 0), y = point(edgeProjected, u, 1);
+            float pulse = .5f + .5f * MathUtils.cos(MathUtils.PI2 * (u - t * .81f));
+            pulse *= pulse;
+            pulse *= pulse;
+            float taper = (float)Math.sqrt(Math.max(0f, MathUtils.sin(MathUtils.PI * u)));
+            float width = Settings.scale * taper * (2.5f + 1.9f * pulse);
+            float clear = Color.toFloatBits(.48f, .004f, .025f, 0f);
+            float halo = Color.toFloatBits(.88f, .012f, .058f, opacity * (.32f + .22f * pulse));
+            float red = Color.toFloatBits(1f, .025f, .074f, opacity * .98f);
+            float core = Color.toFloatBits(1f, .095f + .54f * pulse, .13f + .38f * pulse, opacity);
+            for (int j = 0; j < BAND.length; j++) {
+                float offset = BAND[j] * width / length;
+                next[j*3] = x - dy * offset;
+                next[j*3+1] = y + dx * offset;
+                int depth = Math.min(j, BAND.length-1-j);
+                next[j*3+2] = depth == 0 ? clear : depth == 1 ? halo : depth == 2 ? red : core;
+            }
+            if (i > 0) drawSlice(sb, prev, next);
+            float[] swap = prev; prev = next; next = swap;
+        }
+    }
+
+    private void drawSlice(SpriteBatch sb, float[] prev, float[] next) {
+        for (int j = 1; j < BAND.length; j++) {
+            vertex(0,prev,j-1); vertex(5,prev,j);
+            vertex(10,next,j); vertex(15,next,j-1);
+            sb.draw(ImageMaster.WHITE_SQUARE_IMG,quad,0,20);
+        }
+    }
+
     void render(SpriteBatch sb, float facing, float alpha) {
         float scale = Settings.scale;
         float time = CombatCueRenderer.time() * CombatCueSettings.STAFF_SPEED;
@@ -132,11 +186,7 @@ final class ScytheGlow {
             for (int i = 1; i <= section.segments; i++) {
                 fillSlice(next, section, (float)i/section.segments, head, scale, opacity);
                 // 相邻段共用同一截面，蓝晕向外透明，波头在刃口转弯时也连续。
-                for (int j = 1; j < BAND.length; j++) {
-                    vertex(0,prev,j-1); vertex(5,prev,j);
-                    vertex(10,next,j); vertex(15,next,j-1);
-                    sb.draw(ImageMaster.WHITE_SQUARE_IMG,quad,0,20);
-                }
+                drawSlice(sb, prev, next);
                 float[] swap=prev; prev=next; next=swap;
             }
         }

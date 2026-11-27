@@ -19,6 +19,17 @@ public class Burning_Heart extends AbstractPower {
     public static final String[] DESCRIPTIONS = powerStrings.DESCRIPTIONS;
 
 
+    private float wingsOpenedAt;
+
+    @Override
+    public void onInitialApplication() {
+        wingsOpenedAt = vfx.CombatCueRenderer.time();
+    }
+
+    public float wingsOpenedAt() {
+        return wingsOpenedAt;
+    }
+
     public Burning_Heart(AbstractCreature owner, int amount) {
         this.name = NAME;
         this.ID = POWER_ID;

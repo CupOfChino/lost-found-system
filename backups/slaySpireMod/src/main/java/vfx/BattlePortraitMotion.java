@@ -43,6 +43,12 @@ public final class BattlePortraitMotion {
         return attackRemaining > 0f;
     }
 
+    /** 身体附着点沿用绘制人物时的受击、攻击和待机优先级。 */
+    public float poseOffset(float attack, float hurt) {
+        if (remaining > 0f) return stagger && remaining > .065f ? hurt : 0f;
+        return isAttacking() ? attack : 0f;
+    }
+
     public void advance(float seconds) {
         attackRemaining = Math.max(0f, attackRemaining - seconds);
         float dt = Math.min(.1f, seconds);
@@ -91,9 +97,18 @@ public final class BattlePortraitMotion {
         float prevLeft=0f, prevRight=0f, prevY=0f, prevV=0f;
         float scale = Settings.scale;
         boolean showGlow = weaponNotes && active && CombatCueSettings.STAFF > 0f;
-        if (showGlow) {
+        boolean branded = (p instanceof characters.Roland || p instanceof characters.Algaria)
+                && AbilityAuras.visible(p) && p.hasPower(powers.GlowBlade.POWER_ID);
+        boolean hotEdge = branded && p instanceof characters.Algaria;
+        boolean fieryHand = branded && p instanceof characters.Roland;
+        boolean hitPose = pose != p.img && !attacking;
+        // 持剑手在原画上的像素位置，随同一条带的呼吸、受击和翻面一起投影。
+        float palmU = (attacking ? 288f : hitPose ? 96f : skin == 0 ? 128f : 133f) / pose.getWidth();
+        float palmV = (attacking ? 322f : hitPose ? 123f : 219f) / pose.getHeight();
+        float palmX = 0f, palmY = 0f;
+        if (showGlow || hotEdge) {
             if (scytheGlow == null) scytheGlow = new ScytheGlow();
-            scytheGlow.selectPose(attacking, pose != p.img && !attacking);
+            scytheGlow.selectPose(attacking, hitPose);
         } else if (scytheGlow != null) {
             scytheGlow.clear();
         }
@@ -116,11 +131,22 @@ public final class BattlePortraitMotion {
                 vertex(10, right, y, color, u1, v);
                 vertex(15, prevRight, prevY, color, u1, prevV);
                 sb.draw(pose, vertices, 0, 20);
-                if (showGlow) scytheGlow.projectStrip(pose, vertices);
+                if (showGlow || hotEdge) scytheGlow.projectStrip(pose, vertices, showGlow, hotEdge);
+                if (fieryHand) {
+                    float part = (palmV - prevV) / (v - prevV);
+                    if (part >= 0f && part <= 1f) {
+                        float handLeft = MathUtils.lerp(prevLeft, left, part);
+                        float handRight = MathUtils.lerp(prevRight, right, part);
+                        palmX = MathUtils.lerp(handLeft, handRight, p.flipHorizontal ? 1f - palmU : palmU);
+                        palmY = MathUtils.lerp(prevY, y, part);
+                    }
+                }
             }
             prevLeft=left; prevRight=right; prevY=y; prevV=v;
         }
         if (showGlow) scytheGlow.render(sb, sign, p.tint.color.a);
+        if (hotEdge) scytheGlow.renderHotEdge(sb, p.tint.color.a);
+        if (fieryHand) FlameAuras.hand(sb, palmX, palmY, sign, p.tint.color.a);
         sb.setColor(old);
     }
 

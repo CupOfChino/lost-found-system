@@ -54,7 +54,7 @@ public class CustomScene {
             public void edit(MethodCall call) throws CannotCompileException {
                 if (AbstractScene.class.getName().equals(call.getClassName())
                         && "renderCombatRoomBg".equals(call.getMethodName())) {
-                    call.replace("{ $proceed($$); scene.CustomScene.renderOverlay($1); vfx.AbilityAuras.revengeFog($1); }");
+                    call.replace("{ $proceed($$); scene.CustomScene.renderOverlay($1); vfx.AbilityAuras.revengeFog($1); vfx.MemoryMist.renderActive($1); }");
                 }
             }
         };

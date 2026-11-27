@@ -25,6 +25,8 @@ public class RemnantsPast extends AbstractPower {
     public static final String NAME = powerStrings.NAME;
     public static final String[] DESCRIPTIONS = powerStrings.DESCRIPTIONS;
 
+    public final vfx.MemoryMist mist = new vfx.MemoryMist();
+
     // 定义一个静态集合来存储所有带有 roland:记忆 标签的卡牌 ID
     private static final Set<String> MEMORY_CARDS = new HashSet<>();
 
@@ -60,6 +62,7 @@ public class RemnantsPast extends AbstractPower {
 
     @Override
     public void onAfterUseCard(AbstractCard card, UseCardAction action) {
+        if (owner == AbstractDungeon.player && card.type == AbstractCard.CardType.SKILL) mist.part();
         if (isMemoryCard(card)) {
             flash();  // 视觉反馈
             addToBot(new DrawCardAction(owner, this.amount));  // 抽牌

@@ -93,7 +93,13 @@ public class Algaria extends CustomPlayer {
     @Override
     public void renderPlayerImage(SpriteBatch sb) {
         boolean score = AbilityAuras.conducting(this);
-        float beat = score ? CombatCueRenderer.time() : 0f;
+        float beat = CombatCueRenderer.time();
+        float torsoX = drawX + animX, torsoY = drawY + animY;
+        if (img == idle) {
+            torsoX += (flipHorizontal ? -1f : 1f) * Settings.scale * portrait.poseOffset(66f, 22f);
+            torsoY += Settings.scale * portrait.poseOffset(-30f, -20f);
+        }
+        AbilityAuras.burningWings(sb, this, beat, torsoX, torsoY);
         if (score) AbilityAuras.score(sb, this, beat, false);
         if (img == idle) {
             if (portrait.isAttacking() && slashPose == null) slashPose = ImageMaster.loadImage(SLASH_PATH);
@@ -103,6 +109,7 @@ public class Algaria extends CustomPlayer {
             super.renderPlayerImage(sb);
         }
         if (score) AbilityAuras.score(sb, this, beat, true);
+        AbilityAuras.dissonance(sb, this, beat, torsoX, torsoY);
     }
 
     @Override

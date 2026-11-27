@@ -11,13 +11,16 @@ import patches.CombatCuePatches;
 import powers.BandInChiefOther;
 import powers.BandInChiefSelf;
 import powers.Revenge;
+import powers.Burning_Heart;
+import powers.DissonantHarmony;
+import com.megacrit.cardcrawl.powers.AbstractPower;
 
 import static vfx.CombatCueRenderer.*;
 
 public final class AbilityAuras {
     private AbilityAuras() {}
 
-    private static boolean visible(AbstractPlayer p) {
+    static boolean visible(AbstractPlayer p) {
         return p != null && p == AbstractDungeon.player && !p.isDead && !p.isDying
                 && CombatCuePatches.inCombat() && !AbstractDungeon.getCurrRoom().isBattleOver;
     }
@@ -60,6 +63,47 @@ public final class AbilityAuras {
             } else {
                 musicNote(sb, px, py + ((beat * 5) % 7 - 3) * 3f,
                         (front ? .76f : .59f) + .06f * MathUtils.sin(angle), alpha, beat % 3 == 2);
+            }
+        }
+    }
+
+    public static void burningWings(SpriteBatch sb, AbstractPlayer player, float t, float x, float y) {
+        if (!visible(player)) return;
+        AbstractPower heart = player.getPower(Burning_Heart.POWER_ID);
+        if (heart instanceof Burning_Heart) FlameAuras.wings(sb, player, (Burning_Heart)heart, t, x, y);
+    }
+
+    private static float dissonantY(float u, float t, int strip) {
+        float phase = strip * 2.16f;
+        return 151f + 35f * strip + 33f * MathUtils.sin(t * 2.8f + phase)
+                + (u - .5f) * 139f * MathUtils.sin(t * 1.87f - phase)
+                + 27f * MathUtils.sin(u * 6.2f - t * (2.4f + strip * .63f) + phase);
+    }
+
+    // 三片短谱分别折转、交叉，音符沿着各自忽快忽慢的谱线运动。
+    public static void dissonance(SpriteBatch sb, AbstractPlayer p, float t, float x, float y) {
+        if (!visible(p) || !p.hasPower(DissonantHarmony.POWER_ID)) return;
+        transform(x, y, Settings.scale, 0f);
+        float side = p.flipHorizontal ? -1f : 1f;
+        for (int k = 0; k < 3; k++) {
+            float start = 77f + k * 16f + 14f * MathUtils.sin(t * 2.1f + k * 2.2f);
+            float span = 164f + 25f * MathUtils.cos(t * 2.5f - k);
+            float ax = side * start, ay = dissonantY(0f, t, k);
+            float halo = blue(.33f), line = k == 1 ? ice(.92f) : blue(.94f);
+            for (int j = 1; j <= 20; j++) {
+                float u = j / 20f, bx = side * (start + span * u), by = dissonantY(u, t, k);
+                for (int staff = -1; staff <= 1; staff++) {
+                    float offset = staff * 5f;
+                    band(sb, ax, ay + offset, 2.6f, bx, by + offset, 2.6f, -1f, 1f, halo, halo);
+                    band(sb, ax, ay + offset, .95f, bx, by + offset, .95f, -1f, 1f, line, line);
+                }
+                ax = bx;
+                ay = by;
+            }
+            for (int n = 0; n < 3; n++) {
+                float u = .5f + .43f * MathUtils.sin(t * (1.53f + k * .37f) + n * 2.7f + k);
+                musicNote(sb, side * (start + span * u), dissonantY(u, t, k) + (n == 0 ? 5f : -5f),
+                        .58f + .08f * k, .96f, n == 0);
             }
         }
     }
