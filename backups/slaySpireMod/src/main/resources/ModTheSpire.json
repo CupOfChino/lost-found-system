@@ -3,7 +3,7 @@
   "name": "LibraryOfRuina--Character(Roland、Argalia)",
   "author_list": ["CupOfChino","EN Suggestion: Masterblaster38"],
   "description": "原型均为废墟图书馆角色。非常感谢 Masterblaster38 关于英语翻译的建议❤ ",
-  "version": "1.2.14",
+  "version": "1.2.15",
   "sts_version": "4-28-2025",
   "mts_version": "3.24.0",
   "dependencies": ["basemod","stslib","actlikeit"]

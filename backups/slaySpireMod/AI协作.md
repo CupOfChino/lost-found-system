@@ -59,6 +59,13 @@
 - 费用下的交叉双剑只读本轮九页记录。卡边和卡面黑气由 [ResourceBonus](src/main/java/cards/ResourceBonus.java) 查询持有者当前资源，有门槛的卡在 use 或费用计算中复用相同判断。新增卡按自身需求实现 DurandalPage 或 MemoryCard。产层牌不冒黑气。
 - 「杜兰达尔·爆发」覆盖各书页的资源奖励。墨工坊在爆发期间无需持有或扣除 2 层即可拿额外抽牌。前一张技能的回费过牌独立判断。
 
+## 1.2.15 · 镰刃提示和遗物
+
+- 镰刃音符与卡边共用 CombatCuePatches.showResonance。平时检查手牌，拖牌时只看正在打的牌和瞄准目标。待机、横扫和受击三个镰刃坐标记录在 BattlePortraitMotion。环绕的前、后半圈分别画在人物前后。
+- 永久得牌走原版 ShowCardAndObtainEffect，由演出统一加入主牌组并通知其他遗物。战斗开始时的手套走 MakeTempCardInHandAction；卦象选择使用原版飞入手牌或弃牌堆的演出。
+- 作者确认，杜兰达尔按攻击牌每个目标的每次命中分别判定，穿过格挡严格大于 10 即给 1 层；血魔面具按敌人实际损血同时给治疗和鲜血；傀儡师面具的 3 层傀儡线作为一次普通减益结算，1 层人工制品即可抵消。
+- 八大主厨面具各波结算见 [ChefBiteAction](src/main/java/actions/ChefBiteAction.java)，每个目标当场检查致死，沿用召唤物和半死例外。检查遗物时要覆盖本次击杀最后一个敌人的情形。
+
 ## 1.2.14 · 苍蓝残响普通攻击
 
 - [阿尔加利亚](src/main/java/characters/Algaria.java)在引擎的攻击牌回调原地切成「共鸣之镰」落地横扫，使用素材目录里的 `blue/阿尔加利亚共鸣之镰2SD.webp`。源图向左，导出时镜像一次，支撑脚跟对齐待机的后脚；战斗中背对、受击与呼吸均由 BattlePortraitMotion 处理。两位角色共用普通 0.22 秒、快速 0.15 秒的计时。

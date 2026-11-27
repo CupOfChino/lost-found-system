@@ -251,6 +251,26 @@ public final class CombatCueRenderer {
         }
     }
 
+    static void weaponNotes(SpriteBatch sb, float cx, float cy, float facing, float alpha, boolean front) {
+        if (CombatCueSettings.STAFF <= 0f) return;
+        transform(cx, cy, Settings.scale, 0f);
+        float t = time() * CombatCueSettings.STAFF_SPEED;
+        for (int i = 0; i < 6; i++) {
+            float phase = t * 2.4f + i * TAU / 6f;
+            float depth = wave(phase);
+            if ((depth >= 0f) != front) continue;
+            float px = facing * 82f * MathUtils.cos(phase);
+            float py = -20f * depth + facing * px * .14f;
+            float size = .68f + .20f * depth;
+            float opacity = Math.min(1f, CombatCueSettings.STAFF * alpha) * (.77f + .21f * depth);
+            float radius = 24f * size;
+            sb.setColor(.08f, .50f, 1f, opacity * .78f);
+            sb.draw(ImageMaster.GLOW_SPARK, x(px,py) - radius*scale, y(px,py) - radius*scale,
+                    2f*radius*scale, 2f*radius*scale);
+            musicNote(sb, px, py, size, opacity, i % 2 == 0);
+        }
+    }
+
     private static void musicNote(SpriteBatch sb,float px,float py,float size,float alpha,boolean doubleFlag) {
         float edge=Color.toFloatBits(.008f,.035f,.21f,alpha);
         float mid=Color.toFloatBits(.06f,.64f,1f,alpha);

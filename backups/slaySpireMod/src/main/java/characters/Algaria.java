@@ -85,7 +85,8 @@ public class Algaria extends CustomPlayer {
             return;
         }
         if (portrait.isAttacking() && slashPose == null) slashPose = ImageMaster.loadImage(SLASH_PATH);
-        portrait.render(sb, this, 0, portrait.isAttacking() ? slashPose : null, 121);
+        portrait.render(sb, this, 0, portrait.isAttacking() ? slashPose : null, 121,
+                patches.CombatCuePatches.showWeaponNotes(this));
     }
 
     @Override

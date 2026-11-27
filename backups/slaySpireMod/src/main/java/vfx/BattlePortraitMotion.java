@@ -62,6 +62,10 @@ public final class BattlePortraitMotion {
     }
 
     public void render(SpriteBatch sb, AbstractPlayer p, int skin, Texture attackPose, int attackFoot) {
+        render(sb, p, skin, attackPose, attackFoot, false);
+    }
+
+    public void render(SpriteBatch sb, AbstractPlayer p, int skin, Texture attackPose, int attackFoot, boolean weaponNotes) {
         AbstractRoom room = AbstractDungeon.currMapNode == null ? null : AbstractDungeon.getCurrRoom();
         boolean active = room != null && room.phase == AbstractRoom.RoomPhase.COMBAT && !room.isBattleOver;
         float duration = stagger ? HIT_TIME : BLOCK_TIME;
@@ -82,6 +86,20 @@ public final class BattlePortraitMotion {
         float color = p.tint.color.toFloatBits();
         float prevLeft=0f, prevRight=0f, prevY=0f, prevV=0f;
         float scale = Settings.scale;
+        // 各姿势的镰刃中心，以足底为原点；环绕的后半圈先于人物绘制。
+        float weaponX = 0f, weaponY = 0f;
+        if (weaponNotes) {
+            boolean hitPose = pose != p.img && !attacking;
+            float bladeX = attacking ? 257f : hitPose ? -38f : 33f;
+            float bladeY = attacking ? 35f : hitPose ? 374f : -51f;
+            if (p.flipVertical) bladeY = pose.getHeight() - 2 * ground - bladeY;
+            float upperBlade = MathUtils.clamp(bladeY / 285f, 0f, 1f);
+            float bend = upperBlade * (2f - upperBlade);
+            weaponX = p.drawX + p.animX + scale * sign * (bladeX * (1f + breath * .048f * upperBlade * (1f - upperBlade))
+                    + (breath * .85f - recoil * (stagger ? 19f : 6.5f)) * upperBlade);
+            weaponY = p.drawY + p.animY + scale * (5f + bladeY + (breath * 3.8f - recoil * 6f) * bend);
+            CombatCueRenderer.weaponNotes(sb, weaponX, weaponY, sign, p.tint.color.a, false);
+        }
         for (int i=0; i<=STRIPS; i++) {
             float level = (float)i / STRIPS;
             float height = pose.getHeight() * level - ground;
@@ -104,6 +122,7 @@ public final class BattlePortraitMotion {
             }
             prevLeft=left; prevRight=right; prevY=y; prevV=v;
         }
+        if (weaponNotes) CombatCueRenderer.weaponNotes(sb, weaponX, weaponY, sign, p.tint.color.a, true);
         sb.setColor(old);
     }
 

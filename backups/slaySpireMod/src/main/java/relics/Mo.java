@@ -1,33 +1,23 @@
 package relics;
 
-import actions.ArchetypalHexagramAction;
-import actions.CustomRemoveCardAction;
-import actions.DarkSlientGloves_RolandAction;
 import basemod.abstracts.CustomRelic;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.animations.VFXAction;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.DamageAllEnemiesAction;
-import com.megacrit.cardcrawl.actions.common.RelicAboveCreatureAction;
 import com.megacrit.cardcrawl.actions.utility.SFXAction;
 import com.megacrit.cardcrawl.actions.utility.UseCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.DamageInfo;
-import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
-import com.megacrit.cardcrawl.helpers.CardLibrary;
+import cards.Mo_Roland;
+import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndObtainEffect;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
-import com.megacrit.cardcrawl.powers.AbstractPower;
-import com.megacrit.cardcrawl.powers.PenNibPower;
-import com.megacrit.cardcrawl.powers.watcher.VigorPower;
 import com.megacrit.cardcrawl.relics.AbstractRelic;
 
 
 import com.megacrit.cardcrawl.vfx.combat.CleaveEffect;
-import powers.DarkSlient;
 
-import java.util.HashSet;
 
 public class Mo extends CustomRelic {
     public static final String ID = "Mo";
@@ -40,12 +30,9 @@ public class Mo extends CustomRelic {
 
     @Override
     public void onEquip() {
-        AbstractCard card = CardLibrary.getCard("Mo_Roland");
-        if (card != null) {
-            card = card.makeCopy();
-            AbstractDungeon.player.masterDeck.addToTop(card);
-            flash();
-        }
+        flash();
+        AbstractDungeon.effectList.add(new ShowCardAndObtainEffect(
+                new Mo_Roland(), Settings.WIDTH * .5f, Settings.HEIGHT * .5f));
     }
 
     @Override

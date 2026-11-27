@@ -29,7 +29,7 @@
     "NAME": "Durandal",
     "FLAVOR": "Roland's legendary weapon, modified for battle. It gradually empowers its wielder over time. ",
     "DESCRIPTIONS": [
-      "When you deal #ymore #ythan #y10 #ydamage with a single attack, gain 1 stack of #yDurandal."
+      "For each hit of an Attack that deals #ymore #ythan #y10 unblocked damage, gain 1 #yDurandal."
     ]
   },
 

@@ -1,15 +1,15 @@
 package relics;
 
-import actions.DamageThresholdTriggerAction;
 import basemod.abstracts.CustomRelic;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.utility.UseCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
-import com.megacrit.cardcrawl.helpers.CardLibrary;
+import cards.MemoryDeath_Roland;
+import com.megacrit.cardcrawl.vfx.cardManip.ShowCardAndObtainEffect;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.relics.AbstractRelic;
-import powers.DarkSlient;
+import com.megacrit.cardcrawl.core.Settings;
 import powers.Death_power;
 
 public class Death_relics extends CustomRelic {
@@ -30,12 +30,9 @@ public class Death_relics extends CustomRelic {
 
     @Override
     public void onEquip() {
-        AbstractCard card = CardLibrary.getCard("MemoryDeath_Roland");
-        if (card != null) {
-            card = card.makeCopy();
-            AbstractDungeon.player.masterDeck.addToTop(card);
-            flash();
-        }
+        flash();
+        AbstractDungeon.effectList.add(new ShowCardAndObtainEffect(
+                new MemoryDeath_Roland(), Settings.WIDTH * .5f, Settings.HEIGHT * .5f));
     }
 
 
@@ -55,6 +52,11 @@ public class Death_relics extends CustomRelic {
                 this.counter = 0;
             }
         }
+    }
+
+    @Override
+    public void atBattleStart() {
+        counter = 0;
     }
 
     @Override

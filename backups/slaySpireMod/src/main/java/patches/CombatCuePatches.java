@@ -59,6 +59,26 @@ public class CombatCuePatches {
         return false;
     }
 
+    private static AbstractMonster aimedMonster(AbstractPlayer player, AbstractCard card) {
+        if (player.hoveredCard == card && (player.inSingleTargetMode || player.isDraggingCard))
+            return ReflectionHacks.getPrivate(player, AbstractPlayer.class, "hoveredMonster");
+        return null;
+    }
+
+    public static boolean showWeaponNotes(AbstractPlayer player) {
+        if (!inCombat() || player != AbstractDungeon.player || AbstractDungeon.getCurrRoom().isBattleOver
+                || Settings.hideCards || player.endTurnQueued || AbstractDungeon.actionManager.turnHasEnded
+                || player.isDead || player.isDying) return false;
+        if (player.inSingleTargetMode || player.isDraggingCard) {
+            AbstractCard card = player.hoveredCard;
+            return card != null && player.hand.contains(card) && showResonance(card, player, aimedMonster(player, card));
+        }
+        for (AbstractCard card : player.hand.group) {
+            if (showResonance(card, player, null)) return true;
+        }
+        return false;
+    }
+
     // 只跳过人物图像。持有异色牌的角色也能使用拨片，血条和状态照常绘制。
     @SpirePatch(clz = AbstractPlayer.class, method = "render")
     public static class FuriosoActor {
@@ -87,9 +107,7 @@ public class CombatCuePatches {
             DrawState.layers.set(__instance, 0);
             if (!visibleHandCard(__instance)) return;
             AbstractPlayer player = AbstractDungeon.player;
-            AbstractMonster aimed = null;
-            if (player.hoveredCard == __instance && (player.inSingleTargetMode || player.isDraggingCard))
-                aimed = ReflectionHacks.getPrivate(player, AbstractPlayer.class, "hoveredMonster");
+            AbstractMonster aimed = aimedMonster(player, __instance);
             boolean unused = DarkSlientCount.isUnplayedPage(player, __instance.cardID);
             boolean resonance = showResonance(__instance, player, aimed);
             boolean smoke = __instance instanceof ResourceBonus

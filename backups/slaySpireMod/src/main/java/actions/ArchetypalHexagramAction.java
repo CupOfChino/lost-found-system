@@ -16,8 +16,8 @@ import java.util.HashSet;
 
 public class ArchetypalHexagramAction extends AbstractGameAction {
 
-    private boolean retrieveCard = false;
-    private HashSet<String> selectedCards;
+    private boolean opened;
+    private final HashSet<String> selectedCards;
 
     public ArchetypalHexagramAction(HashSet<String> selectedCards) {
         this.selectedCards = selectedCards;
@@ -27,40 +27,25 @@ public class ArchetypalHexagramAction extends AbstractGameAction {
 
     @Override
     public void update() {
-        if (this.duration == Settings.ACTION_DUR_FAST) {
-            ArrayList<AbstractCard> candidates = generateCustomCardChoices();
-
-            AbstractDungeon.cardRewardScreen.customCombatOpen(
-                    candidates,
-                    CardRewardScreen.TEXT[1],
-                    false
-            );
-
-            tickDuration();
+        if (!opened) {
+            opened = true;
+            AbstractDungeon.cardRewardScreen.discoveryCard = null;
+            AbstractDungeon.cardRewardScreen.customCombatOpen(generateCustomCardChoices(), CardRewardScreen.TEXT[1], false);
             return;
         }
-
-        if (!retrieveCard) {
-            if (AbstractDungeon.cardRewardScreen.discoveryCard != null) {
-                AbstractCard selectedCard = AbstractDungeon.cardRewardScreen.discoveryCard.makeStatEquivalentCopy();
-                if (selectedCard != null) {
-                    selectedCard.setCostForTurn(0);
-
-                    if (AbstractDungeon.player.hand.size() < BaseMod.MAX_HAND_SIZE) {
-                        AbstractDungeon.effectList.add(new ShowCardAndAddToHandEffect(selectedCard));
-                    } else {
-                        AbstractDungeon.effectList.add(new ShowCardAndAddToDiscardEffect(selectedCard));
-                    }
-
-                    selectedCards.add(selectedCard.cardID);
-                }
-
-                AbstractDungeon.cardRewardScreen.discoveryCard = null;
-                retrieveCard = true;
+        AbstractCard choice = AbstractDungeon.cardRewardScreen.discoveryCard;
+        if (choice != null) {
+            AbstractCard card = choice.makeStatEquivalentCopy();
+            card.setCostForTurn(0);
+            if (AbstractDungeon.player.hand.size() < BaseMod.MAX_HAND_SIZE) {
+                AbstractDungeon.effectList.add(new ShowCardAndAddToHandEffect(card));
+            } else {
+                AbstractDungeon.effectList.add(new ShowCardAndAddToDiscardEffect(card));
             }
+            selectedCards.add(card.cardID);
+            AbstractDungeon.cardRewardScreen.discoveryCard = null;
         }
-
-        tickDuration();
+        isDone = true;
     }
 
     // 生成候选卡片
