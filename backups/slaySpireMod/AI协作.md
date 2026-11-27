@@ -61,7 +61,7 @@
 
 ## 1.2.15 · 镰刃提示和遗物
 
-- 镰刃音符与卡边共用 CombatCuePatches.showResonance。平时检查手牌，拖牌时只看正在打的牌和瞄准目标。待机、横扫和受击三个镰刃坐标记录在 BattlePortraitMotion。环绕的前、后半圈分别画在人物前后。
+- 镰刃音符与卡边共用 CombatCuePatches.showResonance。平时检查手牌，拖牌时只看正在打的牌和瞄准目标。1.2.16 起，[ScytheGlow](src/main/java/vfx/ScytheGlow.java) 分别按待机、横扫和受击原图的刃口取点，复用人物实际绘制的条带坐标，蓝白流光随呼吸和翻面贴刃移动。飘起的音符从发出位置独立上升。
 - 永久得牌走原版 ShowCardAndObtainEffect，由演出统一加入主牌组并通知其他遗物。战斗开始时的手套走 MakeTempCardInHandAction；卦象选择使用原版飞入手牌或弃牌堆的演出。
 - 作者确认，杜兰达尔按攻击牌每个目标的每次命中分别判定，穿过格挡严格大于 10 即给 1 层；血魔面具按敌人实际损血同时给治疗和鲜血；傀儡师面具的 3 层傀儡线作为一次普通减益结算，1 层人工制品即可抵消。
 - 八大主厨面具各波结算见 [ChefBiteAction](src/main/java/actions/ChefBiteAction.java)，每个目标当场检查致死，沿用召唤物和半死例外。检查遗物时要覆盖本次击杀最后一个敌人的情形。

@@ -21,6 +21,7 @@ public final class BattlePortraitMotion {
     private final Texture[] hits;
     private float clock, remaining, attackRemaining;
     private boolean stagger;
+    private ScytheGlow scytheGlow;
 
     public BattlePortraitMotion(float period, int foot, String... hitPaths) {
         this.period = period;
@@ -29,7 +30,10 @@ public final class BattlePortraitMotion {
         this.hits = new Texture[hitPaths.length];
     }
 
-    public void reset() { attackRemaining = remaining = clock = 0f; }
+    public void reset() {
+        attackRemaining = remaining = clock = 0f;
+        if (scytheGlow != null) scytheGlow.clear();
+    }
 
     public void startAttack() {
         attackRemaining = Settings.FAST_MODE ? .15f : .22f;
@@ -86,19 +90,12 @@ public final class BattlePortraitMotion {
         float color = p.tint.color.toFloatBits();
         float prevLeft=0f, prevRight=0f, prevY=0f, prevV=0f;
         float scale = Settings.scale;
-        // 各姿势的镰刃中心，以足底为原点；环绕的后半圈先于人物绘制。
-        float weaponX = 0f, weaponY = 0f;
-        if (weaponNotes) {
-            boolean hitPose = pose != p.img && !attacking;
-            float bladeX = attacking ? 257f : hitPose ? -38f : 33f;
-            float bladeY = attacking ? 35f : hitPose ? 374f : -51f;
-            if (p.flipVertical) bladeY = pose.getHeight() - 2 * ground - bladeY;
-            float upperBlade = MathUtils.clamp(bladeY / 285f, 0f, 1f);
-            float bend = upperBlade * (2f - upperBlade);
-            weaponX = p.drawX + p.animX + scale * sign * (bladeX * (1f + breath * .048f * upperBlade * (1f - upperBlade))
-                    + (breath * .85f - recoil * (stagger ? 19f : 6.5f)) * upperBlade);
-            weaponY = p.drawY + p.animY + scale * (5f + bladeY + (breath * 3.8f - recoil * 6f) * bend);
-            CombatCueRenderer.weaponNotes(sb, weaponX, weaponY, sign, p.tint.color.a, false);
+        boolean showGlow = weaponNotes && active && CombatCueSettings.STAFF > 0f;
+        if (showGlow) {
+            if (scytheGlow == null) scytheGlow = new ScytheGlow();
+            scytheGlow.selectBlade(attacking, pose != p.img && !attacking);
+        } else if (scytheGlow != null) {
+            scytheGlow.clear();
         }
         for (int i=0; i<=STRIPS; i++) {
             float level = (float)i / STRIPS;
@@ -119,10 +116,11 @@ public final class BattlePortraitMotion {
                 vertex(10, right, y, color, u1, v);
                 vertex(15, prevRight, prevY, color, u1, prevV);
                 sb.draw(pose, vertices, 0, 20);
+                if (showGlow) scytheGlow.projectStrip(pose, vertices);
             }
             prevLeft=left; prevRight=right; prevY=y; prevV=v;
         }
-        if (weaponNotes) CombatCueRenderer.weaponNotes(sb, weaponX, weaponY, sign, p.tint.color.a, true);
+        if (showGlow) scytheGlow.render(sb, sign, p.tint.color.a);
         sb.setColor(old);
     }
 
