@@ -26,6 +26,7 @@ public class Psionic_Resonance_Algaria extends CustomCard {
     private static final int BASE_MAGIC = 2;
     private static final int UPGRADE_MAGIC = 2;
 
+    // 旧版同 ID 的两张牌中，本牌最后注册。保留运行存档实际读到的身份。
     public static final String ID = "ResonanceRegulation_Algaria";
     public Psionic_Resonance_Algaria() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, CardType.POWER, AbstractCardEnum.Algaria_COLOR, CardRarity.RARE, CardTarget.SELF);

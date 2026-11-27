@@ -5,6 +5,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import vfx.BattlePortraitMotion;
+import vfx.AbilityAuras;
+import vfx.CombatCueRenderer;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -51,6 +53,7 @@ public class Algaria extends CustomPlayer {
     private static final String SLASH_PATH = "img/char_Roland/Algaria/Algaria-attack.png";
     private static Texture slashPose;
     private final Texture idle;
+    private boolean resonatingScythe;
 
 
     public Algaria(String name) {
@@ -74,19 +77,32 @@ public class Algaria extends CustomPlayer {
 
     @Override
     public void preBattlePrep() {
+        resonatingScythe = false;
         portrait.reset();
         super.preBattlePrep();
     }
 
+    public void awakenScythe() {
+        resonatingScythe = true;
+    }
+
+    public boolean hasResonatingScythe() {
+        return resonatingScythe;
+    }
+
     @Override
     public void renderPlayerImage(SpriteBatch sb) {
-        if (img != idle) {
+        boolean score = AbilityAuras.conducting(this);
+        float beat = score ? CombatCueRenderer.time() : 0f;
+        if (score) AbilityAuras.score(sb, this, beat, false);
+        if (img == idle) {
+            if (portrait.isAttacking() && slashPose == null) slashPose = ImageMaster.loadImage(SLASH_PATH);
+            portrait.render(sb, this, 0, portrait.isAttacking() ? slashPose : null, 121,
+                    patches.CombatCuePatches.showWeaponNotes(this));
+        } else {
             super.renderPlayerImage(sb);
-            return;
         }
-        if (portrait.isAttacking() && slashPose == null) slashPose = ImageMaster.loadImage(SLASH_PATH);
-        portrait.render(sb, this, 0, portrait.isAttacking() ? slashPose : null, 121,
-                patches.CombatCuePatches.showWeaponNotes(this));
+        if (score) AbilityAuras.score(sb, this, beat, true);
     }
 
     @Override

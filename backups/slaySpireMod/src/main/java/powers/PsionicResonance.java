@@ -1,5 +1,6 @@
 package powers;
 
+import characters.Algaria;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.megacrit.cardcrawl.core.AbstractCreature;
@@ -13,7 +14,6 @@ public class PsionicResonance extends AbstractPower {
     private static final PowerStrings powerStrings = CardCrawlGame.languagePack.getPowerStrings(POWER_ID);
     public static final String NAME = powerStrings.NAME;
     public static final String[] DESCRIPTIONS = powerStrings.DESCRIPTIONS;
-    private boolean triggered = false;
 
     public PsionicResonance(AbstractCreature owner, int amount) {
         this.name = NAME;
@@ -30,6 +30,11 @@ public class PsionicResonance extends AbstractPower {
         updateDescription();
     }
 
+
+    @Override
+    public void onInitialApplication() {
+        if (owner instanceof Algaria) ((Algaria) owner).awakenScythe();
+    }
 
     @Override
     public void updateDescription() {

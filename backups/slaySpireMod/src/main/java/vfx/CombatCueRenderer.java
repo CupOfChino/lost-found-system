@@ -20,7 +20,7 @@ public final class CombatCueRenderer {
 
     private CombatCueRenderer() {}
 
-    static float time() {
+    public static float time() {
         return (System.nanoTime() - START) * 0.000000001f;
     }
 
@@ -41,7 +41,7 @@ public final class CombatCueRenderer {
     }
 
     // 两端允许不同宽度与透明度，可画收尖的烟丝，也可画不随分辨率变粗的谱线。
-    private static void stroke(SpriteBatch sb, float ax, float ay, float bx, float by,
+    static void stroke(SpriteBatch sb, float ax, float ay, float bx, float by,
                                float wa, float wb, float ca, float cb) {
         float dx=bx-ax, dy=by-ay;
         float length=(float)Math.sqrt(dx*dx+dy*dy);
@@ -53,14 +53,14 @@ public final class CombatCueRenderer {
     }
 
     // 纵向截面让曲线相邻段共用同一条边，墨带转弯时也不会露出银色接缝。
-    private static void band(SpriteBatch sb,float ax,float ay,float aw,float bx,float by,float bw,
+    static void band(SpriteBatch sb,float ax,float ay,float aw,float bx,float by,float bw,
                              float bottom,float top,float lowColor,float highColor) {
         vertex(0,ax,ay+aw*bottom,lowColor); vertex(5,ax,ay+aw*top,highColor);
         vertex(10,bx,by+bw*top,highColor); vertex(15,bx,by+bw*bottom,lowColor);
         sb.draw(ImageMaster.WHITE_SQUARE_IMG,vertices,0,20);
     }
 
-    private static void cloud(SpriteBatch sb, int index, float px, float py, float w, float h,
+    static void cloud(SpriteBatch sb, int index, float px, float py, float w, float h,
                               float spin, float alpha) {
         TextureRegion puff = index%3==0 ? ImageMaster.SMOKE_1 : index%3==1 ? ImageMaster.SMOKE_2 : ImageMaster.SMOKE_3;
         sb.setColor(0.025f,0.022f,0.045f,alpha);
@@ -90,8 +90,8 @@ public final class CombatCueRenderer {
         sb.setColor(saved);
     }
 
-    private static float blue(float a) { return Color.toFloatBits(0.16f,0.64f,1f,a); }
-    private static float ice(float a) { return Color.toFloatBits(0.56f,0.88f,1f,a); }
+    static float blue(float a) { return Color.toFloatBits(0.16f,0.64f,1f,a); }
+    static float ice(float a) { return Color.toFloatBits(0.56f,0.88f,1f,a); }
     private static float ink(float a) { return Color.toFloatBits(0.028f,0.022f,0.045f,a); }
 
     private static void drawStaff(SpriteBatch sb, float t, float opacity) {

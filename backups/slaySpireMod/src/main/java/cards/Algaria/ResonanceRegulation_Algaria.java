@@ -19,7 +19,7 @@ public class ResonanceRegulation_Algaria extends CustomCard {
     public static final String IMG_PATH = "img/cards_Roland/cards_Algaria/ResonanceRegulation_Algaria.png";
     private static final int COST = 1;
 
-    public static final String ID = "ResonanceRegulation_Algaria";
+    public static final String ID = "roland:ResonanceRegulation_Algaria";
     public ResonanceRegulation_Algaria() {
         super(ID, NAME, IMG_PATH, COST, DESCRIPTION, CardType.SKILL, AbstractCardEnum.Algaria_COLOR, CardRarity.RARE, CardTarget.SELF);
         this.exhaust = true;

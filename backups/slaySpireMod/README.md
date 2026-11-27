@@ -1,10 +1,10 @@
-# 废墟图书馆角色模组 · 1.2.17
+# 废墟图书馆角色模组 · 1.2.18
 
-《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。这是本地 1.2.17 的备份。
+《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。这是本地 1.2.18 的备份。
 
 ## 安装
 
-用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 115604387 字节，SHA-256 为 `4029b432f3a1499f364bda8fb6de1e9864c3681f8a8ea4b055c5313173b827fd`。
+用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 115607936 字节，SHA-256 为 `57fc084d80b6648e8130c51218d431c5b546cc231cdea23e71e7dfeb8962a8a0`。
 
 ## 开发与预览
 
@@ -13,5 +13,7 @@
 - [Furioso 游戏渲染录像](preview/Furioso-游戏渲染.mp4) 与[编辑器录像](preview/Furioso-编辑器全段.mp4) 取自 1.2.8。
 - [罗兰普通攻击预览](preview/罗兰普通攻击.gif) 展示 1.2.13 的露脸和蒙面朝向。[攻击姿势生成脚本](tools/slay_durandal_pose_1212.py) 使用作者的原作素材重建两张切图。
 - [苍蓝残响普通攻击预览](preview/苍蓝残响普通攻击.gif) 展示阿尔加利亚朝敌人挥镰的切图。[姿势生成脚本](tools/slay_algaria_slash.py) 用作者素材重建攻击帧。
-- [全镰流光预览](preview/心灵震颤全镰流光.gif) 包含待机、挥镰及受击三种姿势。蓝光沿尾饰、外露镰杆和双刃行进。
+- [能力演出预览](preview/能力演出.gif) 展示初始能力开启的环身乐谱，以及「复仇」的背后烟团和场景雾。全镰流光由「灵能共鸣」开启。
+
+[全镰流光预览](preview/心灵震颤全镰流光.gif) 包含待机、挥镰及受击三种姿势。蓝光沿尾饰、外露镰杆和双刃行进。
 - [AI 协作](AI协作.md)、[模组体检与卡组构筑](模组体检与卡组构筑.md) 记录项目结构、机制和历史修改。[美术素材说明](src/main/resources/effects/ART-CREDITS.txt) 记录角色与演出美术来源。

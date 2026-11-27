@@ -101,6 +101,7 @@ public class Roland extends CustomPlayer {
         }
 
         boolean ready = inHand && !AbstractDungeon.isScreenUp;
+        vfx.AbilityAuras.revengeSmoke(sb, this);
         if (ready) vfx.CombatCueRenderer.aura(sb, this, false);
         if (img == bareFace || (maskedFace != null && img == maskedFace)) {
             int skin = masked ? 1 : 0;

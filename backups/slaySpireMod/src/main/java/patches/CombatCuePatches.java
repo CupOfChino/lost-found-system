@@ -2,6 +2,7 @@ package patches;
 
 import basemod.ReflectionHacks;
 import cards.ResourceBonus;
+import characters.Algaria;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePrefixPatch;
@@ -66,17 +67,9 @@ public class CombatCuePatches {
     }
 
     public static boolean showWeaponNotes(AbstractPlayer player) {
-        if (!inCombat() || player != AbstractDungeon.player || AbstractDungeon.getCurrRoom().isBattleOver
-                || Settings.hideCards || player.endTurnQueued || AbstractDungeon.actionManager.turnHasEnded
-                || player.isDead || player.isDying) return false;
-        if (player.inSingleTargetMode || player.isDraggingCard) {
-            AbstractCard card = player.hoveredCard;
-            return card != null && player.hand.contains(card) && showResonance(card, player, aimedMonster(player, card));
-        }
-        for (AbstractCard card : player.hand.group) {
-            if (showResonance(card, player, null)) return true;
-        }
-        return false;
+        return player instanceof Algaria && ((Algaria) player).hasResonatingScythe()
+                && player == AbstractDungeon.player && inCombat()
+                && !AbstractDungeon.getCurrRoom().isBattleOver && !player.isDead && !player.isDying;
     }
 
     // 只跳过人物图像。持有异色牌的角色也能使用拨片，血条和状态照常绘制。
