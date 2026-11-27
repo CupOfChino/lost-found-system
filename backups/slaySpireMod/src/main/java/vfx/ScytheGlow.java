@@ -9,17 +9,47 @@ import com.megacrit.cardcrawl.helpers.ImageMaster;
 
 import java.util.Arrays;
 
-/** 坐标从各张 PNG 左上角量起，沿着原画镰刃从根部排至尖端。 */
+/** 各姿势的取样点使用原画像素坐标。手掌、头发和大衣遮住的杆身在遮挡两侧分别绘制。 */
 final class ScytheGlow {
-    private static final float[] IDLE   = {354,465, 334,487, 301,505, 261,514, 220,509, 179,493, 148,464};
-    private static final float[] HIT    = {124,96, 143,58, 174,40, 214,24, 256,21, 307,29, 355,54};
-    private static final float[] ATTACK = {633,382, 658,388, 681,403, 711,416, 716,394, 709,362, 691,334};
-    private static final int SEGMENTS = 36;
+    private static final class Section {
+        final float start, end, width;
+        final float[] pixels, projected;
+        final int segments;
+
+        Section(float start, float end, float width, float... pixels) {
+            this.start = start;
+            this.end = end;
+            this.width = width;
+            this.pixels = pixels;
+            this.projected = new float[pixels.length];
+            this.segments = 6 * (pixels.length / 2 - 1);
+        }
+    }
+
+    // 每组第一段是主刃，音符从这里升起。各段共用一股从尾饰向刀尖行进的光。
+    private final Section[] idle = {
+        new Section(.60f,1f,1.32f, 354,465, 334,487, 301,505, 261,514, 220,509, 179,493, 148,464),
+        new Section(0f,.12f,.78f, 180,119, 189,137, 199,154, 206,172),
+        new Section(.39f,.60f,.84f, 305,353, 318,378, 332,391, 343,408, 348,426, 344,444, 354,465),
+        new Section(.60f,.77f,1.02f, 354,465, 379,449, 391,432, 396,412, 389,385)
+    };
+    private final Section[] hit = {
+        new Section(.60f,1f,1.32f, 124,96, 143,58, 174,40, 214,24, 256,21, 307,29, 355,54),
+        new Section(0f,.26f,.78f, 392,429, 370,402, 345,372, 317,334, 291,302, 270,278),
+        new Section(.30f,.60f,.84f, 252,254, 227,222, 203,192, 191,176, 169,161, 155,142, 151,117, 124,96),
+        new Section(.60f,.77f,1.02f, 124,96, 118,118, 105,139, 100,158, 105,177, 117,190)
+    };
+    private final Section[] attack = {
+        new Section(.60f,1f,1.32f, 633,382, 658,388, 681,403, 711,416, 716,394, 709,362, 691,334),
+        new Section(0f,.21f,.78f, 365,262, 384,273, 408,283, 434,294, 458,301),
+        new Section(.36f,.45f,.70f, 530,340, 544,346, 558,352),
+        new Section(.50f,.60f,.82f, 586,364, 602,371, 618,378, 633,382),
+        new Section(.76f,.98f,.85f, 711,416, 734,425, 751,424, 741,399, 731,370)
+    };
     private static final float[] BAND = {-3.9f,-1.7f,-.58f,-.18f,.18f,.58f,1.7f,3.9f};
     private final float[] firstSlice = new float[BAND.length * 3], secondSlice = new float[BAND.length * 3];
     private final float[] quad = new float[20];
-    private final float[] path = new float[IDLE.length];
-    private float[] pixels = IDLE;
+    private Section[] pose = idle;
     private final int[] emission = new int[3];
     private final float[] startX = new float[3], startY = new float[3];
 
@@ -27,27 +57,29 @@ final class ScytheGlow {
 
     void clear() { Arrays.fill(emission, -1); }
 
-    void selectBlade(boolean attacking, boolean staggered) {
-        pixels = attacking ? ATTACK : staggered ? HIT : IDLE;
+    void selectPose(boolean attacking, boolean staggered) {
+        pose = attacking ? attack : staggered ? hit : idle;
     }
 
     /** 使用 SpriteBatch 同一条带的顶点和 UV，把刃线映射到当前呼吸、受击和翻转后的屏幕位置。 */
     void projectStrip(Texture texture, float[] quad) {
         float v0 = quad[4], v1 = quad[9];
-        for (int i = 0; i < pixels.length; i += 2) {
-            float v = pixels[i+1] / texture.getHeight();
-            float t = (v - v0) / (v1 - v0);
-            if (t < 0f || t > 1f) continue;
-            float left = MathUtils.lerp(quad[0], quad[5], t);
-            float right = MathUtils.lerp(quad[15], quad[10], t);
-            float u = pixels[i] / texture.getWidth();
-            path[i] = MathUtils.lerp(left, right, quad[3] == 0f ? u : 1f-u);
-            path[i+1] = MathUtils.lerp(quad[1], quad[6], t);
+        for (Section section : pose) {
+            for (int i = 0; i < section.pixels.length; i += 2) {
+                float v = section.pixels[i+1] / texture.getHeight();
+                float t = (v - v0) / (v1 - v0);
+                if (t < 0f || t > 1f) continue;
+                float left = MathUtils.lerp(quad[0], quad[5], t);
+                float right = MathUtils.lerp(quad[15], quad[10], t);
+                float u = section.pixels[i] / texture.getWidth();
+                section.projected[i] = MathUtils.lerp(left, right, quad[3] == 0f ? u : 1f-u);
+                section.projected[i+1] = MathUtils.lerp(quad[1], quad[6], t);
+            }
         }
     }
 
     // Catmull-Rom 穿过每个取样点，避免光带在两个刃口拐点间切成直线。
-    private float point(float progress, int axis) {
+    private static float point(float[] path, float progress, int axis) {
         int last = path.length / 2 - 1;
         float position = progress * last;
         int i = Math.min((int)position, last - 1);
@@ -57,16 +89,18 @@ final class ScytheGlow {
         return b + .5f*t*((c-a) + t*((2*a-5*b+4*c-d) + t*(3*b-3*c+d-a)));
     }
 
-    private void fillSlice(float[] slice, float u, float head, float scale, float opacity) {
-        float x = point(u, 0), y = point(u, 1);
+    private void fillSlice(float[] slice, Section section, float u, float head, float scale, float opacity) {
+        float[] path = section.projected;
+        float x = point(path, u, 0), y = point(path, u, 1);
         float lo = Math.max(0f,u-.005f), hi = Math.min(1f,u+.005f);
-        float dx = point(hi,0)-point(lo,0), dy = point(hi,1)-point(lo,1);
+        float dx = point(path, hi,0)-point(path, lo,0), dy = point(path, hi,1)-point(path, lo,1);
         float length = Math.max(.001f,(float)Math.sqrt(dx*dx+dy*dy));
-        float behind = (head-u+1f)%1f;
+        float position = MathUtils.lerp(section.start, section.end, u);
+        float behind = (head-position+1f)%1f;
         float tail = Math.max(0f,1f-behind/.46f);
         float crest = Math.max(tail*tail,Math.max(0f,1f-(1f-behind)/.075f));
         float taper = (float)Math.sqrt(Math.max(0f, MathUtils.sin(MathUtils.PI*u)));
-        float width = scale * taper * (2.1f + 4.5f*crest);
+        float width = scale * taper * section.width * (2.65f + 4.5f*crest);
         float clear = Color.toFloatBits(.025f,.29f,1f,0f);
         float halo = Color.toFloatBits(.035f,.34f,1f,opacity*(.18f+.24f*crest));
         float blue = Color.toFloatBits(.04f,.55f,1f,opacity*(.55f+.40f*crest));
@@ -92,17 +126,19 @@ final class ScytheGlow {
         float opacity = Math.min(1f, alpha * CombatCueSettings.STAFF);
         CombatCueRenderer.transform(0f, 0f, 1f, 0f);
         float head = time * .94f % 1f;
-        float[] prev = firstSlice, next = secondSlice;
-        fillSlice(prev, 0f, head, scale, opacity);
-        for (int i = 1; i <= SEGMENTS; i++) {
-            fillSlice(next, (float)i/SEGMENTS, head, scale, opacity);
-            // 相邻段共用同一截面，蓝晕向外透明，波头在刃口转弯时也连续。
-            for (int j = 1; j < BAND.length; j++) {
-                vertex(0,prev,j-1); vertex(5,prev,j);
-                vertex(10,next,j); vertex(15,next,j-1);
-                sb.draw(ImageMaster.WHITE_SQUARE_IMG,quad,0,20);
+        for (Section section : pose) {
+            float[] prev = firstSlice, next = secondSlice;
+            fillSlice(prev, section, 0f, head, scale, opacity);
+            for (int i = 1; i <= section.segments; i++) {
+                fillSlice(next, section, (float)i/section.segments, head, scale, opacity);
+                // 相邻段共用同一截面，蓝晕向外透明，波头在刃口转弯时也连续。
+                for (int j = 1; j < BAND.length; j++) {
+                    vertex(0,prev,j-1); vertex(5,prev,j);
+                    vertex(10,next,j); vertex(15,next,j-1);
+                    sb.draw(ImageMaster.WHITE_SQUARE_IMG,quad,0,20);
+                }
+                float[] swap=prev; prev=next; next=swap;
             }
-            float[] swap=prev; prev=next; next=swap;
         }
 
         for (int i = 0; i < emission.length; i++) {
@@ -112,7 +148,7 @@ final class ScytheGlow {
             if (emission[i] != turn) {
                 emission[i] = turn;
                 float from = .18f + .28f * i + .10f * MathUtils.sin(turn * 2.4f + i);
-                startX[i] = point(from, 0); startY[i] = point(from, 1);
+                startX[i] = point(pose[0].projected, from, 0); startY[i] = point(pose[0].projected, from, 1);
             }
             float x = startX[i] + facing*scale*age*(11f + 12f*MathUtils.sin(age*5f + i*2f));
             float y = startY[i] + scale*age*(60f + 11f*i);

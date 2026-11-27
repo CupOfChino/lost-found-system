@@ -93,7 +93,7 @@ public final class BattlePortraitMotion {
         boolean showGlow = weaponNotes && active && CombatCueSettings.STAFF > 0f;
         if (showGlow) {
             if (scytheGlow == null) scytheGlow = new ScytheGlow();
-            scytheGlow.selectBlade(attacking, pose != p.img && !attacking);
+            scytheGlow.selectPose(attacking, pose != p.img && !attacking);
         } else if (scytheGlow != null) {
             scytheGlow.clear();
         }
