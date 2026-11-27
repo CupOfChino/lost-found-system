@@ -59,6 +59,10 @@
 - 费用下的交叉双剑只读本轮九页记录。卡边和卡面黑气由 [ResourceBonus](src/main/java/cards/ResourceBonus.java) 查询持有者当前资源，有门槛的卡在 use 或费用计算中复用相同判断。新增卡按自身需求实现 DurandalPage 或 MemoryCard。产层牌不冒黑气。
 - 「杜兰达尔·爆发」覆盖各书页的资源奖励。墨工坊在爆发期间无需持有或扣除 2 层即可拿额外抽牌。前一张技能的回费过牌独立判断。
 
+## 1.2.14 · 苍蓝残响普通攻击
+
+- [阿尔加利亚](src/main/java/characters/Algaria.java)在引擎的攻击牌回调原地切成「共鸣之镰」落地横扫，使用素材目录里的 `blue/阿尔加利亚共鸣之镰2SD.webp`。源图向左，导出时镜像一次，支撑脚跟对齐待机的后脚；战斗中背对、受击与呼吸均由 BattlePortraitMotion 处理。两位角色共用普通 0.22 秒、快速 0.15 秒的计时。
+
 ## 1.2.12 · 攻击切图和八张牌
 
 - [罗兰](src/main/java/characters/Roland.java)复用引擎打攻击牌时调用的 useFastAttackAnimation。普通站姿原地切到杜兰达尔第一段，标准速度 0.22 秒，快速模式 0.15 秒；受击和 Furioso 各有自己的显示优先级。1.2.13 把露脸和蒙面首斩统一成与站姿相同的朝右素材。导出时围绕脚点将整张画布水平翻转，战斗中再跟随角色转身。两张材质共用脚点，翻转和原版染色由 [BattlePortraitMotion](src/main/java/vfx/BattlePortraitMotion.java) 处理。露脸帧来自作者的 roland/17.webp，蒙面头部取自已有 Furioso 姿势图集第 10 格（从 0 起算）。重建脚本在 D:/codexmcp/slay_durandal_pose_1212.py。

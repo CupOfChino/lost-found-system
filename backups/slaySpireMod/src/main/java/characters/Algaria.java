@@ -16,6 +16,7 @@ import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.cutscenes.CutscenePanel;
 import com.megacrit.cardcrawl.helpers.CardHelper;
 import com.megacrit.cardcrawl.helpers.FontHelper;
+import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.screens.CharSelectInfo;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 import roland.patches.AbstractCardEnum;
@@ -47,6 +48,8 @@ public class Algaria extends CustomPlayer {
 
     private final BattlePortraitMotion portrait = new BattlePortraitMotion(3.32f, 121,
             "img/char_Roland/Algaria/Algaria-hit.png");
+    private static final String SLASH_PATH = "img/char_Roland/Algaria/Algaria-attack.png";
+    private static Texture slashPose;
     private final Texture idle;
 
 
@@ -77,8 +80,18 @@ public class Algaria extends CustomPlayer {
 
     @Override
     public void renderPlayerImage(SpriteBatch sb) {
-        if (img == idle) portrait.render(sb, this, 0);
-        else super.renderPlayerImage(sb);
+        if (img != idle) {
+            super.renderPlayerImage(sb);
+            return;
+        }
+        if (portrait.isAttacking() && slashPose == null) slashPose = ImageMaster.loadImage(SLASH_PATH);
+        portrait.render(sb, this, 0, portrait.isAttacking() ? slashPose : null, 121);
+    }
+
+    @Override
+    public void useFastAttackAnimation() {
+        if (img == idle) portrait.startAttack();
+        else super.useFastAttackAnimation();
     }
 
     @Override

@@ -58,7 +58,6 @@ public class Roland extends CustomPlayer {
             "img/char_Roland/Roland-attack.png", "img/char_Roland/Roland-mask-attack.png"
     };
     private static final Texture[] slashPoses = new Texture[SLASH_PATHS.length];
-    private float slashTime;
     private AbstractRoom maskedInRoom;
 
     public Roland(String name) {
@@ -85,7 +84,6 @@ public class Roland extends CustomPlayer {
     @Override
     public void preBattlePrep() {
         maskedInRoom = null;
-        slashTime = 0f;
         portrait.reset();
         super.preBattlePrep();
     }
@@ -107,7 +105,7 @@ public class Roland extends CustomPlayer {
         if (img == bareFace || (maskedFace != null && img == maskedFace)) {
             int skin = masked ? 1 : 0;
             Texture slash = null;
-            if (fighting && slashTime > 0f && !(cardInUse instanceof cards.Furious_Roland)) {
+            if (fighting && portrait.isAttacking() && !(cardInUse instanceof cards.Furious_Roland)) {
                 if (slashPoses[skin] == null) slashPoses[skin] = ImageMaster.loadImage(SLASH_PATHS[skin]);
                 slash = slashPoses[skin];
             }
@@ -122,7 +120,7 @@ public class Roland extends CustomPlayer {
     @Override
     public void useFastAttackAnimation() {
         if (img == bareFace || (maskedFace != null && img == maskedFace)) {
-            slashTime = Settings.FAST_MODE ? .15f : .22f;
+            portrait.startAttack();
         } else {
             super.useFastAttackAnimation();
         }
@@ -131,9 +129,7 @@ public class Roland extends CustomPlayer {
     @Override
     public void update() {
         super.update();
-        float dt = Gdx.graphics.getDeltaTime();
-        slashTime = Math.max(0f, slashTime - dt);
-        portrait.advance(dt);
+        portrait.advance(Gdx.graphics.getDeltaTime());
     }
 
     @Override

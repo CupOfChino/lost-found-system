@@ -1,10 +1,10 @@
-# 废墟图书馆角色模组 · 1.2.13
+# 废墟图书馆角色模组 · 1.2.14
 
-《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。这是本地 1.2.13 的备份。
+《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。这是本地 1.2.14 的备份。
 
 ## 安装
 
-用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 115372809 字节，SHA-256 为 `3b9988b008b80b2346806dcdbf550e55cb57106e0dd495fe2abac6950bc0cd0c`。
+用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 115595558 字节，SHA-256 为 `b428123fabf15dfcc251cc6c50615fa3eb4db178510ef4f392c3c93d980dae1b`。
 
 ## 开发与预览
 
@@ -12,4 +12,5 @@
 - [本地特效编辑器](tools/vfx-editor) 可通过 [Windows 启动脚本](tools/打开特效编辑器.cmd) 打开。[武器图集生成脚本](tools/slay_furioso_weapon_frames.py) 用于重建琅琊、轮盘的动作帧。
 - [Furioso 游戏渲染录像](preview/Furioso-游戏渲染.mp4) 与[编辑器录像](preview/Furioso-编辑器全段.mp4) 取自 1.2.8。
 - [罗兰普通攻击预览](preview/罗兰普通攻击.gif) 展示 1.2.13 的露脸和蒙面朝向。[攻击姿势生成脚本](tools/slay_durandal_pose_1212.py) 使用作者的原作素材重建两张切图。
+- [苍蓝残响普通攻击预览](preview/苍蓝残响普通攻击.gif) 展示阿尔加利亚朝敌人挥镰的切图。[姿势生成脚本](tools/slay_algaria_slash.py) 用作者素材重建攻击帧。
 - [AI 协作](AI协作.md)、[模组体检与卡组构筑](模组体检与卡组构筑.md) 记录项目结构、机制和历史修改。[美术素材说明](src/main/resources/effects/ART-CREDITS.txt) 记录角色与演出美术来源。

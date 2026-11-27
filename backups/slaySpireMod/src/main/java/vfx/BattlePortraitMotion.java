@@ -19,7 +19,7 @@ public final class BattlePortraitMotion {
     private final float[] vertices = new float[20];
     private final String[] hitPaths;
     private final Texture[] hits;
-    private float clock, remaining;
+    private float clock, remaining, attackRemaining;
     private boolean stagger;
 
     public BattlePortraitMotion(float period, int foot, String... hitPaths) {
@@ -29,9 +29,18 @@ public final class BattlePortraitMotion {
         this.hits = new Texture[hitPaths.length];
     }
 
-    public void reset() { remaining = clock = 0f; }
+    public void reset() { attackRemaining = remaining = clock = 0f; }
+
+    public void startAttack() {
+        attackRemaining = Settings.FAST_MODE ? .15f : .22f;
+    }
+
+    public boolean isAttacking() {
+        return attackRemaining > 0f;
+    }
 
     public void advance(float seconds) {
+        attackRemaining = Math.max(0f, attackRemaining - seconds);
         float dt = Math.min(.1f, seconds);
         clock = (clock + dt) % period;
         remaining = Math.max(0f, remaining - dt);
