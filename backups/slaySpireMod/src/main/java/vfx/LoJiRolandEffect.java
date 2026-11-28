@@ -7,7 +7,7 @@ import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 
 public class LoJiRolandEffect extends AbstractGameEffect {
-    private Texture[] frames;
+    private static final Texture[] frames = new Texture[2];
     private int currentFrame = 0;
     private float durationPerFrame;
     private float timer = 0.0F;
@@ -16,14 +16,13 @@ public class LoJiRolandEffect extends AbstractGameEffect {
 
     public LoJiRolandEffect(float x, float y, float duration) {
         this.durationPerFrame = duration / 2;
-        this.frames = new Texture[2];
-        this.frames[0] = ImageMaster.loadImage("img/effects_Roland/LuoJi_1.png");
-        this.frames[1] = ImageMaster.loadImage("img/effects_Roland/LuoJi_2.png");
+        if (frames[0] == null) frames[0] = ImageMaster.loadImage("img/effects_Roland/LuoJi_1.png");
+        if (frames[1] == null) frames[1] = ImageMaster.loadImage("img/effects_Roland/LuoJi_2.png");
         this.renderBehind = false;
         this.startingDuration = duration;
         this.duration = duration;
-        this.x = x - (float)this.frames[0].getWidth() / 2.0F;
-        this.y = y - (float)this.frames[0].getHeight() / 2.0F;
+        this.x = x - (float)frames[0].getWidth() / 2.0F;
+        this.y = y - (float)frames[0].getHeight() / 2.0F;
     }
 
     @Override
@@ -47,9 +46,5 @@ public class LoJiRolandEffect extends AbstractGameEffect {
     }
 
     @Override
-    public void dispose() {
-        for (Texture texture : frames) {
-            texture.dispose();
-        }
-    }
+    public void dispose() { }
 }

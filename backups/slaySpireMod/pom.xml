@@ -63,6 +63,15 @@
         </dependency>
     </dependencies>
 
+    <!-- 新版 JDK 编译时也必须使用游戏 Java 8 的标准库签名。 -->
+    <profiles>
+        <profile>
+            <id>java8-api</id>
+            <activation><jdk>[9,)</jdk></activation>
+            <properties><maven.compiler.release>8</maven.compiler.release></properties>
+        </profile>
+    </profiles>
+
     <build>
         <finalName>${project.artifactId}</finalName>
         <plugins>

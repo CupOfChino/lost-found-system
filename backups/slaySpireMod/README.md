@@ -1,10 +1,10 @@
-# 废墟图书馆角色模组 · 1.2.19
+# 废墟图书馆角色模组 · 1.2.22
 
-《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。这是本地 1.2.19 的备份。
+《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。这是本地 1.2.22 的备份。
 
 ## 安装
 
-用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 115617164 字节，SHA-256 为 `bd2f90fe15c9b826ea2adbbee0c6e4e4153fe2e5a7d30c1c0db02f2fd1f600ea`。
+用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 115617003 字节，SHA-256 为 `7ed971818e95de3a34a5ccfe0c3fcf617a84ebd543890a5c786e813671150f1f`。
 
 ## 开发与预览
 

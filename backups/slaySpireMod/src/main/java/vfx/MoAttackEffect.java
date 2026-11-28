@@ -10,12 +10,12 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.BufferUtils;
-import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 
+import java.nio.Buffer;
 import java.nio.IntBuffer;
 
 /** 墨工坊的裂隙只采样目标附近的战场。采样在 GPU 内完成，多个实例可顺序使用同一张工作纹理。 */
@@ -36,7 +36,6 @@ public class MoAttackEffect extends AbstractGameEffect {
     private final Matrix4 screen = new Matrix4();
     private float pixelX, pixelY, stepXX, stepXY, stepYX, stepYY;
     private int copyX, copyY, copyWidth, copyHeight;
-    private boolean sounded;
 
     public MoAttackEffect(AbstractMonster target) {
         this(target.hb.cX, target.hb.cY, targetScale(target));
@@ -58,10 +57,6 @@ public class MoAttackEffect extends AbstractGameEffect {
 
     @Override public void update() {
         duration-=Gdx.graphics.getDeltaTime();
-        if (!sounded && END-duration >= IMPACT) {
-            sounded=true;
-            CardCrawlGame.sound.playA("Mo_Attack", 1f);
-        }
         isDone=duration<=0f;
     }
 
@@ -142,7 +137,8 @@ public class MoAttackEffect extends AbstractGameEffect {
     }
 
     private boolean captureBattlefield(SpriteBatch sb) {
-        viewport.clear();
+        // 独立编译此类时也须使用 Java 8 的 Buffer.clear() 签名。
+        ((Buffer) viewport).clear();
         Gdx.gl.glGetIntegerv(GL20.GL_VIEWPORT,viewport);
         int vx=viewport.get(0), vy=viewport.get(1), vw=viewport.get(2), vh=viewport.get(3);
         screen.set(sb.getProjectionMatrix()).mul(sb.getTransformMatrix());

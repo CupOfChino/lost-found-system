@@ -76,7 +76,7 @@ public class Durandal_Roland extends CustomCard {
         if (m != null && !m.isDead) {
 
             // 第一次攻击 + 特效 1
-            addToBot(new VFXAction(new DurandalEffect(m, "img/effects_Roland/Furious35.png", "Durandal_Attack"), 0.2f));
+            addToBot(new VFXAction(new DurandalEffect(m, "img/effects_Roland/Furious35.png"), 0.2f));
             addToBot(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.NONE));
             addToBot(new AbstractGameAction() {
                 @Override
@@ -94,7 +94,7 @@ public class Durandal_Roland extends CustomCard {
             addToBot(new WaitAction(0.15f));
 
             // 第二次攻击 + 特效 2
-            addToBot(new VFXAction(new DurandalEffect(m, "img/effects_Roland/Furious38.png", "Durandal_Attack"), 0.2f));
+            addToBot(new VFXAction(new DurandalEffect(m, "img/effects_Roland/Furious38.png"), 0.2f));
             addToBot(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.NONE));
             addToBot(new AbstractGameAction() {
                 @Override

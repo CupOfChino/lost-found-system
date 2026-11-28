@@ -97,12 +97,40 @@
 
 两位角色的 getCutscenePanels 返回同一底图坐标系内的透明分镜，资源在 [角色图片](src/main/resources/img/char_Roland)。罗兰三格，阿尔加利亚两格。BaseMod 把角色的列表交给原版 Cutscene，游戏逐格激活、同屏叠画，最后统一淡出。检查画框时先按相同比例叠图，再看当前屏幕比例的裁切。
 
+## 1.2.20 · 角色动作入口和震颤预览
+
+- 原版 `AbstractPlayer.render` 对无骨骼人物直接调用 `SpriteBatch.draw`。[人物绘制补丁](src/main/java/patches/CombatCuePatches.java) 将两位角色的常规站姿送入各自的 `renderPlayerImage`。检查待机、攻击、受击或武器附着特效时，从房间实际调用的 `player.render` 进入；篝火使用独立肩图。
+- 苍蓝待机图高 556 像素，从上数（零起）靴底在 434、镰刃最低点在 529。三个姿势共用靴底锚点。与原生整图绘制相比，人物下移 95 个素材像素，随游戏缩放。
+- 心灵震颤的伤害数字在手牌绘制正文期间使用本帧卡边判定；五张额外增加单段伤害的牌通过 `BlueResonance.BonusDamage` 向预览与结算提供同一数值。罗兰工坊的自定义武器音效已撤下，待作者确定新素材后再配置。
+
+- 隔离游戏副本用本机默认模组组合验证了两位角色的待机、攻击、受击及罗兰蒙面姿势。震颤时打击的中文牌面和扣血均为 8，苍蓝轨迹每击 16、共两击。打击换到不满足条件的目标后恢复为 6。
+
+- 苍蓝的招架原图在素材目录 `blue/阿尔加利亚招架SD.webp`。按角色切图的 0.605 倍缩放，招架的刃底比靴底低约 87 像素，待机低 95 像素。对照图在素材目录 `预览/slaySpireMod-1.2.20/苍蓝四姿势脚线对照.png`。当前「招架」是反击技能牌，完全格挡沿用轻退，两者均未绑定招架切图。
+
+## 1.2.21 · 墨工坊命中时闪退
+
+- 玩家报告的顺序是「共鸣之剑 → B.E.S.H+ → 琅琊工坊两次 → 墨工坊」。工坊 1.2.20 的 JAR 在游戏自带 Java 8u144 上按此顺序重现，单独渲染墨工坊的裂隙也可触发。堆栈入口为 [MoAttackEffect.captureBattlefield](src/main/java/vfx/MoAttackEffect.java)，在命中后首次读取视口时抛出 `NoSuchMethodError: java.nio.IntBuffer.clear()Ljava/nio/IntBuffer;`。
+- [Maven 配置](pom.xml)在 JDK 9 及以上用 `--release 8` 同时约束类文件和标准库 API，视口缓冲区显式调用 Java 8 的 `Buffer.clear()`。检查发行 JAR 的实际字节码可用 `javap -c -p -classpath target/slaySpireMod.jar vfx.MoAttackEffect`。回归时让特效越过 0.34 秒命中点，并覆盖 Furioso 共用的切画面分支。本机 1.2.21 在相同模组组合与种子 14 下跑完队列，琅琊两次各两击，墨工坊接手套加伤后命中，独立斩击与 Furioso 的切面均通过渲染检查。
+
+## 1.2.22 · 战斗特效排查
+
+- 原版地城更新特效时只移除已结束的实例。命中和护盾等单图淡出使用 [FadingSpriteEffect](src/main/java/vfx/FadingSpriteEffect.java) 按路径共享贴图，并在绘制后恢复传入的颜色。反击仍跟随目标移动。复测时先把 23 个素材分支各播一次，再各重播三次，用游戏内的 `Texture.getNumManagedTextures()` 比较前后数量。1.2.21 增加 66 张，1.2.22 增加 0 张。
+- 现役大招从 [FuriosoSequence](src/main/java/vfx/FuriosoSequence.java) 进入。[FuriosoStrokes](src/main/java/vfx/FuriosoStrokes.java) 在驱动拒绝编译揭示着色器时使用原墨迹。检查常速和快速、左右向、目标中途死亡，以及着色器失败后动作是否结束并交还角色。旧 [FuriousEffect](src/main/java/vfx/FuriousEffect.java) 使用独立的 39 张大图，重叠播放时共享，最后一段结束时释放。旧 [LBDarkSlientEffect](src/main/java/vfx/LBDarkSlientEffect.java) 也复用单图淡出，两者目前均无卡牌直接调用。
+- 核对 Java 兼容性时，用游戏自带 Java 8u144 核对发行包引用的标准库方法和字段签名。检查卡面三层提示，可用墨工坊、杜兰达尔 5 层、敌方震颤 3 层和当前能量 3 点，再将能量改为 7 对照失去共鸣的表现。本机用 GLProfiler 定位到原版字体首次绘制血量和状态数字时的 GL_INVALID_ENUM，来自 FreeType 字形图集设置纹理过滤，特效绘制另行核对。
+
+## Steam 创意工坊发布
+
+- 本模组在一代的 AppID 为 `646570`，[原工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3476371730) 的 ID 为 `3476371730`。上传目录是 `E:\SteamLibrary\steamapps\common\SlayTheSpire\Roland\content`，订阅者取得的文件名为 `Roland.jar`。发布前对照项目构建包与上传目录内 JAR 的 SHA-256。
+- 工坊维护独立的简体中文和英文标题、描述。游戏自带的 `mod-uploader.jar` 含 SteamUGC 接口。追加前分别用 `setLanguage` 和 `setReturnLongDescription(true)` 读取原文（含 BBCode）。提交本地化字段时，每种语言同时设置原有标题和完整描述：此次实测仅写中文描述会清空该语言标题。中英文改动说明可放在上传游戏包时的同一条记录中。提交后分别回读两种语言并核对文件大小。
+- 1.2.20 已于 2026-11-28 上传到上述条目。文件大小为 115619679 字节，发布包 SHA-256 为 `842e2a26236b43aeebd513a4aa329f9254bfd398f93001c3c4d683af6a07b1ff`。
+- 1.2.22 于 2026-11-29 发布。工坊安装包为 115617003 字节，SHA-256 为 `7ed971818e95de3a34a5ccfe0c3fcf617a84ebd543890a5c786e813671150f1f`。本次只提交安装包和中英双语改动说明，两种语言的标题和描述已分别回读核对。
+
 ## 发布与核对顺序
 
 1. 问某个现象是否出现在玩家机器上，先确认加载的 JAR，再比对同名类、资源和日志。修复前本机盘点时，[清单](src/main/resources/ModTheSpire.json)和两个安装包均标 1.2.2，但 `E:\SteamLibrary\steamapps\common\SlayTheSpire\mods\slaySpireMod.jar` 与 `E:\SteamLibrary\steamapps\workshop\content\646570\3476371730\Roland.jar` 的内容有差异。游戏目录下 `sendToDevs\logs` 有历史日志，`runs\Roland_CLASS`、`runs\Algaria_CLASS` 有旧战绩。
 2. 问**现有工程的行为**，从注册表、可达的代码和本机游戏依赖核对。问**原设计**，先看用户确认的规则，再对照中英文牌面和调整日志。例如日志把「破甲弹改为衍生牌」列在“想法”下，当前仍注册为可获取的罕见牌。
-3. [pom.xml](pom.xml) 依赖本地 Steam 的游戏本体、BaseMod、ModTheSpire、StSLib、ActLikeIt。Maven 的 `package` 阶段会复制 JAR 到游戏的 `mods`。只检查编译时可用 JDK 的 `javac --release 8 -encoding UTF-8`，把这五个 JAR 放入类路径，输出放在下条所列的 D 盘临时目录。
-4. 本项目的临时文件统一放在 `D:\HuaweiMoveData\Users\huawei\Desktop\做mod图片素材\temp`，每次任务单建子目录。修改前的临时备份、编译中间文件和后台测试副本都放在这里，验证通过后清理本次文件。涉及玩法时分别记录编译结果、隔离逻辑测试和实际游戏表现。
+3. [pom.xml](pom.xml) 依赖本地 Steam 的游戏本体、BaseMod、ModTheSpire、StSLib、ActLikeIt。Maven 的 `package` 阶段会复制 JAR 到游戏的 `mods`。只检查编译时可用 JDK 的 `javac --release 8 -encoding UTF-8`，把这五个 JAR 放入类路径，输出放在下条所列的临时目录。
+4. 本项目的临时文件统一放在模组根目录的 `temp`，每次任务单建子目录。修改前的临时备份、编译中间文件和后台测试副本都放在这里，验证通过后清理本次文件。涉及玩法时分别记录编译结果、隔离逻辑测试和实际游戏表现。
 5. 作者希望减少长期留存的本地备份。小改动只保留修改前的临时副本，验证通过即清理。每完成一批已验证的修改，向 [GitHub 模组备份目录](https://github.com/CupOfChino/lost-found-system/tree/main/backups/slaySpireMod) 提交源码和对应的可安装 JAR；JAR 沿用 Git LFS，核对远端提交和安装包的 SHA-256。
 
 本地 1.2.3 的回退文件位于[修复前源码压缩包](备份/1.2.2-修复前源码.zip)。旧本地游戏 JAR 在游戏目录的 `Roland/content/Roland.jar` 有一份已核对哈希的相同副本。

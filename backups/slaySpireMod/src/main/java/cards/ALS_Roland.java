@@ -86,7 +86,7 @@ public class ALS_Roland extends CustomCard implements ResourceBonus.DurandalPage
         boolean reduceStrength = activateDurandalBonus(p);
         if (m == null || m.isDeadOrEscaped()) return;
         for (int i = 0; i < 2; i++) {
-            addToBot(new VFXAction(new DurandalEffect(m, "img/effects_Roland/ALS_Attack.png", "ALS_Attack"), 0.2f));
+            addToBot(new VFXAction(new DurandalEffect(m, "img/effects_Roland/ALS_Attack.png"), 0.2f));
             addToBot(new DamageCallbackAction(m, new DamageInfo(p, damage, damageTypeForTurn),
                     AbstractGameAction.AttackEffect.NONE, dealt -> {
                 if (dealt <= 0 || m.isDeadOrEscaped()) return;

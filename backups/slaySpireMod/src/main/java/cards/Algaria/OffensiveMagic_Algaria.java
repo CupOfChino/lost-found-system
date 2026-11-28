@@ -22,7 +22,7 @@ import vfx.Usually_AttackEffect;
 
 import java.util.ArrayList;
 
-public class OffensiveMagic_Algaria extends CustomCard {
+public class OffensiveMagic_Algaria extends CustomCard implements BlueResonance.BonusDamage {
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("OffensiveMagic_Algaria");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -55,10 +55,15 @@ public class OffensiveMagic_Algaria extends CustomCard {
     }
 
     @Override
+    public int resonanceBonusDamage() {
+        return 2;
+    }
+
+    @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
         addToTop(new VFXAction(new Usually_AttackEffect(m, "img/effects_Roland/OffensiveMagic_Attack.png"), 0.25f));
 
-        DamageInfo hit = new DamageInfo(p, damage + (BlueResonance.triggered(this) ? 2 : 0), damageTypeForTurn);
+        DamageInfo hit = new DamageInfo(p, damage + (BlueResonance.triggered(this) ? resonanceBonusDamage() : 0), damageTypeForTurn);
         addToBot(new DamageCallbackAction(m, hit, AbstractGameAction.AttackEffect.NONE, dealt -> {
             if (dealt < 15 || m.isDeadOrEscaped()) return;
             ArrayList<AbstractPower> removable = new ArrayList<>();

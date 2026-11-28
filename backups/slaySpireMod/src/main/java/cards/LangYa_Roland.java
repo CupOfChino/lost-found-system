@@ -78,7 +78,7 @@ public class LangYa_Roland extends CustomCard implements ResourceBonus.DurandalP
         for (int i = 0; i < magicNumber; i++) {
             if (!m.isDeadOrEscaped()) {
                 String path = "img/effects_Roland/LangYa_Attack_" + (i % 3 + 1) + ".png";
-                addToTop(new VFXAction(new DurandalEffect(m, path, "LangYa_Attack"), 0.2f));
+                addToTop(new VFXAction(new DurandalEffect(m, path), 0.2f));
                 addToBot(new DamageAction(m, new DamageInfo(p, hitDamage, this.damageTypeForTurn)));
             } else {
                 break;

@@ -50,7 +50,7 @@ public class Roland extends CustomPlayer {
     public static final Color SILVER = CardHelper.getColor(201, 201, 201);
 
 
-    private final BattlePortraitMotion portrait = new BattlePortraitMotion(2.85f, 5,
+    private final BattlePortraitMotion portrait = new BattlePortraitMotion(2.85f, 5, 5,
             "img/char_Roland/Roland-hit.png", "img/char_Roland/Roland-mask-hit.png");
     private final Texture bareFace;
     private static Texture maskedFace;
@@ -88,6 +88,10 @@ public class Roland extends CustomPlayer {
         super.preBattlePrep();
     }
 
+    public boolean usesStandingPortrait() {
+        return img == bareFace || (maskedFace != null && img == maskedFace);
+    }
+
     @Override
     public void renderPlayerImage(SpriteBatch sb) {
         AbstractRoom room = AbstractDungeon.currMapNode == null ? null : AbstractDungeon.getCurrRoom();
@@ -95,7 +99,7 @@ public class Roland extends CustomPlayer {
         boolean inHand = fighting && hand.findCardById(cards.Furious_Roland.ID) != null;
         if (inHand) maskedInRoom = room;
         boolean masked = hasRelic(DarkMask_relics.ID) || (fighting && maskedInRoom == room);
-        if (img == bareFace || (maskedFace != null && img == maskedFace)) {
+        if (usesStandingPortrait()) {
             if (masked && maskedFace == null) maskedFace = ImageMaster.loadImage(MASKED_STAND);
             img = masked ? maskedFace : bareFace;
         }
@@ -103,7 +107,7 @@ public class Roland extends CustomPlayer {
         boolean ready = inHand && !AbstractDungeon.isScreenUp;
         vfx.AbilityAuras.revengeSmoke(sb, this);
         if (ready) vfx.CombatCueRenderer.aura(sb, this, false);
-        if (img == bareFace || (maskedFace != null && img == maskedFace)) {
+        if (usesStandingPortrait()) {
             int skin = masked ? 1 : 0;
             Texture slash = null;
             if (fighting && portrait.isAttacking() && !(cardInUse instanceof cards.Furious_Roland)) {
@@ -120,7 +124,7 @@ public class Roland extends CustomPlayer {
 
     @Override
     public void useFastAttackAnimation() {
-        if (img == bareFace || (maskedFace != null && img == maskedFace)) {
+        if (usesStandingPortrait()) {
             portrait.startAttack();
         } else {
             super.useFastAttackAnimation();

@@ -40,7 +40,7 @@ import powers.DarkSlientCount;
 import relics.*;
 
 @SpireInitializer
-public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber,AddAudioSubscriber, PostExhaustSubscriber, PostBattleSubscriber, OnStartBattleSubscriber, PostDungeonInitializeSubscriber, EditCharactersSubscriber, PostInitializeSubscriber, EditRelicsSubscriber, EditCardsSubscriber, EditStringsSubscriber, OnCardUseSubscriber, EditKeywordsSubscriber, OnPowersModifiedSubscriber, PostDrawSubscriber, PostEnergyRechargeSubscriber {
+public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, PostExhaustSubscriber, PostBattleSubscriber, OnStartBattleSubscriber, PostDungeonInitializeSubscriber, EditCharactersSubscriber, PostInitializeSubscriber, EditRelicsSubscriber, EditCardsSubscriber, EditStringsSubscriber, OnCardUseSubscriber, EditKeywordsSubscriber, OnPowersModifiedSubscriber, PostDrawSubscriber, PostEnergyRechargeSubscriber {
 
     private static final String MOD_BADGE = "img/UI_Roland/badge.png";
     //攻击、技能、能力牌的图片(512)
@@ -555,21 +555,6 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber,A
         // UnlockTracker.unlockCharacter(AbstractPlayer.PlayerClass.YOUR_CUSTOM_CLASS);
 
         // 其他初始化操作...
-    }
-
-    public void receiveAddAudio() {
-        BaseMod.addAudio("Durandal_Attack", "audio/Durandal_Attack.mp3");
-        BaseMod.addAudio("Durandal_Attack_1", "audio/Durandal_Attack_1.mp3");
-        BaseMod.addAudio("Durandal_Attack_2", "audio/Durandal_Attack_2.mp3");
-        BaseMod.addAudio("KaLiSiTa_Attack", "audio/KaLiSiTa_Attack.mp3");
-        BaseMod.addAudio("LuoJi_Attack", "audio/LoJi_Attack.mp3");
-        BaseMod.addAudio("Mo_Attack", "audio/Mo_Attack.mp3");
-        BaseMod.addAudio("ALS_Attack", "audio/ALS_Attack.mp3");
-        BaseMod.addAudio("LangYa_Attack", "audio/LangYa_Attack.mp3");
-
-
-
-        System.out.println("✅ 正在注册音效！");
     }
 
     @Override

@@ -72,6 +72,11 @@ public class CombatCuePatches {
                 && !AbstractDungeon.getCurrRoom().isBattleOver && !player.isDead && !player.isDying;
     }
 
+    public static boolean usesStandingPortrait(AbstractPlayer player) {
+        return player instanceof Algaria && ((Algaria) player).usesStandingPortrait()
+                || player instanceof characters.Roland && ((characters.Roland) player).usesStandingPortrait();
+    }
+
     // 只跳过人物图像。持有异色牌的角色也能使用拨片，血条和状态照常绘制。
     @SpirePatch(clz = AbstractPlayer.class, method = "render")
     public static class FuriosoActor {
@@ -81,6 +86,12 @@ public class CombatCuePatches {
                 @Override public void edit(MethodCall call) throws CannotCompileException {
                     if (call.getClassName().equals(AbstractPlayer.class.getName()) && call.getMethodName().equals("renderPlayerImage")) {
                         call.replace("{ if (!vfx.FuriosoSequence.hides($0)) $proceed($$); }");
+                    } else if (call.getClassName().equals(SpriteBatch.class.getName()) && call.getMethodName().equals("draw")
+                            && call.getSignature().equals("(Lcom/badlogic/gdx/graphics/Texture;FFFFIIIIZZ)V")) {
+                        // 无骨骼角色走 AbstractPlayer.render 内联的贴图分支。
+                        call.replace("{ if (!vfx.FuriosoSequence.hides(this)) {"
+                                + " if (patches.CombatCuePatches.usesStandingPortrait(this)) this.renderPlayerImage($0);"
+                                + " else $proceed($$); } }");
                     }
                 }
             };
@@ -108,6 +119,32 @@ public class CombatCuePatches {
             DrawState.layers.set(__instance, (unused ? UNUSED_PAGE : 0) | (resonance ? RESONANCE : 0)
                     | (smoke ? RESOURCE_SMOKE : 0));
             if (smoke || resonance) CombatCueRenderer.outline(sb, __instance, smoke, resonance);
+        }
+    }
+
+    public static int previewDamage(AbstractCard card) {
+        if (card.baseDamage < 0 || (DrawState.layers.get(card) & RESONANCE) == 0) return card.damage;
+        AbstractMonster aimed = aimedMonster(AbstractDungeon.player, card);
+        if (aimed != null && aimed.hasPower(com.megacrit.cardcrawl.powers.IntangiblePlayerPower.POWER_ID)) return 1;
+        int extra = card instanceof BlueResonance.BonusDamage ? ((BlueResonance.BonusDamage) card).resonanceBonusDamage() : 0;
+        return card.damage + BlueResonance.HIT_BONUS + extra;
+    }
+
+    @SpirePatch(clz = AbstractCard.class, method = "renderCard")
+    public static class ResonanceDamageText {
+        @SpireInstrumentPatch
+        public static ExprEditor instrument() {
+            return new ExprEditor() {
+                @Override public void edit(MethodCall call) throws CannotCompileException {
+                    if (call.getClassName().equals(AbstractCard.class.getName())
+                            && (call.getMethodName().equals("renderDescription") || call.getMethodName().equals("renderDescriptionCN"))) {
+                        call.replace("{ int old = $0.damage; boolean modified = $0.isDamageModified;"
+                                + " int preview = patches.CombatCuePatches.previewDamage($0);"
+                                + " try { if (old != preview) { $0.damage = preview; $0.isDamageModified = preview != $0.baseDamage; }"
+                                + " $proceed($$); } finally { $0.damage = old; $0.isDamageModified = modified; } }");
+                    }
+                }
+            };
         }
     }
 

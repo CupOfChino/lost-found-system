@@ -15,7 +15,7 @@ public final class BattlePortraitMotion {
     private static final int STRIPS = 18;
     private static final float HIT_TIME = .34f, BLOCK_TIME = .16f;
     private final float period;
-    private final int foot;
+    private final int foot, floorHeight;
     private final float[] vertices = new float[20];
     private final String[] hitPaths;
     private final Texture[] hits;
@@ -23,11 +23,16 @@ public final class BattlePortraitMotion {
     private boolean stagger;
     private ScytheGlow scytheGlow;
 
-    public BattlePortraitMotion(float period, int foot, String... hitPaths) {
+    public BattlePortraitMotion(float period, int foot, int floorHeight, String... hitPaths) {
         this.period = period;
         this.foot = foot;
+        this.floorHeight = floorHeight;
         this.hitPaths = hitPaths;
         this.hits = new Texture[hitPaths.length];
+    }
+
+    public float footY(AbstractPlayer player) {
+        return player.drawY + player.animY + floorHeight * Settings.scale;
     }
 
     public void reset() {
@@ -90,12 +95,13 @@ public final class BattlePortraitMotion {
             if (hits[skin] == null) hits[skin] = ImageMaster.loadImage(hitPaths[skin]);
             pose = hits[skin];
         }
-        float breath = active && !attacking ? MathUtils.sin(clock * MathUtils.PI2 / period) * (1f - recoil) : 0f;
+        float breath = !attacking && !p.isDead && !p.isDying ? MathUtils.sin(clock * MathUtils.PI2 / period) * (1f - recoil) : 0f;
         float sign = p.flipHorizontal ? -1f : 1f;
         float old = sb.getPackedColor();
         float color = p.tint.color.toFloatBits();
         float prevLeft=0f, prevRight=0f, prevY=0f, prevV=0f;
         float scale = Settings.scale;
+        float floor = footY(p);
         boolean showGlow = weaponNotes && active && CombatCueSettings.STAFF > 0f;
         boolean branded = (p instanceof characters.Roland || p instanceof characters.Algaria)
                 && AbilityAuras.visible(p) && p.hasPower(powers.GlowBlade.POWER_ID);
@@ -122,7 +128,7 @@ public final class BattlePortraitMotion {
             float lean = (breath * .85f - recoil * (stagger ? 19f : 6.5f)) * upper * sign;
             float centre = p.drawX + p.animX + scale * lean;
             float left = centre - scale * half, right = centre + scale * half;
-            float y = p.drawY + p.animY + scale * (5f + height + breath * (3.8f*chest) - recoil * 6f*chest);
+            float y = floor + scale * (height + breath * (3.8f*chest) - recoil * 6f*chest);
             float v = p.flipVertical ? level : 1f-level;
             if (i > 0) {
                 float u0 = p.flipHorizontal ? 1f : 0f, u1 = 1f - u0;

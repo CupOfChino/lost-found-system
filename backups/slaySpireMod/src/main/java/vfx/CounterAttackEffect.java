@@ -7,14 +7,12 @@ import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 
 public class CounterAttackEffect extends AbstractGameEffect {
-    private Texture img;
-    private AbstractCreature target;
-    private float duration = 0.5f;
+    private static Texture img;
+    private final AbstractCreature target;
 
     public CounterAttackEffect(AbstractCreature target) {
         this.target = target;
-        String path = "img/effects_Roland/CounterAttack_Effect.png";
-        this.img = new Texture(Gdx.files.internal(path));
+        if (img == null) img = new Texture("img/effects_Roland/CounterAttack_Effect.png");
         this.duration = this.startingDuration = 0.5f;
     }
 
@@ -35,7 +33,5 @@ public class CounterAttackEffect extends AbstractGameEffect {
     }
 
     @Override
-    public void dispose() {
-        img.dispose();
-    }
+    public void dispose() { }
 }

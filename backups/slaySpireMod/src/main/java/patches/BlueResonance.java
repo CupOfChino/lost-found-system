@@ -21,6 +21,12 @@ import powers.*;
 
 /** 每次实际出牌只判定一次。卡牌只读取结果来处理自己的额外效果。 */
 public final class BlueResonance {
+    public static final int HIT_BONUS = 2;
+
+    public interface BonusDamage {
+        int resonanceBonusDamage();
+    }
+
     private static Play current;
 
     private BlueResonance() {}

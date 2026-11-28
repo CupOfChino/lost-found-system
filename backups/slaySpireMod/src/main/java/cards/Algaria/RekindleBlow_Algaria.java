@@ -15,7 +15,7 @@ import roland.patches.AbstractCardEnum;
 import powers.Fire;
 import vfx.RekindleBlowEffect;
 
-public class RekindleBlow_Algaria extends CustomCard {
+public class RekindleBlow_Algaria extends CustomCard implements BlueResonance.BonusDamage {
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("RekindleBlow_Algaria");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -53,8 +53,13 @@ public class RekindleBlow_Algaria extends CustomCard {
     }
 
     @Override
+    public int resonanceBonusDamage() {
+        return 6;
+    }
+
+    @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        int hitDamage = damage + (BlueResonance.triggered(this) ? 6 : 0);
+        int hitDamage = damage + (BlueResonance.triggered(this) ? resonanceBonusDamage() : 0);
         AbstractDungeon.effectsQueue.add(new RekindleBlowEffect(m));
         addToBot(new DamageAction(m, new DamageInfo(p, hitDamage, damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
         addToBot(new AbstractGameAction() {

@@ -48,7 +48,10 @@ public class Algaria extends CustomPlayer {
     public static final Color SILVER = CardHelper.getColor(101, 150, 238);
 
 
-    private final BattlePortraitMotion portrait = new BattlePortraitMotion(3.32f, 121,
+    // 待机图高 556，靴底为第 434 行，镰刃最低点为第 529 行（从 0 起）。
+    private static final int FOOT = 556 - 435;
+    private static final int SCYTHE_MARGIN = 556 - 530;
+    private final BattlePortraitMotion portrait = new BattlePortraitMotion(3.32f, FOOT, SCYTHE_MARGIN,
             "img/char_Roland/Algaria/Algaria-hit.png");
     private static final String SLASH_PATH = "img/char_Roland/Algaria/Algaria-attack.png";
     private static Texture slashPose;
@@ -90,31 +93,36 @@ public class Algaria extends CustomPlayer {
         return resonatingScythe;
     }
 
+    public boolean usesStandingPortrait() {
+        return img == idle;
+    }
+
     @Override
     public void renderPlayerImage(SpriteBatch sb) {
         boolean score = AbilityAuras.conducting(this);
         float beat = CombatCueRenderer.time();
-        float torsoX = drawX + animX, torsoY = drawY + animY;
-        if (img == idle) {
+        float bodyY = portrait.footY(this) - 5f * Settings.scale;
+        float torsoX = drawX + animX, torsoY = bodyY;
+        if (usesStandingPortrait()) {
             torsoX += (flipHorizontal ? -1f : 1f) * Settings.scale * portrait.poseOffset(66f, 22f);
             torsoY += Settings.scale * portrait.poseOffset(-30f, -20f);
         }
         AbilityAuras.burningWings(sb, this, beat, torsoX, torsoY);
-        if (score) AbilityAuras.score(sb, this, beat, false);
-        if (img == idle) {
+        if (score) AbilityAuras.score(sb, this, bodyY, beat, false);
+        if (usesStandingPortrait()) {
             if (portrait.isAttacking() && slashPose == null) slashPose = ImageMaster.loadImage(SLASH_PATH);
-            portrait.render(sb, this, 0, portrait.isAttacking() ? slashPose : null, 121,
+            portrait.render(sb, this, 0, portrait.isAttacking() ? slashPose : null, FOOT,
                     patches.CombatCuePatches.showWeaponNotes(this));
         } else {
             super.renderPlayerImage(sb);
         }
-        if (score) AbilityAuras.score(sb, this, beat, true);
+        if (score) AbilityAuras.score(sb, this, bodyY, beat, true);
         AbilityAuras.dissonance(sb, this, beat, torsoX, torsoY);
     }
 
     @Override
     public void useFastAttackAnimation() {
-        if (img == idle) portrait.startAttack();
+        if (usesStandingPortrait()) portrait.startAttack();
         else super.useFastAttackAnimation();
     }
 

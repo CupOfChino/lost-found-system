@@ -7,12 +7,12 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 
 public class FireEffect extends AbstractGameEffect {
-    private Texture img;
+    private static TextureRegion flame;
     private float x, y; // 特效位置
     private float scale; // 初始缩放比例
 
     public FireEffect(float x, float y, float initialScale) {
-        this.img = new Texture("img/powers_Roland/Fire128.png");
+        if (flame == null) flame = new TextureRegion(new Texture("img/powers_Roland/Fire128.png"));
         this.x = x;
         this.y = y;
         this.scale = initialScale;
@@ -30,18 +30,14 @@ public class FireEffect extends AbstractGameEffect {
 
     @Override
     public void render(SpriteBatch sb) {
-        TextureRegion region = new TextureRegion(img);
-
-        sb.draw(region,
+        sb.draw(flame,
                 x, y,
-                img.getWidth() / 2.0f, img.getHeight() / 2.0f,
-                img.getWidth(), img.getHeight(),
+                flame.getRegionWidth() / 2.0f, flame.getRegionHeight() / 2.0f,
+                flame.getRegionWidth(), flame.getRegionHeight(),
                 scale, scale,
                 0);
     }
 
     @Override
-    public void dispose() {
-        img.dispose();
-    }
+    public void dispose() { }
 }

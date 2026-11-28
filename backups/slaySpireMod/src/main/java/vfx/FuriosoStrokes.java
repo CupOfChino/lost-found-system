@@ -21,22 +21,27 @@ final class FuriosoStrokes {
             ink.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
             reveal = new ShaderProgram(Gdx.files.internal("effects/furioso-reveal.vert"),
                     Gdx.files.internal("effects/furioso-reveal.frag"));
-            if (!reveal.isCompiled()) throw new IllegalStateException(reveal.getLog());
+            if (!reveal.isCompiled()) {
+                Gdx.app.log("Roland", "Furioso will draw the original strokes: " + reveal.getLog());
+            }
         }
         // 拓边图逐笔围绕原有墨迹加厚，留白用来容纳笔边，刀锋轨迹不变。
         Texture texture = pad > 0 ? attachedEdge : ink;
         ShaderProgram previous = sb.getShader();
-        sb.setShader(reveal);
+        boolean useReveal = reveal.isCompiled();
         try {
-            reveal.setUniformf("u_size", texture.getWidth(), texture.getHeight());
-            reveal.setUniformf("u_pivot", rect[0] + pivot[0] + pad, rect[1] + pivot[1] + pad);
-            reveal.setUniformf("u_stroke", stroke[0], stroke[1], stroke[2], stroke[3]);
-            reveal.setUniformf("u_progress", progress);
+            if (useReveal) {
+                sb.setShader(reveal);
+                reveal.setUniformf("u_size", texture.getWidth(), texture.getHeight());
+                reveal.setUniformf("u_pivot", rect[0] + pivot[0] + pad, rect[1] + pivot[1] + pad);
+                reveal.setUniformf("u_stroke", stroke[0], stroke[1], stroke[2], stroke[3]);
+                reveal.setUniformf("u_progress", progress);
+            }
             sb.draw(texture, left - pad * scale, bottom - pad * scale,
                     rect[2] * scale, rect[3] * scale,
                     rect[0], rect[1], rect[2], rect[3], flip, false);
         } finally {
-            sb.setShader(previous);
+            if (useReveal) sb.setShader(previous);
         }
     }
 

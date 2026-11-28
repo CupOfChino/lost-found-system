@@ -60,7 +60,7 @@ public class BlueResonancePatch {
             AbstractCard source = BlueResonance.damageSource(AbstractDungeon.actionManager.currentAction);
             // StSLib 区分卡牌本身的命中与遗物、反击等旁支伤害。
             if (source == null || DamageModifierManager.getInstigator(info) != source) return;
-            damageAmount[0] = __instance.hasPower(IntangiblePlayerPower.POWER_ID) ? 1 : damageAmount[0] + 2;
+            damageAmount[0] = __instance.hasPower(IntangiblePlayerPower.POWER_ID) ? 1 : damageAmount[0] + BlueResonance.HIT_BONUS;
         }
     }
 

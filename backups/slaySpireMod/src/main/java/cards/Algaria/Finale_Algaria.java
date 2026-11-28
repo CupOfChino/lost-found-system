@@ -11,7 +11,7 @@ import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import roland.patches.AbstractCardEnum;
 
-public class Finale_Algaria extends CustomCard {
+public class Finale_Algaria extends CustomCard implements BlueResonance.BonusDamage {
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("Finale_Algaria");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -48,8 +48,13 @@ public class Finale_Algaria extends CustomCard {
     }
 
     @Override
+    public int resonanceBonusDamage() {
+        return 10;
+    }
+
+    @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        int hitDamage = damage + (BlueResonance.triggered(this) ? 10 : 0);
+        int hitDamage = damage + (BlueResonance.triggered(this) ? resonanceBonusDamage() : 0);
         AbstractDungeon.actionManager.addToBottom(new FinaleAction(p, hitDamage, this.magicNumber));
     }
 }

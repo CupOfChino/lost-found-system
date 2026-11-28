@@ -18,7 +18,7 @@ import com.megacrit.cardcrawl.powers.VulnerablePower;
 import roland.patches.AbstractCardEnum;
 import powers.Vibrate;
 
-public class DeadlyMelody_Algaria extends CustomCard {
+public class DeadlyMelody_Algaria extends CustomCard implements BlueResonance.BonusDamage {
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("DeadlyMelody_Algaria");
     public static final String NAME = cardStrings.NAME;
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
@@ -54,8 +54,13 @@ public class DeadlyMelody_Algaria extends CustomCard {
     }
 
     @Override
+    public int resonanceBonusDamage() {
+        return 8;
+    }
+
+    @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        int hitDamage = damage + (BlueResonance.triggered(this) ? 8 : 0);
+        int hitDamage = damage + (BlueResonance.triggered(this) ? resonanceBonusDamage() : 0);
         if (BlueResonance.triggered(this)) {
             if (!m.isDeadOrEscaped()) {
                 addToTop((AbstractGameAction) new ApplyPowerAction((AbstractCreature) m, (AbstractCreature) p, (AbstractPower) new VulnerablePower((AbstractCreature) m, magicNumber, false), magicNumber, true, AbstractGameAction.AttackEffect.NONE));

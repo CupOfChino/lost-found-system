@@ -36,8 +36,8 @@ public final class AbilityAuras {
     }
 
     // 正面半圈压在腰前，后半圈被人物遮住；两侧的谱线端点和节拍连续。
-    public static void score(SpriteBatch sb, AbstractPlayer p, float t, boolean front) {
-        transform(p.drawX + p.animX, p.drawY + p.animY, Settings.scale, 0f);
+    public static void score(SpriteBatch sb, AbstractPlayer p, float bodyY, float t, boolean front) {
+        transform(p.drawX + p.animX, bodyY, Settings.scale, 0f);
         float start = front ? 0f : MathUtils.PI;
         float alpha = front ? .95f : .62f;
         float glow = blue(alpha * .20f), bright = ice(alpha * .86f);

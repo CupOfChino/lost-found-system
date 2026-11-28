@@ -7,51 +7,53 @@ import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.helpers.ImageMaster;
 import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 
+import java.util.Collections;
+import java.util.Locale;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 public class FuriousEffect extends AbstractGameEffect {
-    private Texture[] frames;
-    private int currentFrame = 0;
-    private float durationPerFrame;
-    private float timer = 0.0F;
-    private float x, y;
+    private static final Texture[] frames = new Texture[39];
+    // 旧版大图预载后共用。被切房直接移除的演出不会被此集合持有。
+    private static final Set<FuriousEffect> playing = Collections.newSetFromMap(new WeakHashMap<>());
+    private final float durationPerFrame;
+    private final float x, y;
+    private int currentFrame;
+    private float timer;
 
     public FuriousEffect(float x, float y, float totalDuration) {
-        this.frames = new Texture[39];
         for (int i = 0; i < frames.length; i++) {
-            String frameName = "img/effects_Roland/Furious/Furious" + String.format("%02d", i) + ".png";
-            frames[i] = ImageMaster.loadImage(frameName);
+            if (frames[i] == null) {
+                frames[i] = ImageMaster.loadImage(String.format(Locale.ROOT,
+                        "img/effects_Roland/Furious/Furious%02d.png", i));
+            }
         }
-
-        // 设置每帧显示的时间，假设总持续时间为1秒
-        this.durationPerFrame = totalDuration / frames.length;
-        this.x = x - (frames[0].getWidth() * Settings.scale) / 2.0F;
-        this.y = y - (frames[0].getHeight() * Settings.scale) / 2.0F;
+        playing.add(this);
+        durationPerFrame = totalDuration / frames.length;
+        this.x = x - frames[0].getWidth() * Settings.scale / 2f;
+        this.y = y - frames[0].getHeight() * Settings.scale / 2f;
     }
 
-    @Override
-    public void update() {
+    @Override public void update() {
         timer += Gdx.graphics.getDeltaTime();
         if (timer >= durationPerFrame) {
             timer -= durationPerFrame;
-            currentFrame++;
-            if (currentFrame >= frames.length) {
-                isDone = true;
-            }
+            if (++currentFrame >= frames.length) dispose();
         }
     }
 
-    @Override
-    public void render(SpriteBatch sb) {
-        if (currentFrame < frames.length) {
-            sb.draw(frames[currentFrame], x, y, frames[currentFrame].getWidth() * Settings.scale, frames[currentFrame].getHeight() * Settings.scale);
-        }
+    @Override public void render(SpriteBatch sb) {
+        if (isDone) return;
+        Texture frame = frames[currentFrame];
+        sb.draw(frame, x, y, frame.getWidth() * Settings.scale, frame.getHeight() * Settings.scale);
     }
 
-    @Override
-    public void dispose() {
-        for (Texture texture : frames) {
-            if (texture != null) {
-                texture.dispose();
-            }
+    @Override public void dispose() {
+        isDone = true;
+        if (!playing.remove(this) || !playing.isEmpty()) return;
+        for (int i = 0; i < frames.length; i++) {
+            frames[i].dispose();
+            frames[i] = null;
         }
     }
 }
