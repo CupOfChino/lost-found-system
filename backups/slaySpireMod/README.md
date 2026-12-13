@@ -1,19 +1,21 @@
-# 废墟图书馆角色模组 · 1.3.0-beta.10
+# 废墟图书馆角色模组 · 1.3.0-beta.11
 
-《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。本目录备份了[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3476371730)的 1.3.0-beta.10 版。
+《杀戮尖塔》角色模组，包含罗兰与阿尔加利亚。本目录备份了[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3476371730)的 1.3.0-beta.11 版。
+
+修复罗兰持有「杜兰达尔」遗物时开战抽牌可能闪退的问题。
 
 ## 罗兰重构
 
 旧日残像取代了记忆计数。打出追忆牌唤起残像，重复唤起同名残像可触发「重现」。收尾人牌通过「委托」让罗兰与残像一起积攒杜兰达尔，烟气可换取格挡、抽牌或杜兰达尔。安洁莉卡可以和罗兰打出联合书页。
 
-**本版通过隔离战斗的 [125 项功能和显示检查](tools/echo-qa/1.3.0-beta.10-checks.txt)，尚未实战测试数值平衡。**
+**本版通过隔离战斗的 [133 项功能和显示检查](tools/echo-qa/1.3.0-beta.11-checks.txt)，尚未实战测试数值平衡。**
 
 - 参见[残像设计](罗兰旧日残像设计.md)、[收尾人与烟霾](罗兰收尾人与烟霾分组.md)、[美术来源](罗兰残像美术清单.md)和[测试说明](tools/echo-qa/README.md)。
 - [联合书页预览](tools/echo-qa/shot.png) · [Furioso](tools/echo-qa/furioso-cuts.mp4) · [澜·舞](tools/echo-qa/blue-dance.mp4)
 
 ## 安装
 
-用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 159583396 字节，SHA-256 为 `75975e81343e17cd56267dc73cd97be0c5b71788384b2636237eb77b62e87f09`。
+用 Git LFS 检出仓库后，将 [slaySpireMod.jar](dist/slaySpireMod.jar) 放进游戏的 `mods` 文件夹。所需依赖为 ModTheSpire、BaseMod、StSLib 和 ActLikeIt。文件大小为 155659648 字节，SHA-256 为 `d131b91fb615310be3b9b9b53ef1cbdc0ca502144fb123c67a6b80157357121d`。
 
 ## 开发与预览
 

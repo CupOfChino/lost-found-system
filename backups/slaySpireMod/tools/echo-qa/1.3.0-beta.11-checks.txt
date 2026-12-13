@@ -1,0 +1,134 @@
+CHECK 1 Durandal relic opening draw with attack
+CHECK 2 Durandal previews never grant stacks
+CHECK 3 Durandal ignores StSLib preview without DamageInfo
+CHECK 4 Durandal excludes HP loss, enemy damage and skills
+CHECK 5 Durandal exactly 10 unblocked gives no stack
+CHECK 6 Durandal 11 unblocked gives one stack
+CHECK 7 Durandal full block gives no stack
+CHECK 8 Durandal counts each of three hits on two targets once
+CHECK 9 free page and four energy
+CHECK 10 automatic response
+CHECK 11 render restores title
+CHECK 12 joint 6 hits per target
+CHECK 13 single page count
+CHECK 14 cannot afford, keeps both bonds
+CHECK 15 normal support has no command bonus
+CHECK 16 last joint spends last energy
+CHECK 17 same name reprises
+CHECK 18 waltz pair
+CHECK 19 stable hover
+CHECK 20 preview executed
+CHECK 21 mark stacks after hit
+CHECK 22 per-hit mark
+CHECK 23 three smoke fixed six
+CHECK 24 trail includes its own smoke
+CHECK 25 breath spends smoke
+CHECK 26 finisher actual energy
+CHECK 27 capacity
+CHECK 28 all echoes commanded
+CHECK 29 double and dismiss
+CHECK 30 orlando outgoing
+CHECK 31 lethal prevention
+CHECK 32 exhaust add
+CHECK 33 rendered description updated
+CHECK 34 exhaust remove
+CHECK 35 native exhaust survives
+CHECK 36 all ten rendered and replaced
+CHECK 37 dawn block
+CHECK 38 burn target
+CHECK 39 shi damage
+CHECK 40 violet slash
+CHECK 41 pierce mark
+CHECK 42 base assist no order effect
+CHECK 43 all six hits give durandal
+CHECK 44 shared budget
+CHECK 45 predict ninth page
+CHECK 46 ninth page furioso
+CHECK 47 pinocchio flags
+CHECK 48 pinocchio cleanup
+CHECK 49 boundary 12 prior cards
+CHECK 50 finn energy on power
+CHECK 51 finn once
+CHECK 52 all burn
+CHECK 53 liu start
+CHECK 54 boundary in hand
+CHECK 55 permanent strength keeps durandal
+CHECK 56 orlando incoming intent doubles
+CHECK 57 orlando damage taken
+CHECK 58 orlando excludes thorns
+CHECK 59 death ward persists
+CHECK 60 cannot prevent twice
+CHECK 61 no partial smoke spend
+CHECK 62 double smoke
+CHECK 63 smoke cap
+CHECK 64 convert selected
+CHECK 65 reprise selected
+CHECK 66 same standing height as Roland
+CHECK 67 two full-size allies and distinct status bars
+CHECK 68 mirrored formation
+CHECK 69 seven Yujin poses replace generic Shi
+CHECK 70 all 61 action sprites loaded
+CHECK 71 Pipe_Roland portrait
+CHECK 72 Trail_Roland portrait
+CHECK 73 HiddenBlade_Roland portrait
+CHECK 74 SmokeJet_Roland portrait
+CHECK 75 DeepBreath_Roland portrait
+CHECK 76 Boundary_Roland portrait
+CHECK 77 Waltz_Roland portrait
+CHECK 78 Liu burns both enemies and summons 6
+CHECK 79 no scene or BGM change 6
+CHECK 80 Liu burns both enemies and summons 10
+CHECK 81 no scene or BGM change 10
+CHECK 82 Iron Lotus inactive including legacy action
+CHECK 83 no ink before Furioso or a shadow
+CHECK 84 Furioso uses first ink frame
+CHECK 85 109 frames at 30 fps, looped once on one texture
+CHECK 86 same ink texture and frame across actors
+CHECK 87 ink cache released between combats
+CHECK 88 smoke limited to 20
+CHECK 89 smoke 0 layers draws 0
+CHECK 90 smoke 1 layers draws 8
+CHECK 91 smoke 5 layers draws 15
+CHECK 92 smoke 10 layers draws 21
+CHECK 93 smoke 20 layers draws 27
+CHECK 94 every smoke curl follows the player sprite
+CHECK 95 foreground fog capped at 20 stacks
+CHECK 96 grey smoke removed with power
+CHECK 97 independent monster smoke 0
+CHECK 98 independent monster smoke 1
+CHECK 99 Argalia shares smoke even without echoes
+CHECK 100 no grey smoke after combat
+CHECK 101 release shared smoke texture on battle end
+CHECK 102 Dance displayed damage 7
+CHECK 103 Dance single hit on both 7
+CHECK 104 Dance reset and apply 4
+CHECK 105 Dance displayed damage 10
+CHECK 106 Dance single hit on both 10
+CHECK 107 Dance reset and apply 3
+CHECK 108 GL clean for Dance fast=false
+CHECK 109 Dance captures scene, returns 63
+CHECK 110 GL clean for Dance fast=true
+CHECK 111 Dance captures scene, returns 38
+CHECK 112 GL clean for Furioso fast=false
+CHECK 113 Furioso handoff 202
+CHECK 114 GL clean for Furioso fast=true
+CHECK 115 Furioso handoff 121
+CHECK 116 Dance holds full split for 18 frames at 60 fps, observed 18
+CHECK 117 Dance spans viewport from start through return
+CHECK 118 Dance closes by thickness to subpixel
+CHECK 119 Mook single card 150 percent
+CHECK 120 Mook in Furioso 150 percent
+CHECK 121 Mo_Roland inspection art
+CHECK 122 DeepBreath_Roland inspection art
+CHECK 123 RemnantsPast_Roland inspection art
+CHECK 124 popup restores projection between illustration, caption and cost
+CHECK 125 all ten Echo names and Echo tooltips before/after upgrade
+CHECK 126 Dance before/after upgrade
+CHECK 127 both ranks of 31 cards fit in five lines and Mook uses six intentional lines
+CHECK 128 native and custom keywords match text, Exhaust and Ethereal match flags
+CHECK 129 command base independent of modified attack
+CHECK 130 upgraded command base
+CHECK 131 small frame geometry
+CHECK 132 portrait texture shared by copies
+CHECK 133 aligned Roland plates registered for both sizes
+ECHO_QA_OK 133 1.8.0_144

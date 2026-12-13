@@ -660,7 +660,45 @@ import com.megacrit.cardcrawl.ui.panels.EnergyPanel;
     require(mo.portrait.getTexture()==mo.makeCopy().portrait.getTexture(),"portrait texture shared by copies");
     require(BaseMod.getSkillBgTexture(mo.color)==BaseMod.getAttackBgTexture(mo.color) && BaseMod.getPowerBgPortraitTexture(mo.color).getWidth()==1024,"aligned Roland plates registered for both sizes");
  }
+ void durandalRelic() throws Exception {
+    reset();
+    relics.Durandal_Relics relic=new relics.Durandal_Relics();
+    p.relics.add(relic);
+    p.drawPile.addToTop(new cards.Strike_Roland());
+    AbstractDungeon.actionManager.addToBottom(new com.megacrit.cardcrawl.actions.common.DrawCardAction(p,5));
+    drain();
+    require(p.hand.size()==5 && p.hand.group.stream().anyMatch(c->c instanceof cards.Strike_Roland),
+            "Durandal relic opening draw with attack");
+    for(int i=0;i<3;i++){
+        p.hand.applyPowers();
+        for(AbstractCard card:p.hand.group)if(card.type==AbstractCard.CardType.ATTACK)card.calculateCardDamage(a);
+    }
+    require(count(p,Durandal.POWER_ID)==0,"Durandal previews never grant stacks");
+    require(!relic.shouldPushMods(null,new cards.Strike_Roland(),Collections.emptyList()),
+            "Durandal ignores StSLib preview without DamageInfo");
+    require(!relic.shouldPushMods(new DamageInfo(p,20,DamageInfo.DamageType.HP_LOSS),new cards.Strike_Roland(),Collections.emptyList())
+         && !relic.shouldPushMods(new DamageInfo(a,20),new cards.Strike_Roland(),Collections.emptyList())
+         && !relic.shouldPushMods(new DamageInfo(p,20),new cards.Defend_Roland(),Collections.emptyList()),
+            "Durandal excludes HP loss, enemy damage and skills");
+    p.powers.add(new com.megacrit.cardcrawl.powers.StrengthPower(p,6));
+    a.currentBlock=2;
+    play("Strike");
+    require(a.currentHealth==990 && count(p,Durandal.POWER_ID)==0,"Durandal exactly 10 unblocked gives no stack");
+    a.currentBlock=1;
+    play("Strike");
+    require(a.currentHealth==979 && count(p,Durandal.POWER_ID)==1,"Durandal 11 unblocked gives one stack");
+    a.currentBlock=20;
+    play("Strike");
+    require(a.currentHealth==979 && count(p,Durandal.POWER_ID)==1,"Durandal full block gives no stack");
+    reset();
+    p.relics.add(new relics.Durandal_Relics());
+    p.powers.add(new com.megacrit.cardcrawl.powers.StrengthPower(p,8));
+    play("LuoJi");
+    require(a.currentHealth==964 && b.currentHealth==964 && count(p,Durandal.POWER_ID)==6,
+            "Durandal counts each of three hits on two targets once");
+ }
  void tests()throws Exception {
+    durandalRelic();
     try { case0(); } catch(Throwable e){errors++;System.out.println("CASE_FAIL 0");e.printStackTrace(System.out);}
     try { case1(); } catch(Throwable e){errors++;System.out.println("CASE_FAIL 1");e.printStackTrace(System.out);}
     try { case2(); } catch(Throwable e){errors++;System.out.println("CASE_FAIL 2");e.printStackTrace(System.out);}

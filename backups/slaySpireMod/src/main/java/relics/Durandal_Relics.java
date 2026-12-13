@@ -38,6 +38,8 @@ public class Durandal_Relics extends CustomRelic implements DamageModApplyingRel
 
     @Override
     public boolean shouldPushMods(DamageInfo info, Object source, List<AbstractDamageModifier> mods) {
+        // StSLib 在刷新手牌和瞄准预览时传入空的 DamageInfo，只在实际伤害结算时绑定。
+        if (info == null) return false;
         return source instanceof AbstractCard && ((AbstractCard) source).type == AbstractCard.CardType.ATTACK
                 && info.owner == AbstractDungeon.player && info.type != DamageInfo.DamageType.HP_LOSS;
     }
