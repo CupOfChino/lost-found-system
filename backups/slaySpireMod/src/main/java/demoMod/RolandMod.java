@@ -93,7 +93,7 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
                 ATTACK_AA_PORTRAIT, SKILL_AA_PORTRAIT, POWER_AA_PORTRAIT, ENERGY_ORB_AA_PORTRAIT, CARD_ENERGY_ORB_AA);
 
 
-        Object unused = CardsTagsEnum.Memory;
+        BaseMod.addSaveField("roland:orlando", new roland.echo.OrlandoSave());
 
         MusicManager.getInstance(); //背景+音乐
     }
@@ -112,6 +112,7 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
 
     @Override
     public void receiveEditCards() {
+        CardArtLayout.register(ATTACK_CC, ATTACK_CC_PORTRAIT);
         //将卡牌批量添加
         loadCardsToAdd();
         Iterator<AbstractCard> var1 = this.cardsToAdd.iterator();
@@ -160,6 +161,23 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
 
     @Override
     public void receiveEditKeywords() {
+        BaseMod.addKeyword("roland", "残像", new String[]{"残像"}, "无法被选为攻击目标的友方。再次唤起同名残像时，触发 #y重现 。达到上限后，唤起其他残像时选择一个替换。");
+        BaseMod.addKeyword("roland", "重现", new String[]{"重现"}, "立刻触发该残像的特殊效果。不会重置能量或每回合的触发次数。");
+        if (Settings.language == Settings.GameLanguage.ZHS) {
+            for (roland.echo.Kind kind : roland.echo.Kind.values()) {
+                // 尖塔的中文分词先转为小写，牌面和提示标题保留 Zwei 的大写。
+                String key = kind.name.toLowerCase(java.util.Locale.ROOT);
+                String[] names = key.equals(kind.name) ? new String[]{key} : new String[]{key, kind.name};
+                BaseMod.addKeyword("roland", kind.name, names, kind.tip);
+            }
+            BaseMod.addKeyword("roland", "消散", new String[]{"消散"}, "移除这个 #y残像 和它身上的效果。");
+            BaseMod.addKeyword("roland", "协同攻击", new String[]{"协同攻击"}, "让每个 #y残像 按牌面基础伤害攻击该敌人，触发各自的 #y交战 效果。");
+            BaseMod.addKeyword("roland", "漆黑之束", new String[]{"漆黑之束"}, "每当你打出攻击牌时，该残像失去 #b1 层漆黑之束，进行一次基础伤害为 #b5 点的攻击。不触发 #y交战 效果。");
+            BaseMod.addKeyword("roland", "纯白圆舞曲", new String[]{"纯白圆舞曲"}, "若漆黑噤默残像在场，她对所有敌人造成 #b10 点伤害，你获得 #b10 点 #y格挡 。");
+            BaseMod.addKeyword("roland", "漆黑噤默计数", new String[]{"漆黑噤默计数"}, "本轮已使用的不同 #y漆黑噤默书页 的数量。集齐 #b9 种后获得 #yFurioso 。");
+        }
+        BaseMod.addKeyword("roland", "Echo", new String[]{"echo"}, "An untargetable ally. Summon it again to trigger its Reprise.");
+        BaseMod.addKeyword("roland", "Reprise", new String[]{"reprise"}, "Trigger an Echo's special effect without resetting its energy or limits.");
         //Gson gson = new Gson();
         //String jsonPath = "localization/Roland_keywords-zh.json";
        // String json = Gdx.files.internal(jsonPath).readString(String.valueOf(StandardCharsets.UTF_8));
@@ -177,8 +195,7 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
         BaseMod.addKeyword("roland", "Burn", new String[]{"burn"}, "Take #ydamage #yequal #yto #ythis #ydebuff's #yamount at the end of your turn.");
         BaseMod.addKeyword("roland", "BladeOfSearingHeat", new String[]{"blade_of_searing_heat"}, "Apply #yX Burn whenever you deal unblocked damage.");
         BaseMod.addKeyword("roland", "Recollection", new String[]{"recollection", "memories_of_her"}, "#yGain #yX #yDurandal when playing an #yAttack, #ydraw #y1 #ycard when playing a #ySkill, and #yheal #yX #yHP when playing a #yPower. X equals this #yeffect's #yamount.");
-        BaseMod.addKeyword("roland", "Memory", new String[]{"memory"}, "Cards with the Memory keyword.");
-        BaseMod.addKeyword("roland", "AssignedTarget", new String[]{"assigned_target"}, "Your target is assigned. All attacks deal #y+3~6 more damage to you.");
+        BaseMod.addKeyword("roland", "AssignedTarget", new String[]{"assigned_target"}, "Each stack adds 1 damage and grants 1 Durandal on each hit by Roland or his Echoes.");
         BaseMod.addKeyword("roland", "MadOrlando", new String[]{"mad_or_lando"}, " #yDurandal no longer decreases. At the start of your turn, gain #y2 #yDurandal . At the end of your turn, deal #yDurandal #y+ #y2 damage to all enemies.");
         BaseMod.addKeyword("roland", "Vengeance", new String[]{"vengeance"}, "#yCounter will not be removed at the start of your turn, and #yCounter #ydamage is increased by #y1.5x.");
         BaseMod.addKeyword("roland", "DefensiveCounter", new String[]{"defensive_counter"}, "At the end of your turn, gain #yCounter equal to this effect's amount.");
@@ -186,7 +203,6 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
         BaseMod.addKeyword("roland", "FourTrigrams", new String[]{"four_trigrams"}, "Gam, Geon, Gam, Ri (originally from Library of Ruina).");
         BaseMod.addKeyword("roland", "TrigramEffects", new String[]{"trigram_effects"}, "If you have #yGeon , increase damage by #yGeon #yx #y2. If you have #yGon , gain #yGon #yx #y5 #yBlock. If you have #yGam, #yrestore #yGam #y[E]. If you have #yRi , #ydraw #yRi #ycards.");
         BaseMod.addKeyword("roland", "PowerNull", new String[]{"power_null"}, "This card cannot benefit from #yStrength increases.");
-        BaseMod.addKeyword("roland", "MemoryCount", new String[]{"memory_count"}, "Some cards require additional resources to use.");
         BaseMod.addKeyword("roland", "Smoke", new String[]{"smoke"}, "Each stack increases incoming damage by #y5%. Gain #y1 #ytemporary #yStrength if you have #y10 or more stacks.");
         BaseMod.addKeyword("roland", "Tremor", new String[]{"tremor"}, "#y#rTremor is a necessary condition for triggering #ythe #yMental_Tremor. When applied, if the #ytarget has Block then there is a #ychance of failure.");
 
@@ -207,16 +223,15 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
         BaseMod.addKeyword("roland", "Freedom Contract", new String[]{"freedom_contract"}, "At the start of each turn, select a random card cost. #yCards #ywith #ythe #yselected #ycost #yhave #ytheir #ycost #yreduced #yto #y0 #ythis #yturn. Playing #rnon-zero-cost cards results in #rlosing #r6 #rHP.");
 
 
-        BaseMod.addKeyword("roland", "漆黑噤默书页", new String[]{"漆黑噤默书页"}, "使用 #y漆黑噤默书页 时计数+1，计数达到9时获得 #yFurious ");
+        BaseMod.addKeyword("roland", "漆黑噤默书页", new String[]{"漆黑噤默书页"}, "每使用一种不同的书页， #y漆黑噤默计数 增加 #b1 。集齐 #b9 种后获得 #yFurioso 。");
         BaseMod.addKeyword("roland", "杜兰达尔", new String[]{"杜兰达尔"}, "回合开始时消耗一半层数来获取消耗层数的一半点 #y临时力量 （ #y最大5点 ）（ #r消耗层数无上限 ）。");
         BaseMod.addKeyword("roland", "反击", new String[]{"反击"}, "受到攻击时对敌人造成伤害并减少对应层数来降低受到的伤害。");
         BaseMod.addKeyword("roland", "眩晕", new String[]{"眩晕"}, "造成的伤害降低 #y100%！");
         BaseMod.addKeyword("roland", "收尾", new String[]{"收尾"}, "使用的下 #yX张攻击牌 造成双倍伤害。");
         BaseMod.addKeyword("roland", "烧伤", new String[]{"烧伤"}, "回合结束时受到等同于层数的伤害。");
         BaseMod.addKeyword("roland", "燃烧刀", new String[]{"燃烧刀"}, "造成未被格挡的伤害时施加 #yX层烧伤 。");
-        BaseMod.addKeyword("roland", "回忆", new String[]{"回忆", "与她的回忆"}, "打出攻击牌、技能牌、能力牌分别获得X层杜兰达尔 、抽1张牌、恢复X点生命（X等同于效果层数）");
-        BaseMod.addKeyword("roland", "记忆", new String[]{"记忆"}, "记忆类卡牌");
-        BaseMod.addKeyword("roland", "委托目标", new String[]{"委托目标"}, "受到攻击伤害增加 #y3~6 点");
+        BaseMod.addKeyword("roland", "回忆", new String[]{"回忆", "与她的回忆"}, "本回合，每当你打出攻击牌，获得等同于层数的 #y杜兰达尔 。打出技能牌时抽 #b1 张牌。打出能力牌时回复等同于层数的生命。");
+        BaseMod.addKeyword("roland", "委托目标", new String[]{"委托目标"}, "罗兰或 #y残像 每次命中该敌人时，每层使其多受到 #b1 点伤害，并使罗兰获得 #b1 层 #y杜兰达尔 。");
         BaseMod.addKeyword("roland", "疯狂的奥兰多", new String[]{"疯狂的奥兰多"}, " #y杜兰达尔 不再减少，回合开始时获得 #y2层 #y杜兰达尔 ;回合结束时对所有敌人造成 #y杜兰达尔 #y+2 伤害");
         BaseMod.addKeyword("roland", "复仇", new String[]{"复仇"}, " #y反击 在回合开始时将不再移除； #y反击 的伤害提升1.5倍 ");
         BaseMod.addKeyword("roland", "防守反击", new String[]{"防守反击"}, "  回合结束时获得此效果层数反击  ");
@@ -224,8 +239,7 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
         BaseMod.addKeyword("roland", "四卦", new String[]{"四卦"}, " 干、坤、坎、离（来源于废墟图书馆） ");
         BaseMod.addKeyword("roland", "四卦加成", new String[]{"四卦加成"}, " 有 #y干 时， #y伤害 提升等同于 #y干 层数*2 NL 有 #y坤 时，获得等同于 #y坤 层数*5的 #y格挡 NL 有 #y坎 时，恢复等同于 #y坎 层数的 [E] NL 有 #y离 时，抽取等同于 #y离 层数的 #y卡牌 ");
         BaseMod.addKeyword("roland", "威力无效", new String[]{"威力无效"}, " 不会受到 #y力量 加成 ");
-        BaseMod.addKeyword("roland", "记忆计数", new String[]{"记忆计数"}, " 部分卡牌需要额外消耗的资源 ");
-        BaseMod.addKeyword("roland", "烟气", new String[]{"烟气"}, " 每一层 #y受到的伤害 提升 #y5%，层数大于等于 #y10层 时获得1点 #y临时力量 ");
+        BaseMod.addKeyword("roland", "烟气", new String[]{"烟气"}, "每层使受到的攻击伤害增加 #b5% ，最多 #b20 层。达到 #b10 层时获得 #b1 点 #y临时力量 。");
 
         BaseMod.addKeyword("roland", "震颤", new String[]{"震颤"}, " #y心灵震颤 触发的必要条件； 施加时若 #y目标拥有格挡 则 #y概率失败 ");
         BaseMod.addKeyword("roland", "心灵震颤", new String[]{"心灵震颤"}, "对敌出牌前，#y能量 与目标 #y震颤 层数相差至多 #b1 时触发。群体牌有任一目标符合即触发一次。该牌每次造成伤害 #b+2 。");
@@ -348,6 +362,13 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
         this.cardsToAdd.add(new ScorchSword_Roland());
         this.cardsToAdd.add(new MemoryWithHer_Roland());
         this.cardsToAdd.add(new LookBackDarkSlient_Roland());
+        this.cardsToAdd.add(new Boundary_Roland());
+        this.cardsToAdd.add(new Waltz_Roland());
+        this.cardsToAdd.add(new Pipe_Roland());
+        this.cardsToAdd.add(new Trail_Roland());
+        this.cardsToAdd.add(new HiddenBlade_Roland());
+        this.cardsToAdd.add(new SmokeJet_Roland());
+        this.cardsToAdd.add(new DeepBreath_Roland());
         this.cardsToAdd.add(new HotAttack_Roland());
         this.cardsToAdd.add(new RunWildly_Roland());
         this.cardsToAdd.add(new YardToYard_Roland());
@@ -523,11 +544,15 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
 
     @Override
     public void receiveOnBattleStart(AbstractRoom room) {
+        roland.echo.Echoes.beginBattle();
         actions.BloodAbsorption_Action.resetForCombat();
+        vfx.CounterAttackEffect.resetForCombat();
     }
 
     @Override
     public void receivePostBattle(AbstractRoom room) {
+        roland.echo.Echoes.endBattle();
+        vfx.BlueDanceEffect.clear();
 
         Iterator<AbstractPower> powerIterator = AbstractDungeon.player.powers.iterator();
         while (powerIterator.hasNext()) {
@@ -542,7 +567,7 @@ public class RolandMod implements RelicGetSubscriber, PostPowerApplySubscriber, 
     public void receivePostInitialize() {
 
         CustomDungeon.tempmusic.put("MY_MUSIC_KEY", "audio/music/Mili-GoneAngels.mp3");
-        CustomDungeon.tempmusic.put("MY_MUSIC_KEY2", "audio/music/Mili-IronLotus.mp3");
+        // CustomDungeon.tempmusic.put("MY_MUSIC_KEY2", "audio/music/Mili-IronLotus.mp3");
         CustomDungeon.tempmusic.put("MY_MUSIC_KEY3", "audio/music/Roland_Revenge_music.ogg");
 
         // 解锁所有自定义卡片

@@ -1,53 +1,29 @@
 package cards;
 
-import basemod.abstracts.CustomCard;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import roland.patches.AbstractCardEnum;
-import powers.RemnantsPast;
-import powers.Resonance;
-import powers.Revenge;
+import powers.*;
+import roland.echo.Echoes;
 
-public class RemnantsPast_Roland extends CustomCard {
-
+public class RemnantsPast_Roland extends EchoCard {
     public static final String ID = "RemnantsPast_Roland";
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
-    public static final String NAME = cardStrings.NAME;
-    public static final String DESCRIPTION = cardStrings.DESCRIPTION;
-    public static final String IMG_PATH = "img/cards_Roland/RemnantsPast_Roland.png";
-
-    //private static final int BASEMAGIC = 1;
 
     public RemnantsPast_Roland() {
-        super(ID, NAME, IMG_PATH, 2, DESCRIPTION,
-                CardType.POWER,
-                AbstractCardEnum.Roland_COLOR,
-                CardRarity.UNCOMMON,
-                CardTarget.SELF);
-
-        //this.baseMagicNumber = this.magicNumber = BASEMAGIC;
+        super(ID, 2, CardType.POWER, CardRarity.RARE, CardTarget.SELF);
+        isEthereal = true;
     }
 
-    @Override
-    public void upgrade() {
-        if (!upgraded) {
-            upgradeName();
-            upgradeBaseCost(1);
-            initializeDescription();
-        }
+    @Override public AbstractCard makeCopy() { return new RemnantsPast_Roland(); }
+
+    @Override public void upgrade() {
+        if (upgraded) return;
+        upgradeName();
+        isEthereal = false;
+        refreshText();
     }
 
-    @Override
-    public AbstractCard makeCopy() {
-        return new RemnantsPast_Roland();
-    }
-
-    @Override
-    public void use(AbstractPlayer abstractPlayer, AbstractMonster abstractMonster) {
-        addToBot(new ApplyPowerAction(abstractPlayer, abstractPlayer, new RemnantsPast(abstractPlayer, 1)));
+    @Override public void use(AbstractPlayer p, AbstractMonster m) {
+        Echoes.buff(new RemnantsPast(p, 1));
     }
 }

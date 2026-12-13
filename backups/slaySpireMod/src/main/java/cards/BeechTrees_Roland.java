@@ -7,7 +7,7 @@ import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
+import vfx.RolandWeaponPose;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
@@ -70,10 +70,12 @@ public class BeechTrees_Roland extends CustomCard implements ResourceBonus.Duran
         // 使用卡牌时记录这张书页
         power.addPage(currentCardID);
 
-        for (int i = 0; i < 2; i++) {
+        // addToTop 后入先出，先排第二段。
+        for (int i = 1; i >= 0; i--) {
             if (!m.isDeadOrEscaped()) {
+                RolandWeaponPose pose = i == 0 ? RolandWeaponPose.ZELKOVA_SWING : RolandWeaponPose.ZELKOVA_DROP;
                 addToTop(new VFXAction(new BeechTreeEffect(m), 0.5F));
-                addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn),
+                addToTop(new DamageAction(m, pose.hit(p, this.damage, this.damageTypeForTurn),
                         AbstractGameAction.AttackEffect.NONE));
             } else {
                 break;

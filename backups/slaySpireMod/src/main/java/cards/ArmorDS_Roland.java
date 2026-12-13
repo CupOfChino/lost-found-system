@@ -30,8 +30,8 @@ public class ArmorDS_Roland extends CustomCard {
     public static final String ID = "ArmorDS_Roland";
     public static final String IMG_PATH = "img/cards_Roland/ArmorDS_Roland.png";
 
-    public static final int BASEDAMAGE = 10;
-    public static final int UPGRADE_DAMAGE = 5;
+    public static final int BASEDAMAGE = 8;
+    public static final int UPGRADE_DAMAGE = 3;
 
 
     public ArmorDS_Roland() {

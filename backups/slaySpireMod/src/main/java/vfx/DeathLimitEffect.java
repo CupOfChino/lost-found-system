@@ -17,6 +17,7 @@ public class DeathLimitEffect extends AbstractGameEffect {
     private static final int FRAME_COUNT = 72;
     private static final TextureRegion[] frames = new TextureRegion[FRAME_COUNT];
     private final float x, y;
+    private final float playbackRate = BattleAnimationTiming.playbackRate();
 
     public DeathLimitEffect(AbstractCreature target) {
         duration = startingDuration = FRAME_COUNT / (float)FPS;
@@ -38,7 +39,7 @@ public class DeathLimitEffect extends AbstractGameEffect {
     }
 
     @Override public void update() {
-        duration -= Gdx.graphics.getDeltaTime();
+        duration -= Gdx.graphics.getDeltaTime() * playbackRate;
         isDone = duration <= 0;
     }
 

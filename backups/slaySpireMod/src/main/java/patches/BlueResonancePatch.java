@@ -27,8 +27,9 @@ public class BlueResonancePatch {
                     if (call.getClassName().equals(AbstractCard.class.getName()) && call.getMethodName().equals("use")) {
                         call.replace("{ patches.BlueResonance.Play previous = patches.BlueResonance.begin($0, $1, $2);"
                                 + " boolean hit = patches.BlueResonance.triggered($0);"
-                                + " try { if (hit) patches.BlueResonance.consumeCharge($1); $proceed($$); }"
-                                + " finally { patches.BlueResonance.restore(previous); }"
+                                + " roland.echo.EchoHooks.Play echo = roland.echo.EchoHooks.before($0); boolean completed = false;"
+                                + " try { if (hit) patches.BlueResonance.consumeCharge($1); $proceed($$); completed = true; }"
+                                + " finally { patches.BlueResonance.restore(previous); roland.echo.EchoHooks.finish(echo, $2, completed); }"
                                 + " if (hit) patches.BlueResonance.reward($1); }");
                     }
                 }

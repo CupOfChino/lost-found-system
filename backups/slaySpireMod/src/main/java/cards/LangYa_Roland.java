@@ -7,7 +7,7 @@ import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.actions.common.GainEnergyAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
+import vfx.RolandWeaponPose;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
@@ -77,9 +77,11 @@ public class LangYa_Roland extends CustomCard implements ResourceBonus.DurandalP
         // 添加多段攻击特效和伤害
         for (int i = 0; i < magicNumber; i++) {
             if (!m.isDeadOrEscaped()) {
+                RolandWeaponPose pose = i % 3 == 0 ? RolandWeaponPose.RANGA_SLASH
+                        : i % 3 == 1 ? RolandWeaponPose.RANGA_TURN : RolandWeaponPose.RANGA_THRUST;
                 String path = "img/effects_Roland/LangYa_Attack_" + (i % 3 + 1) + ".png";
-                addToTop(new VFXAction(new DurandalEffect(m, path), 0.2f));
-                addToBot(new DamageAction(m, new DamageInfo(p, hitDamage, this.damageTypeForTurn)));
+                addToBot(new VFXAction(new DurandalEffect(m, path), 0.2f));
+                addToBot(new DamageAction(m, pose.hit(p, hitDamage, this.damageTypeForTurn)));
             } else {
                 break;
             }

@@ -14,16 +14,27 @@ abstract class FadingSpriteEffect extends AbstractGameEffect {
     private static final Map<String, Texture> textures = new HashMap<>();
     private final Texture image;
     private final float x, y;
+    private boolean mirror;
 
     FadingSpriteEffect(AbstractCreature target, String path) {
         this(target, textures.computeIfAbsent(path, Texture::new));
+    }
+
+    FadingSpriteEffect(AbstractCreature target, String path, boolean mirror) {
+        this(target, path);
+        this.mirror = mirror;
+    }
+
+    static boolean playerFacingLeft() {
+        return com.megacrit.cardcrawl.dungeons.AbstractDungeon.player != null
+                && com.megacrit.cardcrawl.dungeons.AbstractDungeon.player.flipHorizontal;
     }
 
     FadingSpriteEffect(AbstractCreature target, Texture image) {
         this.image = image;
         x = target.hb.cX - image.getWidth() / 2f;
         y = target.hb.cY - image.getHeight() / 2f;
-        duration = startingDuration = 0.5f;
+        duration = startingDuration = BattleAnimationTiming.duration(.50f);
     }
 
     @Override public void update() {
@@ -34,7 +45,8 @@ abstract class FadingSpriteEffect extends AbstractGameEffect {
     @Override public void render(SpriteBatch sb) {
         float previous = sb.getPackedColor();
         sb.setColor(1f, 1f, 1f, Math.max(0f, duration / startingDuration));
-        sb.draw(image, x, y);
+        sb.draw(image, mirror ? x + image.getWidth() : x, y,
+                mirror ? -image.getWidth() : image.getWidth(), image.getHeight());
         sb.setColor(previous);
     }
 

@@ -21,7 +21,7 @@
 
   "BlueDance_Algaria": {
     "NAME": "澜·舞",
-    "DESCRIPTION": " 对所有敌人造成 !D! 点伤害 NL 将敌人的 roland:震颤 层数设为 !M! "
+    "DESCRIPTION": "对所有敌人造成 NL !D! 点伤害。 NL 将其 roland:震颤 层数设为 !M! 。"
   },
 
   "BlueTrails_Algaria": {

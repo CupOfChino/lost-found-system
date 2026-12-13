@@ -5,9 +5,6 @@ import com.megacrit.cardcrawl.cards.AbstractCard;
 
 public class CardsTagsEnum {
     @SpireEnum
-    public static AbstractCard.CardTags Memory;
-
-    @SpireEnum
     public static AbstractCard.CardTags GrantsBlueResonance;
 
     @SpireEnum

@@ -4,7 +4,7 @@ import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.*;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
+import vfx.RolandWeaponPose;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -68,7 +68,7 @@ public class OldMan_Roland extends CustomCard implements ResourceBonus.DurandalP
         power.addPage(currentCardID);
 
         // 主要伤害 + 格挡 + 抽牌
-        addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
+        addToTop(new DamageAction(m, RolandWeaponPose.OLD_BOYS.hit(p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));
         AbstractDungeon.actionManager.addToBottom(new GainBlockAction(p, p, this.block));
         addToBot(new DrawCardAction(p, 1));
 

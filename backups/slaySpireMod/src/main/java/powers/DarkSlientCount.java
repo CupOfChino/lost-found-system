@@ -113,8 +113,12 @@ public class DarkSlientCount extends AbstractPower {
         }
     }
 
+    public static boolean isWorkshopPage(String cardId) {
+        return DARK_SILENT_PAGE_CARDS.contains(cardId);
+    }
+
     public static boolean isUnplayedPage(AbstractCreature owner, String cardId) {
-        if (!DARK_SILENT_PAGE_CARDS.contains(cardId)) return false;
+        if (!isWorkshopPage(cardId)) return false;
         DarkSlientCount counter = (DarkSlientCount) owner.getPower(POWER_ID);
         return counter == null || counter.cardUsageMap.get(cardId) == 0;
     }

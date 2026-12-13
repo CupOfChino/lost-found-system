@@ -35,7 +35,7 @@ async function body(req) {
   try { return JSON.parse(Buffer.concat(chunks).toString()); } catch { throw fault(400,'无效的参数文件'); }
 }
 
-export function createEditor({projectRoot=defaultRoot, tempDir=process.env.SLAY_VFX_TEMP || 'D:/HuaweiMoveData/Users/huawei/Desktop/做mod图片素材/temp'}={}) {
+export function createEditor({projectRoot=defaultRoot, tempDir=process.env.SLAY_VFX_TEMP || path.join(projectRoot, 'temp')}={}) {
   const res = path.join(projectRoot,'src/main/resources');
   const config = path.join(res,'effects/combat-cues.properties');
   const furiosoDir = path.join(res,'img/effects_Roland/Furioso');
@@ -92,6 +92,7 @@ export function createEditor({projectRoot=defaultRoot, tempDir=process.env.SLAY_
         return json(200,await save(await body(req)));
       }
       if (req.method!=='GET') throw fault(405,'不支持的操作');
+      if (url.pathname==='/api/ready-mask') return send(200,'application/octet-stream',await readFile(path.join(furiosoDir,'ready-mask.frames')));
       if (url.pathname==='/api/furioso') return send(200,'application/json; charset=utf-8',await readFile(path.join(furiosoDir,'timeline.json')));
       const sheet=url.pathname.match(/^\/asset\/furioso-attack\/(\d+)$/);
       if(sheet){

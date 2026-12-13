@@ -26,8 +26,8 @@ public class ProcessingOfDelegations_Roland extends CustomCard {
     public static final String DESCRIPTION = cardStrings.DESCRIPTION;
     private static final String IMG_PATH = "img/cards_Roland/ProcessingOfDelegations_Roland.png";
 
-    private static final int DAMAGE = 10;
-    private static final int UPGRADE_DAMAGE = 5;
+    private static final int DAMAGE = 8;
+    private static final int UPGRADE_DAMAGE = 3;
 
     public ProcessingOfDelegations_Roland() {
         super(ID, NAME, IMG_PATH, 1, DESCRIPTION,
@@ -53,11 +53,6 @@ public class ProcessingOfDelegations_Roland extends CustomCard {
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        // 给目标添加 Hunting 状态
-        AbstractDungeon.actionManager.addToBottom(
-                new ApplyPowerAction(m, p, new Hunting(m), 1)
-        );
-
-        AbstractDungeon.actionManager.addToBottom(new ProcessingOfDelegationsAction(p, m, this.damage, 20));
+        addToBot(new ProcessingOfDelegationsAction(p, m, damage, 20));
     }
 }

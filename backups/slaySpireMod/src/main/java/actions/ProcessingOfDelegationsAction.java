@@ -24,23 +24,18 @@ public class ProcessingOfDelegationsAction extends AbstractGameAction {
         this.duration = 0.1F; // 动作持续时间
     }
 
-    @Override
-    public void update() {
-        if (this.duration == 0.1F && this.target != null && !this.target.isDeadOrEscaped()) {
-            // 显示攻击特效
-            AbstractDungeon.effectList.add(new FlashAtkImgEffect(this.target.hb.cX, this.target.hb.cY, AttackEffect.SLASH_HORIZONTAL));
-            // 对目标造成伤害
-            this.target.damage(new DamageInfo(player, this.damage, DamageInfo.DamageType.NORMAL));
-
-            // 检查目标是否已经被此次攻击击杀并且拥有 Hunting 状态
-            if ((this.target.currentHealth <= 0 || this.target.isDying) && this.target.hasPower(Hunting.POWER_ID)) {
-                // 如果目标死亡，则增加金币
-                player.gainGold(goldIncrease);
-                for (int i = 0; i < goldIncrease; i++) {
-                    AbstractDungeon.effectList.add(new GainPennyEffect(player, target.hb.cX, target.hb.cY, player.hb.cX, player.hb.cY, true));
-                }
-            }
+    @Override public void update() {
+        isDone = true;
+        if (target == null || target.isDeadOrEscaped()) return;
+        roland.echo.EchoView.mark(target);
+        AbstractDungeon.effectList.add(new FlashAtkImgEffect(target.hb.cX, target.hb.cY, AttackEffect.SLASH_DIAGONAL));
+        target.damage(new DamageInfo(player, damage, DamageInfo.DamageType.NORMAL));
+        if (target.currentHealth <= 0 || target.isDying) {
+            player.gainGold(goldIncrease);
+            for (int i = 0; i < goldIncrease; i++)
+                AbstractDungeon.effectList.add(new GainPennyEffect(player, target.hb.cX, target.hb.cY, player.hb.cX, player.hb.cY, true));
+        } else {
+            addToTop(new com.megacrit.cardcrawl.actions.common.ApplyPowerAction(target, player, new Hunting(target), 1));
         }
-        this.isDone = true;
     }
 }

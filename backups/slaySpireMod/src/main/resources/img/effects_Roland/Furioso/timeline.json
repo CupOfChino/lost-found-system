@@ -1,6 +1,7 @@
 {
-  "duration": 3.8,
-  "shots": [0.065, 0.21, 0.345],
+  "duration": 3.37,
+  "impactClips": [null, null, null, null, null, null, "WHEELS", null, null, null, "RISING", "FALLING"],
+  "shots": [0.033, 0.153, 0.269],
   "shotDuration": 0.115,
   "poses": [
     [2, 2, 314, 236, 88, 1],
@@ -62,24 +63,24 @@
   "mookPose": 4,
   "mookEndTime": 0.55,
   "beats": [
-    {"time": 0, "pose": 0, "side": -9, "travel": 0.0, "mirror": false},
-    {"time": 0.17, "pose": 1, "side": -9, "travel": 0.0, "mirror": false},
-    {"time": 0.3, "pose": 0, "side": -9, "travel": 0.0, "mirror": false},
-    {"time": 0.44, "pose": 2, "side": -1.6, "travel": 0.039, "mirror": false},
-    {"time": 0.585, "pose": 3, "side": -0.92, "travel": 0.025, "mirror": false},
-    {"time": 0.74, "pose": 10, "side": 1.62, "travel": 0.03, "mirror": false},
-    {"time": 0.88, "pose": 4, "side": 1.1, "travel": 0.043, "mirror": false},
-    {"time": 1.07, "pose": 5, "side": 0.85, "travel": 0.033, "mirror": false},
-    {"time": 1.39, "pose": 5, "side": -1.18, "travel": 0.039, "mirror": true},
-    {"time": 1.67, "pose": 8, "side": -1.24, "travel": 0.035, "mirror": true},
-    {"time": 1.91, "pose": 9, "side": -1.12, "travel": 0.035, "mirror": true},
-    {"time": 2.12, "pose": 6, "side": -1.35, "travel": 0.031, "mirror": false},
-    {"time": 2.55, "pose": 7, "side": 1.35, "travel": 0.036, "mirror": false},
-    {"time": 2.72, "pose": 4, "side": 1.7, "travel": 0.066, "mirror": false},
-    {"time": 2.87, "pose": 4, "side": 2.55, "travel": 0.086, "mirror": false},
-    {"time": 3.05, "pose": 11, "side": 0.75, "travel": 0.041, "mirror": false},
-    {"time": 3.32, "pose": 11, "side": -1.04, "travel": 0.043, "mirror": true},
-    {"time": 3.57, "pose": 11, "side": 1.22, "travel": 0.041, "mirror": false}
+    {"time": 0, "pose": 0, "side": -9, "travel": 0, "mirror": false, "strike": 0.033, "angle": 0, "curve": 0},
+    {"time": 0.125, "pose": 1, "side": -9, "travel": 0, "mirror": false, "strike": 0.153, "angle": 0, "curve": 0},
+    {"time": 0.24, "pose": 0, "side": -9, "travel": 0, "mirror": false, "strike": 0.269, "angle": 0, "curve": 0},
+    {"time": 0.36, "pose": 2, "side": -1.6, "travel": 0, "mirror": false, "strike": 0.388, "angle": -4, "curve": 0},
+    {"time": 0.495, "pose": 3, "side": -0.92, "travel": 0, "mirror": false, "strike": 0.522, "angle": 6, "curve": 0},
+    {"time": 0.64, "pose": 10, "side": 1.62, "travel": 0, "mirror": false, "impactAt": 0.667, "strike": 0.667, "angle": 56, "curve": -78},
+    {"time": 0.795, "pose": 4, "side": 1.1, "travel": 0, "mirror": false, "strike": 0.895, "angle": 0, "curve": 0},
+    {"time": 0.96, "pose": 5, "side": 0.85, "travel": 0, "mirror": false, "strike": 0.988, "angle": 12, "curve": -41},
+    {"time": 1.14, "pose": 5, "side": -1.18, "travel": 0, "mirror": true, "strike": 1.168, "angle": 169, "curve": 45},
+    {"time": 1.315, "pose": 8, "side": -1.24, "travel": 0, "mirror": true, "strike": 1.348, "angle": 48, "curve": -112},
+    {"time": 1.47, "pose": 9, "side": -1.12, "travel": 0, "mirror": true, "strike": 1.504, "angle": -38, "curve": 104},
+    {"time": 1.655, "pose": 6, "side": -1.35, "travel": 0, "mirror": false, "impactAt": 1.748, "strike": 1.748, "angle": -90, "curve": 0},
+    {"time": 2.015, "pose": 7, "side": 1.35, "travel": 0, "mirror": false, "strike": 2.042, "angle": -18, "curve": -42},
+    {"time": 2.185, "pose": 4, "side": 1.7, "travel": 0, "mirror": false, "strike": 2.285, "angle": 0, "curve": 0},
+    {"time": 2.325, "pose": 4, "side": 2.55, "travel": 0, "mirror": false, "strike": 2.38, "angle": 0, "curve": 0},
+    {"time": 2.52, "pose": 11, "side": 0.75, "travel": 0, "mirror": false, "impactAt": 2.547, "strike": 2.547, "angle": -132, "curve": -84},
+    {"time": 2.703, "pose": 11, "side": -1.04, "travel": 0, "mirror": true, "impactAt": 2.73, "strike": 2.73, "angle": -44, "curve": 88},
+    {"time": 2.977, "pose": 11, "side": 1.22, "travel": 0, "mirror": false, "impactAt": 3.007, "strike": 3.007, "angle": -123, "curve": -131}
   ],
   "attackSheets": ["strikes-0.png", "strikes-1.png"],
   "attacks": [
@@ -87,7 +88,7 @@
     null,
     {
       "contactX": 365,
-      "foot": [[0, -13, 0, 0], [0.13, -11, 0, 0], [0.32, 13, 2, 0], [0.51, 17, 2, 0], [0.78, 4, 0, 0], [1, 0, 0, 0]],
+      "foot": [[0, 0, 0, 0], [1, 0, 0, 0]],
       "frames": [
         [0, 1629, 364, 1, 1, -70, -100],
         [1, 1272, 2, 210, 13, 173, 76],
@@ -109,7 +110,7 @@
     },
     {
       "contactX": 326,
-      "foot": [[0, -5, 0, 0], [0.28, 19, 2, 0], [0.48, 25, 1, 0], [0.73, 9, 0, 0], [1, 0, 0, 0]],
+      "foot": [[0, 0, 0, 0], [1, 0, 0, 0]],
       "frames": [
         [0, 1629, 364, 1, 1, -70, -100],
         [0, 1272, 1415, 172, 14, 159, 76],
@@ -133,7 +134,7 @@
     null,
     {
       "contactX": 394,
-      "foot": [[0, -12, 0, 13], [0.17, -15, 8, 28], [0.28, -6, 13, 38], [0.42, 3, 0, 0], [0.52, 3, 0, 0], [0.72, 0, 3, 2], [1, 0, 0, 0]],
+      "foot": [[0, 0, 0, 0], [1, 0, 0, 0]],
       "frames": [
         [0, 1629, 364, 1, 1, -70, -100],
         [0, 1629, 364, 1, 1, -70, -100],

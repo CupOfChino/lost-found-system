@@ -140,8 +140,11 @@ public class CombatCuePatches {
                             && (call.getMethodName().equals("renderDescription") || call.getMethodName().equals("renderDescriptionCN"))) {
                         call.replace("{ int old = $0.damage; boolean modified = $0.isDamageModified;"
                                 + " int preview = patches.CombatCuePatches.previewDamage($0);"
+                                + " float x0=$0.current_x; float y0=$0.current_y; float s0=$0.drawScale;"
                                 + " try { if (old != preview) { $0.damage = preview; $0.isDamageModified = preview != $0.baseDamage; }"
-                                + " $proceed($$); } finally { $0.damage = old; $0.isDamageModified = modified; } }");
+                                + " patches.CardArtLayout.fitRules($0); $proceed($$); } finally {"
+                                + " $0.current_x=x0; $0.current_y=y0; $0.drawScale=s0;"
+                                + " $0.damage = old; $0.isDamageModified = modified; } }");
                     }
                 }
             };

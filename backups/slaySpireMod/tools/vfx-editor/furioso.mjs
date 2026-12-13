@@ -4,6 +4,10 @@ import {drawMookCut} from './mook.mjs';
 const home={x:190,y:383},target={x:580,y:392,width:156,height:220};
 const scale=.73,stride=108,attackY=home.y+(target.y-home.y)*.75;
 const mookScale=Math.max(.86,Math.min(1.55,Math.max(target.width/240,target.height/213)));
+const impactSize=1.25*Math.min(505,Math.max(355,target.height*1.70));
+const impactSpan=416, impactPad=48;
+const impactFrames={RISING:32,FALLING:32,WHEELS:20};
+export function previewDuration(board){return board.duration;}
 const mix=(a,b,u)=>a+(b-a)*u;
 const unit=x=>Math.max(0,Math.min(1,x));
 const cameras=new WeakMap();
@@ -83,16 +87,18 @@ function pose(c,images,board,beat,point,alpha,progress){
     c.translate(dx,-up);
     const frame=attack.frames[attackFrame(attack,progress)];
     const [sheet,x,y,fw,fh,fx,fy]=frame;
-    c.drawImage(images.attackSheets[sheet],x,y,fw,fh,fx-ax,fy+ay-h,fw,fh);
+    if(!board.impactClips[beat.pose])c.drawImage(images.attackSheets[sheet],x,y,fw,fh,fx-ax,fy+ay-h,fw,fh);
     c.rotate(-angle*Math.PI/180);
     c.drawImage(images.furiosoPoses,sx,sy,w,h,-ax,ay-h,w,h);
+    if(board.impactClips[beat.pose]==='WHEELS'&&progress>=.35)c.drawImage(images.weaponInk,sx,sy,w,h,-ax,ay-h,w,h);
     c.restore();return;
   }
   c.translate(-ax,ay-h);
   const pivot=board.outerPivots[beat.pose],reveal=board.reveals[beat.pose];
-  const showTrail=progress!==null&&beat.pose!==board.mookPose;
+  const showTrail=progress!==null&&beat.pose>1&&beat.pose!==board.mookPose&&!board.impactClips[beat.pose];
   if(showTrail)trail(c,images.furiosoEdge,board.edgeRects[beat.pose],pivot,reveal,progress,board.edgePad);
   c.drawImage(images.furiosoPoses,sx,sy,w,h,0,0,w,h);
+  if(progress!==null&&board.impactClips[beat.pose])c.drawImage(images.weaponInk,sx,sy,w,h,0,0,w,h);
   if(showTrail)trail(c,images.furiosoOuter,board.poses[beat.pose],pivot,reveal,progress,0);
   c.restore();
 }
@@ -123,6 +129,9 @@ function fitCamera(images,board){
   }
   const shot=images.workshopShot,centerY=target.y-target.height/2;
   include(target.x-shot.width/2,centerY-shot.height/2);include(target.x+shot.width/2,centerY+shot.height/2);
+  // 连斩从目标两边交替出手，给放大的刃光和地面冲击都留足取景范围。
+  include(target.x-impactSize*(251+impactPad)/320,centerY-impactSize*(157+impactPad)/320);
+  include(target.x+impactSize*(251+impactPad)/320,Math.max(centerY+impactSize*(163+impactPad)/320,target.y+impactSize*(66+impactPad)/320));
   board.beats.forEach((beat,i)=>{
     const [, ,w,h,ax,ay]=board.poses[beat.pose];
     const from=position(board,board.beats[Math.max(0,i-1)]),to=position(board,beat),sign=beat.mirror?-1:1;
@@ -164,26 +173,111 @@ export function drawFurioso(c,images,board,seconds){
   c.save();c.translate(target.x,target.y);c.scale(-scale,scale);
   c.drawImage(images.mookTarget,-256,-435);c.restore();
 
-  const index=currentBeat(board,seconds),beat=board.beats[index],previous=board.beats[Math.max(0,index-1)];
-  const from=position(board,previous),to=position(board,beat);
-  const u=beat.travel?unit((seconds-beat.time)/beat.travel):1;
-  const eased=u*u*(3-2*u);
-  const at=v=>({x:mix(from.x,to.x,v),y:mix(from.y,to.y,v)});
-  if(u<1&&Math.abs(to.x-from.x)>50){
-    for(let j=2;j>=1;j--)pose(c,images,board,beat,at(Math.max(0,eased-j*.17)),.22/j,null);
-  }
-  const next=board.beats[index+1]?.time??board.duration;
-  const progress=board.attacks?.[beat.pose]?unit((seconds-beat.time)/(next-beat.time)):swingProgress(board,index,seconds);
-  pose(c,images,board,beat,at(eased),1,progress);
-  if(beat.pose===board.mookPose)drawMookCut(c,target.x,target.y-target.height/2,mookScale,progress*board.mookEndTime,true);
-
-  const gun=images.workshopShot;
-  for(const start of board.shots){
-    const age=seconds-start;
-    if(age<0||age>=board.shotDuration)continue;
-    c.globalAlpha=Math.min(1,age/.022);
-    c.drawImage(gun,target.x-gun.width/2,target.y-target.height/2-gun.height/2);
+  if(seconds<board.duration)drawActor(c,images,board,seconds);
+  else c.drawImage(images.roland,home.x-images.roland.width*scale/2,home.y-(images.roland.height-5)*scale,
+    images.roland.width*scale,images.roland.height*scale);
+  // 与实战相同的命中起点和收光时限，常规书页图集保持原速。
+  for(const beat of board.beats){
+    const clip=board.impactClips[beat.pose];
+    if(!clip)continue;
+    const last=beat===board.beats.at(-1);
+    const life=last?.36:clip==='WHEELS'?.27:.164,k=(seconds-beat.strike)/life;
+    if(k<0||k>=1)continue;
+    const frame=Math.min(impactFrames[clip]-1,Math.floor(k*(clip==='WHEELS'?.49:.78)*40+.00001));
+    const ground=clip==='WHEELS',size=impactSize*impactSpan/320;
+    c.save();c.translate(target.x,ground?target.y:target.y-target.height/2);
+    c.globalAlpha=(ground||last?1:.41)*(1-smooth((k-.42)/.58));
+    if(position(board,beat).x>target.x)c.scale(-1,1);
+    c.drawImage(images[clip],frame%6*320,Math.floor(frame/6)*320,320,320,
+      -(impactPad+(ground?173:251))*size/impactSpan,-(impactPad+(ground?254:157))*size/impactSpan,size,size);
+    c.restore();
   }
   c.restore();
 }
 
+function scratch(c,x,y,u,v,width,color,alpha){
+  if(alpha<=0||width<=0)return;
+  const angle=Math.atan2(v-y,u-x),r=width/2,dx=r*Math.sin(angle),dy=r*Math.cos(angle);
+  c.save();c.fillStyle=color;c.globalAlpha*=alpha;
+  c.beginPath();c.moveTo(x,y);c.lineTo((x+u)/2+dx,(y+v)/2-dy);
+  c.lineTo(u,v);c.lineTo((x+u)/2-dx,(y+v)/2+dy);c.fill();c.restore();
+}
+
+const smooth=t=>unit(t)**2*(3-2*unit(t));
+const out=t=>1-(1-unit(t))**3;
+function contact(c,x,y,w,angle,a,seed){
+  if(a<=0)return;
+  c.save();c.translate(x,y);c.rotate(-angle*Math.PI/180);
+  c.globalAlpha*=a;
+  const light=c.createRadialGradient(0,0,0,0,0,w);
+  light.addColorStop(0,'white');light.addColorStop(.25,'#a8def66e');light.addColorStop(1,'#83d0ff00');
+  c.fillStyle=light;c.fillRect(-w,-w,2*w,2*w);
+  scratch(c,-w,0,w,0,w*.065,'white',1);scratch(c,0,-w*.48,0,w*.48,w*.052,'white',1);
+  for(let i=0;i<13;i++){
+    const theta=i*2.4+seed,dist=w*(1.3-a)*(.45+(i%5)*.32);
+    const dx=Math.cos(theta),dy=Math.sin(theta);
+    scratch(c,dx*dist,dy*dist,dx*(dist+w*.3),dy*(dist+w*.3),scale*(i%3?2:5),i%3?'#d6f6ff':'#080911',1);
+  }
+  c.restore();
+}
+
+function arc(c,x,y,length,angle,bend,width,t){
+  const head=.53+.47*out(t*4.2),tail=.79*smooth((t-.18)/.88);
+  c.save();c.translate(x,y);c.rotate(-angle*Math.PI/180);
+  for(const [size,dy,color] of [[1.55,0,'#080911'],[.68,0,'#6c9bb8'],[.32,0,'#fff'],[.065,-.73,'#c3edff'],[.08,.73,'#c3edff']]){
+    c.fillStyle=color;c.beginPath();
+    for(const side of [-1,1])for(let k=0;k<=20;k++){
+      const q=side<0?k/20:1-k/20,u=2*mix(tail,head,q)-1;
+      const m=4*bend*u/length,r=side*width*size*.5*Math.sin(q*Math.PI)*(.58+.8*q)/Math.sqrt(1+m*m);
+      c.lineTo(length*u/2+m*r,dy*width-bend*u*u+r);
+    }
+    c.fill();
+  }
+  c.restore();
+}
+
+function drawActor(c,images,board,seconds){
+  const index=currentBeat(board,seconds),beat=board.beats[index],previous=board.beats[Math.max(0,index-1)];
+  const from=position(board,previous),to=position(board,beat),age=seconds-beat.time;
+  if(age<.085 && Math.abs(to.x-from.x)>65*scale){
+    pose(c,images,board,previous,from,.25*(1-out(age/.085)),null);
+    for(let j=0;j<5;j++){
+      const y=(49+27*j)*scale;
+      scratch(c,from.x,from.y-y,to.x,to.y-y+8,scale*(12-2*j),'#080911',.74*(1-smooth(age/.085)));
+      scratch(c,from.x,from.y-y+2,to.x,to.y-y+10,scale*1.4,'#c3edff',.8*(1-smooth(age/.085)));
+    }
+  }
+  const next=board.beats[index+1]?.time??board.duration;
+  const progress=board.attacks?.[beat.pose]?unit(age/(next-beat.time)):swingProgress(board,index,seconds);
+  pose(c,images,board,beat,to,1,progress);
+  const x=target.x,y=target.y-target.height/2;
+  if(beat.pose===board.mookPose)drawMookCut(c,x,y,mookScale,progress*board.mookEndTime,true);
+  for(let j=Math.max(0,index-3);j<=index;j++){
+    const hit=board.beats[j],elapsed=seconds-hit.strike;
+    if(elapsed<0||hit.pose===board.mookPose)continue;
+    if(j<3){
+      if(elapsed>=.145)continue;
+      const a=1-smooth(elapsed/.137),gun=images.workshopShot;
+      const tx=x+scale*(j-1)*26,ty=y-scale*(j===0?19:j===1?-21:1);
+      c.save();c.translate(tx,ty);c.rotate((1-j)*21*Math.PI/180);
+      const k=(.17+.39*out(elapsed/.052))*scale*(j===2?1.2:1);
+      c.scale(k,k);c.globalAlpha=.91*a;c.drawImage(gun,-348,-205);c.restore();
+      contact(c,tx,ty,scale*100,(j-1)*25,a,j);continue;
+    }
+    const last=j===board.beats.length-1,ground=hit.pose===6,thrust=hit.pose===2||hit.pose===3;
+    const life=last?.36:ground?.266:thrust?.129:.181,t=elapsed/life;
+    if(t>=1)continue;
+    const size=scale*(last?1.48:ground?1.2:thrust?.84:1),a=1-smooth((t-.14)/.86);
+    const cy=ground?target.y-15*scale:y+(thrust?(hit.pose===2?11:-10)*scale:0);
+    c.save();c.globalAlpha=a;
+    if(ground){
+      for(const sign of [-1,1])scratch(c,x,cy,x+sign*scale*(24+247*out(t*2.8)),cy-4*scale,8*scale,'white',a);
+    }else{
+      const width=(thrust?18:33)*size*(1-.59*t);
+      arc(c,x,cy,(thrust?482:432)*size,hit.angle,hit.curve*scale,width,t);
+      if(hit.pose===7)arc(c,x,cy+24*scale,360*scale,hit.angle+19,-hit.curve*scale*.66,width*.84,t);
+    }
+    contact(c,x,cy,(63+72*out(t*3))*size,hit.angle,1-smooth(t*1.82),j);
+    c.restore();
+  }
+}

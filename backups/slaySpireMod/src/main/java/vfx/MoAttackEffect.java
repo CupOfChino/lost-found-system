@@ -22,6 +22,8 @@ import java.nio.IntBuffer;
 public class MoAttackEffect extends AbstractGameEffect {
     public static final float IMPACT = .34f;
     public static final float END = .90f;
+    // 先按原有上下限适配体型，再统一放大裂隙、刀线及战场取景范围。
+    private static final float MAGNIFICATION = 1.5f;
     private static final int TEXTURE_SIZE = 768;
     // 逆时针排列。相邻三角共用原画的一条切缝。
     private static final float[] X = {146, 106, 26, -90, -148, -119, -35, 78};
@@ -31,9 +33,11 @@ public class MoAttackEffect extends AbstractGameEffect {
     private static Texture capture;
     private static final IntBuffer viewport = BufferUtils.newIntBuffer(16);
     private float x, y, scale;
+    private float facing = 1f;
     private final float[] vertices = new float[20];
     private final Vector3 corner = new Vector3();
     private final Matrix4 screen = new Matrix4();
+    private final float playbackRate = BattleAnimationTiming.playbackRate();
     private float pixelX, pixelY, stepXX, stepXY, stepYX, stepYY;
     private int copyX, copyY, copyWidth, copyHeight;
 
@@ -41,13 +45,18 @@ public class MoAttackEffect extends AbstractGameEffect {
         this(target.hb.cX, target.hb.cY, targetScale(target));
     }
 
+    public MoAttackEffect(AbstractMonster target, boolean mirrored) {
+        this(target);
+        facing = mirrored ? -1f : 1f;
+    }
+
     private static float targetScale(AbstractMonster target) {
-        return MathUtils.clamp(Math.max(target.hb.width/240f, target.hb.height/213f),
+        return MAGNIFICATION * MathUtils.clamp(Math.max(target.hb.width/240f, target.hb.height/213f),
                 .86f*Settings.scale, 1.55f*Settings.scale);
     }
 
     public MoAttackEffect(float targetX, float targetY) {
-        this(targetX, targetY, Settings.scale);
+        this(targetX, targetY, MAGNIFICATION * Settings.scale);
     }
 
     private MoAttackEffect(float x, float y, float scale) {
@@ -56,7 +65,7 @@ public class MoAttackEffect extends AbstractGameEffect {
     }
 
     @Override public void update() {
-        duration-=Gdx.graphics.getDeltaTime();
+        duration-=Gdx.graphics.getDeltaTime() * playbackRate;
         isDone=duration<=0f;
     }
 
@@ -132,7 +141,7 @@ public class MoAttackEffect extends AbstractGameEffect {
     }
 
     private void vertex(int i,float localX,float localY,float color,float u,float v) {
-        vertices[i]=x+localX*scale; vertices[i+1]=y+localY*scale;
+        vertices[i]=x+localX*scale*facing; vertices[i+1]=y+localY*scale;
         vertices[i+2]=color; vertices[i+3]=u; vertices[i+4]=v;
     }
 
@@ -146,8 +155,8 @@ public class MoAttackEffect extends AbstractGameEffect {
         pixelX=vx+(corner.x+1f)*vw*.5f; pixelY=vy+(corner.y+1f)*vh*.5f;
         // 正交战斗相机。按两条基向量处理缩放、旋转以及离屏预览的视口。
         float sx=scale*vw*.5f,sy=scale*vh*.5f;
-        stepXX=screen.val[Matrix4.M00]*sx; stepYX=screen.val[Matrix4.M01]*sx;
-        stepXY=screen.val[Matrix4.M10]*sy; stepYY=screen.val[Matrix4.M11]*sy;
+        stepXX=screen.val[Matrix4.M00]*sx*facing; stepYX=screen.val[Matrix4.M01]*sx;
+        stepXY=screen.val[Matrix4.M10]*sy*facing; stepYY=screen.val[Matrix4.M11]*sy;
         float halfW=Math.abs(stepXX)*150+Math.abs(stepYX)*122+2;
         float halfH=Math.abs(stepXY)*150+Math.abs(stepYY)*122+2;
         copyX=Math.max(vx,MathUtils.floor(pixelX-halfW));

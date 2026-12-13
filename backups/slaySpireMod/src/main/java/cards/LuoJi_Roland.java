@@ -1,18 +1,11 @@
 package cards;
 
-import actions.BackHideAction;
-import actions.HideAction;
 import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
-import com.megacrit.cardcrawl.actions.animations.VFXAction;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
-import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.actions.common.DamageAllEnemiesAction;
-import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
@@ -22,9 +15,9 @@ import com.megacrit.cardcrawl.powers.VulnerablePower;
 import roland.patches.AbstractCardEnum;
 import powers.DarkSlientCount;
 import powers.Durandal_Erupt;
-import powers.MemoryCount;
-import vfx.LoJiRolandEffect;
 import vfx.LuoJiAttackEffect;
+import characters.Roland;
+import vfx.RolandWeaponPose;
 
 public class LuoJi_Roland extends CustomCard implements ResourceBonus.DurandalPage {
     @Override
@@ -89,25 +82,26 @@ public class LuoJi_Roland extends CustomCard implements ResourceBonus.DurandalPa
             }
         }
 
-        // 添加自定义动画效果和伤害逻辑
-        addToBot(new AbstractGameAction() {
-            @Override
-            public void update() {
-                calculateCardDamage(null);
-                java.util.List<AbstractMonster> enemies = AbstractDungeon.getCurrRoom().monsters.monsters;
-                for (int hit = 0; hit < magicNumber; hit++) {
-                    for (int i = 0; i < enemies.size(); i++) {
-                        AbstractMonster enemy = enemies.get(i);
-                        if (!enemy.isDeadOrEscaped()) {
-                            DamageInfo shot = new DamageInfo(p, multiDamage[i], damageTypeForTurn);
-                            addToTop(new DamageAction(enemy, shot));
-                            addToTop(new VFXAction(new LuoJiAttackEffect(enemy), 0.1F));
+        // 每发只有一个全体伤害动作；前置易伤已经结算，下一发会重新读取存活目标。
+        for (int hit = 0; hit < magicNumber; hit++) {
+            final RolandWeaponPose pose = hit == magicNumber - 1 ? RolandWeaponPose.RIFLE
+                    : hit % 2 == 0 ? RolandWeaponPose.PISTOL_A : RolandWeaponPose.PISTOL_B;
+            addToBot(new AbstractGameAction() {
+                @Override public void update() {
+                    if (!AbstractDungeon.getMonsters().areMonstersBasicallyDead()) {
+                        if (p instanceof Roland) ((Roland) p).playWeaponAttack(pose);
+                        calculateCardDamage(null);
+                        for (AbstractMonster enemy : AbstractDungeon.getMonsters().monsters) {
+                            if (!enemy.isDeadOrEscaped()) {
+                                AbstractDungeon.effectList.add(new LuoJiAttackEffect(enemy));
+                            }
                         }
+                        addToTop(new DamageAllEnemiesAction(p, multiDamage, damageTypeForTurn, AttackEffect.NONE, true));
                     }
+                    isDone = true;
                 }
-                isDone = true;
-            }
-        });
+            });
+        }
     }
 
     @Override

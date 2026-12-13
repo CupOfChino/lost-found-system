@@ -75,7 +75,9 @@
   "roland:Hunting": {
     "NAME": "Assigned Target",
     "DESCRIPTIONS": [
-      "Take #b+3~6 more damage from attacks."
+      "Each hit by Roland or an Echo deals #b",
+      " more damage and grants #b",
+      " Durandal."
     ]
   },
 
@@ -104,8 +106,8 @@
   "roland:RemnantsPast": {
     "NAME": "Echoes of the Past",
     "DESCRIPTIONS": [
-      "Each time you play a #yMemory card, draw #b ",
-      " cards."
+      "Gain #b",
+      " additional Echo slots. Duplicates trigger Reprise."
     ]
   },
 
@@ -167,17 +169,12 @@
   "roland:Death_power": {
     "NAME": "Life and Death Threshold",
     "DESCRIPTIONS": [
-      "Subsequent uses of #b ",
-      " copies of *Memory - Shi Association have a 4% chance to deal 4 or 444 damage, otherwise deal 44 damage."
+      "The next #b",
+      " Boundary of Death rolls start at 92% for 44 damage."
     ]
   },
 
-  "roland:MemoryCount": {
-    "NAME": "Memory Count",
-    "DESCRIPTIONS": [
-      "Energy required for some cards."
-    ]
-  },
+
 
   "roland:Smoke": {
     "NAME": "Smoke",

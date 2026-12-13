@@ -1,4 +1,5 @@
 package actions;
+import characters.Algaria;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.cards.DamageInfo;
@@ -31,7 +32,7 @@ public class CounterAttackAction extends AbstractGameAction {
         DamageInfo counterDamageInfo = new DamageInfo(source, damageAmount, DamageInfo.DamageType.THORNS);
 
         AbstractDungeon.actionManager.addToTop(
-                new DamageAction(target, counterDamageInfo, AttackEffect.SLASH_HORIZONTAL)
+                new DamageAction(target, counterDamageInfo, source instanceof Algaria ? AttackEffect.NONE : AttackEffect.SLASH_HORIZONTAL)
         );
 
         isDone = true;

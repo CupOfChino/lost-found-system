@@ -55,10 +55,7 @@ public class Lies extends AbstractPower {
     }
 
     private void randomizeHandCardCosts() {
-        //
-        for (AbstractCard c : AbstractDungeon.player.hand.group) {
-            addToBot(new RandomCardCostAction());
-        }
+        addToBot(new RandomCardCostAction());
     }
 
     @Override

@@ -6,7 +6,7 @@ import com.megacrit.cardcrawl.actions.animations.VFXAction;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.evacipated.cardcrawl.mod.stslib.actions.common.DamageCallbackAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
+import vfx.RolandWeaponPose;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
@@ -87,7 +87,7 @@ public class ALS_Roland extends CustomCard implements ResourceBonus.DurandalPage
         if (m == null || m.isDeadOrEscaped()) return;
         for (int i = 0; i < 2; i++) {
             addToBot(new VFXAction(new DurandalEffect(m, "img/effects_Roland/ALS_Attack.png"), 0.2f));
-            addToBot(new DamageCallbackAction(m, new DamageInfo(p, damage, damageTypeForTurn),
+            addToBot(new DamageCallbackAction(m, RolandWeaponPose.ALLAS.hit(p, damage, damageTypeForTurn),
                     AbstractGameAction.AttackEffect.NONE, dealt -> {
                 if (dealt <= 0 || m.isDeadOrEscaped()) return;
                 if (reduceStrength)

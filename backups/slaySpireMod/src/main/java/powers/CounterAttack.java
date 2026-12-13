@@ -65,6 +65,7 @@ public class CounterAttack extends AbstractPower {
             }
 
             int counterDamage = this.amount;
+            if (counterDamage > 0) CounterAttackEffect.playAttackAnimation(owner);
 
             if (owner.hasPower("roland:Revenge")) {
                 counterDamage = MathUtils.floor(this.amount * 1.5f); // 向下取整
@@ -72,7 +73,7 @@ public class CounterAttack extends AbstractPower {
 
             // 添加反击动作
             addToTop(new CounterAttackAction(owner, attacker, counterDamage));
-            AbstractDungeon.effectsQueue.add(new CounterAttackEffect(attacker));
+            AbstractDungeon.effectsQueue.add(new CounterAttackEffect(owner, attacker));
             // 消耗部分层数
             if (this.amount > 0) {
                 if (this.amount >= damageAmount) {

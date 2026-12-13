@@ -57,7 +57,9 @@ export function drawMook(c,images,time){
 export function drawMookCut(c,cx,cy,scale,time,hold){
   if(time<0||(!hold&&time>=.90))return;
   const opening=limit((time-.34)/.062)*(hold?1:limit((.73-time)/.22));
-  c.save();c.translate(cx,cy);c.scale(scale,-scale);
+  // 单卡和连击的裂隙、飞片与取景共用游戏里的 1.5 倍倍率。
+  const size=scale*1.5;
+  c.save();c.translate(cx,cy);c.scale(size,-size);
   if(opening>0)sliceTarget(c,opening);
   if(time<.32){
     const focus=1-time/.32,reach=12+89*focus*focus;

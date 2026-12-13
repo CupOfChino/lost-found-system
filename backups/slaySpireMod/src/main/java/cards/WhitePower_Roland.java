@@ -31,7 +31,7 @@ public class WhitePower_Roland extends CustomCard {
     public static final int BASE_MAGIC = 3;
 
     public WhitePower_Roland() {
-        super(ID, NAME, IMG_PATH, 1, DESCRIPTION, CardType.SKILL, AbstractCardEnum.Roland_COLOR, CardRarity.UNCOMMON, CardTarget.SELF);
+        super(ID, NAME, IMG_PATH, 1, DESCRIPTION, CardType.SKILL, AbstractCardEnum.Roland_COLOR, CardRarity.SPECIAL, CardTarget.SELF);
         this.baseMagicNumber = BASE_MAGIC;
         this.magicNumber = this.baseMagicNumber;
         this.exhaust = true;

@@ -10,11 +10,11 @@ import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import com.megacrit.cardcrawl.vfx.combat.CleaveEffect;
+import vfx.BlueDanceEffect;
+import vfx.BattleAnimationTiming;
 import roland.patches.AbstractCardEnum;
 import powers.Vibrate;
 
@@ -55,11 +55,7 @@ public class BlueDance_Algaria extends CustomCard {
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
         addToBot(new SFXAction("ATTACK_HEAVY"));
-        if (Settings.FAST_MODE) {
-            addToBot(new VFXAction(new CleaveEffect()));
-        } else {
-            addToBot(new VFXAction(new CleaveEffect(), 0.2F));
-        }
+        addToBot(new VFXAction(new BlueDanceEffect(), BattleAnimationTiming.duration(.065f)));
         addToBot(new DamageAllEnemiesAction(AbstractDungeon.player,
                 DamageInfo.createDamageMatrix(this.damage, true), DamageInfo.DamageType.THORNS, AbstractGameAction.AttackEffect.NONE));
         for (AbstractMonster monster : AbstractDungeon.getCurrRoom().monsters.monsters) {

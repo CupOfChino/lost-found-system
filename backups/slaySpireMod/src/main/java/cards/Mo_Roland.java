@@ -5,7 +5,7 @@ import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.animations.VFXAction;
 import com.megacrit.cardcrawl.actions.common.*;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
+import vfx.RolandWeaponPose;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
@@ -14,6 +14,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import roland.patches.AbstractCardEnum;
 import powers.DarkSlientCount;
+import vfx.BattleAnimationTiming;
 import vfx.MoAttackEffect;
 
 import java.util.List;
@@ -74,9 +75,10 @@ public class Mo_Roland extends CustomCard implements ResourceBonus.DurandalPage 
         power.addPage(currentCardID);
 
         // 先排伤害，再把短暂的裂隙前摇插到它前面，命中时同时切开目标。
-        addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.NONE));
+        addToTop(new DamageAction(m, RolandWeaponPose.MOOK.hit(p, this.damage, this.damageTypeForTurn), AbstractGameAction.AttackEffect.NONE));
         if (m != null && !m.isDeadOrEscaped()) {
-            addToTop(new VFXAction(new MoAttackEffect(m), MoAttackEffect.IMPACT));
+            addToTop(new VFXAction(new MoAttackEffect(m, p.flipHorizontal),
+                    BattleAnimationTiming.duration(MoAttackEffect.IMPACT)));
         }
 
         // 如果满足条件，则触发附加效果

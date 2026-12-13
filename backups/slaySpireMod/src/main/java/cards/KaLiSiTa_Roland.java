@@ -6,7 +6,7 @@ import com.megacrit.cardcrawl.actions.animations.VFXAction;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
+import vfx.RolandWeaponPose;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
@@ -71,7 +71,7 @@ public class KaLiSiTa_Roland extends CustomCard implements ResourceBonus.Duranda
                 addToTop(new VFXAction(new KaLiSiTaEffect(m), 0.25f));
 
                 // 执行伤害动作
-                addToTop(new DamageAction(m, new DamageInfo(p, this.damage, this.damageTypeForTurn)));
+                addToTop(new DamageAction(m, RolandWeaponPose.CRYSTAL.hit(p, this.damage, this.damageTypeForTurn)));
             } else {
                 break;
             }

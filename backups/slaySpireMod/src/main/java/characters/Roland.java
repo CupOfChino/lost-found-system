@@ -4,6 +4,10 @@ import basemod.abstracts.CustomPlayer;
 import com.badlogic.gdx.Gdx;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import vfx.BattlePortraitMotion;
+import vfx.CounterAttackEffect;
+import vfx.RolandWeaponPose;
+import powers.DarkSlientCount;
+import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.rooms.AbstractRoom;
@@ -27,7 +31,7 @@ import roland.patches.ThmodClassEnum;
 import roland.patches.AbstractCardEnum;
 import java.util.ArrayList;
 
-public class Roland extends CustomPlayer {
+public class Roland extends CustomPlayer implements CounterAttackEffect.Animated {
     private static final int ENERGY_PER_TURN = 3;
     //以下图片依次作用为[篝火休息处的角色背影2，篝火休息处的角色背影1，角色死亡后倒下的图片，角色平常站立时的图片]
     private static final String Roland_SHOULDER_2 = "img/char_Roland/shoulder2.png";
@@ -50,14 +54,12 @@ public class Roland extends CustomPlayer {
     public static final Color SILVER = CardHelper.getColor(201, 201, 201);
 
 
-    private final BattlePortraitMotion portrait = new BattlePortraitMotion(2.85f, 5, 5,
+    private final BattlePortraitMotion portrait = new BattlePortraitMotion(2.85f, 5, 5, true,
             "img/char_Roland/Roland-hit.png", "img/char_Roland/Roland-mask-hit.png");
     private final Texture bareFace;
     private static Texture maskedFace;
-    private static final String[] SLASH_PATHS = {
-            "img/char_Roland/Roland-attack.png", "img/char_Roland/Roland-mask-attack.png"
-    };
-    private static final Texture[] slashPoses = new Texture[SLASH_PATHS.length];
+    private RolandWeaponPose attackPose = RolandWeaponPose.DURANDAL;
+    private boolean cardPlaysOwnAttack;
     private AbstractRoom maskedInRoom;
 
     public Roland(String name) {
@@ -92,11 +94,15 @@ public class Roland extends CustomPlayer {
         return img == bareFace || (maskedFace != null && img == maskedFace);
     }
 
+    public boolean hasFuriosoInHand() {
+        return hand.findCardById(cards.Furious_Roland.ID) != null;
+    }
+
     @Override
     public void renderPlayerImage(SpriteBatch sb) {
         AbstractRoom room = AbstractDungeon.currMapNode == null ? null : AbstractDungeon.getCurrRoom();
         boolean fighting = room != null && room.phase == AbstractRoom.RoomPhase.COMBAT && !room.isBattleOver;
-        boolean inHand = fighting && hand.findCardById(cards.Furious_Roland.ID) != null;
+        boolean inHand = fighting && hasFuriosoInHand();
         if (inHand) maskedInRoom = room;
         boolean masked = hasRelic(DarkMask_relics.ID) || (fighting && maskedInRoom == room);
         if (usesStandingPortrait()) {
@@ -106,15 +112,10 @@ public class Roland extends CustomPlayer {
 
         boolean ready = inHand && !AbstractDungeon.isScreenUp;
         vfx.AbilityAuras.revengeSmoke(sb, this);
-        if (ready) vfx.CombatCueRenderer.aura(sb, this, false);
+        // 背层在 EchoView.render 中先于所有残像绘制。
         if (usesStandingPortrait()) {
             int skin = masked ? 1 : 0;
-            Texture slash = null;
-            if (fighting && portrait.isAttacking() && !(cardInUse instanceof cards.Furious_Roland)) {
-                if (slashPoses[skin] == null) slashPoses[skin] = ImageMaster.loadImage(SLASH_PATHS[skin]);
-                slash = slashPoses[skin];
-            }
-            portrait.render(sb, this, skin, slash, 32);
+            portrait.renderWeapon(sb, this, skin, fighting && portrait.isAttacking() ? attackPose : null);
         } else {
             super.renderPlayerImage(sb);
         }
@@ -123,9 +124,36 @@ public class Roland extends CustomPlayer {
 
 
     @Override
+    public void useCounterAttackAnimation() {
+        if (usesStandingPortrait()) {
+            attackPose = RolandWeaponPose.DURANDAL;
+            portrait.startCounterAttack();
+        }
+        else super.useFastAttackAnimation();
+    }
+
+    @Override
+    public void useCard(AbstractCard card, AbstractMonster target, int energyOnUse) {
+        // 引擎在写入 cardInUse 前会先调用通用挥击。九页按命中播，Furioso 自带整套演出。
+        boolean previous = cardPlaysOwnAttack;
+        cardPlaysOwnAttack = DarkSlientCount.isWorkshopPage(card.cardID) || card instanceof cards.Furious_Roland;
+        try {
+            super.useCard(card, target, energyOnUse);
+        } finally {
+            cardPlaysOwnAttack = previous;
+        }
+    }
+
+    public void playWeaponAttack(RolandWeaponPose pose) {
+        if (!usesStandingPortrait() || isDead || isDying) return;
+        attackPose = pose;
+        portrait.startAttack();
+    }
+
+    @Override
     public void useFastAttackAnimation() {
         if (usesStandingPortrait()) {
-            portrait.startAttack();
+            if (!cardPlaysOwnAttack) playWeaponAttack(RolandWeaponPose.DURANDAL);
         } else {
             super.useFastAttackAnimation();
         }

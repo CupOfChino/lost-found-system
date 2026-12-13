@@ -60,35 +60,18 @@ public class Durandal extends AbstractPower {
         updateDescription();
     }
 
+    public int conversion() {
+        if (amount <= 0) return 0;
+        if (owner.hasPower("roland:Durandal_Restrictions_lifted") && amount >= 20)
+            return amount < 40 ? amount / 2 : amount;
+        return Math.min(5, Math.max(1, amount / 4));
+    }
+
     @Override
     public void atStartOfTurn() {
         flash();
-
-        boolean hasRestrictionLifted = owner.hasPower("roland:Durandal_Restrictions_lifted");
-        boolean hasMostPainfulMemory = AbstractDungeon.player.hasPower(MostPainfulMemory.POWER_ID);
-
-        int strengthGain;
-        if (hasRestrictionLifted) {
-            if (this.amount >= 20 && this.amount < 40) {
-                strengthGain = this.amount / 2;
-            } else if (this.amount >= 40) {
-                strengthGain = this.amount;
-            } else if (this.amount >= 1 && this.amount <= 4) {
-                strengthGain = 1;
-            } else {
-                strengthGain = this.amount / 4;
-            }
-        } else {
-            // 原始逻辑
-            if (this.amount >= 20) {
-                strengthGain = 5;
-            } else if (this.amount >= 1 && this.amount <= 4) {
-                strengthGain = 1;
-            } else {
-                strengthGain = this.amount / 4;
-            }
-        }
-
+        boolean hasMostPainfulMemory = owner.hasPower(MostPainfulMemory.POWER_ID);
+        int strengthGain = conversion();
         addToBot(new ApplyPowerAction(owner, owner, new StrengthPower(owner, strengthGain), strengthGain));
         addToBot(new ApplyPowerAction(owner, owner, new LoseStrengthPower(owner, strengthGain), strengthGain));
 
@@ -112,37 +95,6 @@ public class Durandal extends AbstractPower {
 
     @Override
     public void updateDescription() {
-        boolean hasRestrictionLifted = owner.hasPower("roland:Durandal_Restrictions_lifted");
-        int desc_amount = 0;
-        if (hasRestrictionLifted) {
-            if (this.amount >= 20 && this.amount < 40) {
-                desc_amount = this.amount / 2;
-                this.description = DESCRIPTIONS[2];
-            } else if (this.amount >= 40) {
-                desc_amount = this.amount;
-                this.description = DESCRIPTIONS[3];
-            } else if (this.amount >= 1 && this.amount <= 4) {
-                desc_amount = 1;
-                this.description = DESCRIPTIONS[0];
-            } else {
-                desc_amount = this.amount / 4;
-                this.description = DESCRIPTIONS[0];
-            }
-            this.description = this.description + desc_amount + DESCRIPTIONS[4];
-        } else {
-            if (this.amount >= 20) {
-                desc_amount = 5;
-            } else if (this.amount >= 1 && this.amount <= 4) {
-                desc_amount = 1;
-            } else if (this.amount > 4 && this.amount < 20) {
-                desc_amount = this.amount / 4;
-            } else {
-                desc_amount = this.amount / 4;
-            }
-            this.description = DESCRIPTIONS[0]+ desc_amount + DESCRIPTIONS[1];
-        }
+        description = DESCRIPTIONS[0] + conversion() + DESCRIPTIONS[1];
     }
-
-
 }
-

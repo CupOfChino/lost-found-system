@@ -19,6 +19,9 @@ public class ShaoScenceMusicAction extends AbstractGameAction {
 
     @Override
     public void update() {
+        // 旧入口暂时直接结束，不切换音乐、环境声和战斗背景。
+        isDone = true;
+        /*
         if (!started && !MusicManager.isMusicAndBackgroundChanged()) {
             // 切换音乐
             CardCrawlGame.music.silenceBGM();
@@ -35,6 +38,7 @@ public class ShaoScenceMusicAction extends AbstractGameAction {
             started = true;
         }
         tickDuration();
+        */
     }
 
 }

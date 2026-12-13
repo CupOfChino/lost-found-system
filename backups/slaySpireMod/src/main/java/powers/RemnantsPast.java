@@ -27,24 +27,6 @@ public class RemnantsPast extends AbstractPower {
 
     public final vfx.MemoryMist mist = new vfx.MemoryMist();
 
-    // 定义一个静态集合来存储所有带有 roland:记忆 标签的卡牌 ID
-    private static final Set<String> MEMORY_CARDS = new HashSet<>();
-
-    static {
-
-        MEMORY_CARDS.add("MemoryWithHer_Roland");
-        MEMORY_CARDS.add("LookBackDarkSlient_Roland");
-        MEMORY_CARDS.add("MemoryOfPianist_Roland");
-        MEMORY_CARDS.add("MemoryFinen_Roland");
-        MEMORY_CARDS.add("MemoryZwei_Roland");
-        MEMORY_CARDS.add("MemorySun_Roland");
-        MEMORY_CARDS.add("MemoryShao_Roland");
-        MEMORY_CARDS.add("MemoryDeath_Roland");
-        MEMORY_CARDS.add("MemoryOlivier_Roland");
-        MEMORY_CARDS.add("MemoryPurple_Roland");
-        MEMORY_CARDS.add("MemoryBlue_Roland");
-    }
-
     public RemnantsPast(AbstractCreature owner, int amount) {
         this.name = NAME;
         this.ID = POWER_ID;
@@ -63,15 +45,8 @@ public class RemnantsPast extends AbstractPower {
     @Override
     public void onAfterUseCard(AbstractCard card, UseCardAction action) {
         if (owner == AbstractDungeon.player && card.type == AbstractCard.CardType.SKILL) mist.part();
-        if (isMemoryCard(card)) {
-            flash();  // 视觉反馈
-            addToBot(new DrawCardAction(owner, this.amount));  // 抽牌
-        }
     }
 
-    private static boolean isMemoryCard(AbstractCard card) {
-        return MEMORY_CARDS.contains(card.cardID);
-    }
     @Override
     public void updateDescription() {
         this.description = DESCRIPTIONS[0] + amount + DESCRIPTIONS[1];

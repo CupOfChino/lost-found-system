@@ -27,8 +27,8 @@
 
   "Mo_Roland": {
     "NAME": "墨工坊",
-    "DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害。 NL 若本回合上一张牌是技能牌，抽1张牌并恢复 [E] 。 NL 消耗2层 roland:杜兰达尔 额外抽1张牌。",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 造成 !D! 点伤害。 NL 若本回合上一张牌是技能牌，抽1张牌并恢复 [E] [E] 。 NL 消耗2层 roland:杜兰达尔 额外抽1张牌。"
+    "DESCRIPTION": "roland:漆黑噤默书页 NL 造成 !D! 点伤害。 NL 若上一张牌 NL 打出的是技能牌， NL 抽1张牌并获得 [E] 。 NL 花费2层 roland:杜兰达尔 抽1张。",
+    "UPGRADE_DESCRIPTION": "roland:漆黑噤默书页 NL 造成 !D! 点伤害。 NL 若上一张牌 NL 打出的是技能牌， NL 抽1张牌并获得 [E] [E] 。 NL 花费2层 roland:杜兰达尔 抽1张。"
   },
 
   "LangYa_Roland": {
@@ -51,8 +51,8 @@
 
   "LuoJi_Roland": {
     "NAME": "逻辑工作室",
-    "DESCRIPTION": " roland:漆黑噤默书页 NL 消耗2层 roland:杜兰达尔 ，先对所有敌人施加1层 易伤 。 NL 对所有敌人造成 !D! 点伤害 !M! 次。",
-    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 消耗2层 roland:杜兰达尔 ，先对所有敌人施加1层 易伤 。 NL 对所有敌人造成 !D! 点伤害 !M! 次。"
+    "DESCRIPTION": " roland:漆黑噤默书页 NL 消耗2层 roland:杜兰达尔 ， NL 先给全体1层 易伤 。 NL 对全体造成 !D! × !M! 伤害。",
+    "UPGRADE_DESCRIPTION": " roland:漆黑噤默书页 NL 消耗2层 roland:杜兰达尔 ， NL 先给全体1层 易伤 。 NL 对全体造成 !D! × !M! 伤害。"
   },
 
   "KaLiSiTa_Roland": {
@@ -68,13 +68,13 @@
   },
 
   "Furious_Roland": {
-    "NAME": "Furious",
+    "NAME": "Furioso",
     "DESCRIPTION": " 杀死所有的非首领敌人 NL 对首领敌人造成 !D! 点伤害 NL 对所有敌人施加 !M! 层 虚弱 易伤 NL 获得81层 roland:反击 NL 保留 消耗 "
   },
 
   "Rest_Roland": {
     "NAME": "稍事歇息",
-    "DESCRIPTION": " 获得 !B! 点格挡 !M! 层 再生 NL 消耗 "
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 获得 !M! 层 再生 。 NL 消耗 。"
   },
 
   "DarkSlientGloves_Roland": {
@@ -85,8 +85,7 @@
 
   "FinishWork_Roland": {
     "NAME": "收尾工作",
-    "DESCRIPTION": " 下一张攻击牌造成双倍伤害 ",
-    "UPGRADE_DESCRIPTION": " 抽一张牌，下一张攻击牌造成双倍伤害 "
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若打出这张牌后 NL 没有剩余能量， NL 伤害翻倍。"
   },
 
   "GlowBlade_Roland": {
@@ -103,18 +102,14 @@
 
   "MemoryWithHer_Roland": {
     "NAME": "回忆",
-    "DESCRIPTION": "roland:记忆 NL 恢复 [E] ，抽 !M! 张牌，获得 !M! 层 roland:回忆 。 NL 将一张 *追忆·漆黑噤默 加入手牌。 NL 消耗",
-    "UPGRADE_DESCRIPTION": "roland:记忆 NL 恢复 [E] [E] ，抽 !M! 张牌，获得 !M! 层 roland:回忆 。 NL 将一张 *追忆·漆黑噤默+ 加入手牌。 NL 消耗"
+    "DESCRIPTION": "获得 !M! 层 roland:回忆 。 NL 获得 [E] 。 NL 抽 !M! 张牌。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "获得 !M! 层 roland:回忆 。 NL 获得 [E] [E] 。 NL 抽 !M! 张牌。 NL 消耗 。"
   },
 
   "LookBackDarkSlient_Roland": {
     "NAME": "追忆·漆黑噤默",
-    "DESCRIPTION": " roland:记忆 NL 造成 !D! 点伤害 !M! 次 NL 获得 1点 roland:记忆计数 NL 使用后回到抽牌堆并使同名卡牌伤害次数提高 NL 保留 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 造成 !D! 点伤害 !M! 次 NL 获得 1点 roland:记忆计数 NL 使用后回到抽牌堆并使同名卡牌伤害次数提高 NL 保留 ",
-    "EXTENDED_DESCRIPTION": [
-      " NL 你已经累计使用了：",
-      " 次"
-    ]
+    "DESCRIPTION": "将随机 roland:漆黑噤默书页 NL 加入你的手牌。 NL 该书页本回合耗能为0。 NL 唤起 roland:残像 · roland:漆黑噤默 。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "从3张 roland:漆黑噤默书页 中 NL 选1张加入手牌。 NL 该书页本回合耗能为0。 NL 唤起 roland:残像 · roland:漆黑噤默 。 NL 消耗 。"
   },
 
   "HotAttack_Roland": {
@@ -131,20 +126,17 @@
 
   "YardToYard_Roland": {
     "NAME": "一码归一码",
-    "DESCRIPTION": " 获得 !B! 点 格挡 NL 抽1张牌，获得 !M! 点 roland:记忆计数 ",
-    "UPGRADE_DESCRIPTION": " 获得 !B! 点 格挡 NL 抽1张牌，获得 !M! 点 roland:记忆计数 "
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 抽1张牌。 NL 使一个 roland:残像 roland:重现 。 NL 消耗 。"
   },
 
   "ProcessingOfDelegations_Roland": {
     "NAME": "委托",
-    "DESCRIPTION": " 对目标施加 roland:委托目标 NL 造成 !D! 点伤害。 NL 这张牌斩杀带有 roland:委托目标 的敌人时，获得20金币。",
-    "UPGRADE_DESCRIPTION": " 对目标施加 roland:委托目标 NL 造成 !D! 点伤害。 NL 这张牌斩杀带有 roland:委托目标 的敌人时，获得20金币。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若这张牌杀死了敌人， NL 获得20金币。否则， NL 给予1层 roland:委托目标 。"
   },
 
   "MemoryOfPianist_Roland": {
     "NAME": "那一日。。。",
-    "DESCRIPTION": " roland:记忆 NL 获得4点 roland:记忆计数 并将 *怒火中烧 添加至手牌 NL 消耗8点 roland:记忆计数 跳过双方回合 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 获得4点 roland:记忆计数 并将 *怒火中烧 添加至手牌 NL 消耗8点 roland:记忆计数 跳过双方回合 NL 消耗 "
+    "DESCRIPTION": "唤起 roland:残像 NL roland:愤怒的奥兰多 。 NL 消耗 。"
   },
 
   "Unquenchable_Roland": {
@@ -160,15 +152,13 @@
   },
 
   "MemoryFinen_Roland": {
-    "NAME": "追忆·润事务所",
-    "DESCRIPTION": " roland:记忆 NL 获得 !B! 点 格挡 与2点 roland:记忆计数 NL 消耗 !M! 点 roland:记忆计数 将 *自强不息 添加到手牌 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 获得 !B! 点 格挡 与2点 roland:记忆计数 NL 消耗 !M! 点 roland:记忆计数 将 *自强不息 添加到手牌 "
+    "NAME": "追忆·芬恩",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 唤起 roland:残像 · roland:芬恩 。 NL 消耗 。"
   },
 
   "ToStrong_Roland": {
     "NAME": "自强不息",
-    "DESCRIPTION": " 获得 [E] [E] ，抽两张牌 NL 消耗 保留 ",
-    "UPGRADE_DESCRIPTION": " 获得 [E] [E] ，抽两张牌 NL 消耗 保留 "
+    "DESCRIPTION": "获得 [E] 。 NL 抽1张牌。 NL 消耗 。"
   },
 
   "Revenge_Roland": {
@@ -179,8 +169,7 @@
 
   "MemoryZwei_Roland": {
     "NAME": "追忆·Zwei协会",
-    "DESCRIPTION": " roland:记忆 NL 获得2点 roland:记忆计数 NL 每回合结束时获得 !M! 层 roland:反击 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 获得2点 roland:记忆计数 NL 每回合结束时获得 !M! 层 roland:反击 "
+    "DESCRIPTION": "获得 !M! 层 roland:反击 。 NL 唤起 roland:残像 · roland:Zwei协会 。"
   },
 
   "HundredSlaughtered_Roland": {
@@ -197,56 +186,48 @@
 
   "RemnantsPast_Roland": {
     "NAME": "旧日记忆",
-    "DESCRIPTION": " 使用 roland:记忆 卡牌时，抽取一张卡牌 ",
-    "UPGRADE_DESCRIPTION": " 使用 roland:记忆 卡牌时，抽取一张卡牌 "
+    "DESCRIPTION": "虚无 。 NL 你的 roland:残像 上限增加1。",
+    "UPGRADE_DESCRIPTION": "你的 roland:残像 上限增加1。"
   },
 
   "MemorySun_Roland": {
-    "NAME": "追忆·黎明事物所",
-    "DESCRIPTION": " roland:记忆 NL 获得2点 roland:记忆计数 NL 造成 !D! 点伤害 NL 对所有敌人施加 !M! 层 roland:烧伤 NL 消耗4点 roland:记忆计数 额外施加2层 虚弱 与 roland:烧伤 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 获得2点 roland:记忆计数 NL 造成 !D! 点伤害 NL 对所有敌人施加 !M! 层 roland:烧伤 NL 消耗4点 roland:记忆计数 额外施加2层 虚弱 与 roland:烧伤 "
+    "NAME": "追忆·黎明事务所",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 唤起 roland:残像 NL roland:黎明事务所 。"
   },
 
   "MemoryShao_Roland": {
     "NAME": "追忆·六协会",
-    "DESCRIPTION": "  roland:记忆 NL 所有敌人 roland:烧伤 层数变成2倍，对所有敌人施加 !M! 层 roland:烧伤  NL 消耗8点 roland:记忆计数 再次触发 roland:烧伤 翻倍 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": "  roland:记忆 NL 所有敌人 roland:烧伤 层数变成3倍，对所有敌人施加 !M! 层 roland:烧伤  NL 消耗8点 roland:记忆计数 再次触发 roland:烧伤 翻倍 NL 消耗 "
+    "DESCRIPTION": "给予所有敌人 NL !M! 层 roland:烧伤 。 NL 唤起 roland:残像 · roland:六协会 。"
   },
 
   "MemoryDeath_Roland": {
     "NAME": "追忆·し协会",
-    "DESCRIPTION": "  roland:记忆 NL 获得1点 roland:记忆计数 NL 有 4% 的概率造成444点伤害 NL 有1/4的概率造成44点伤害 NL 否则，造成4点伤害 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": "  roland:记忆 NL 获得1点 roland:记忆计数 NL 有 4% 的概率造成444点伤害 NL 有1/4的概率造成44点伤害 NL 否则，造成4点伤害 NL 使用后回到抽牌堆 "
+    "DESCRIPTION": "造成 !D! 点伤害 !M! 次。 NL 唤起 roland:残像 · roland:し协会 。"
   },
 
   "MemoryOlivier_Roland": {
     "NAME": "追忆·奥利维耶",
-    "DESCRIPTION": "  roland:记忆 NL 获得 !M! 点 roland:记忆计数 NL 抽 !M! 张牌 NL 将一张 *手足相残 添加到手牌 NL 消耗 ",
-    "UPGRADE_DESCRIPTION": "  roland:记忆 NL 获得 !M! 点 roland:记忆计数 NL 抽 !M! 张牌 NL 将一张 *手足相残+ 添加到手牌 NL 消耗 "
+    "DESCRIPTION": "抽 !M! 张牌。 NL 唤起 roland:残像 · roland:奥利维耶 。 NL 消耗 。"
   },
 
   "Cannibalism_Roland": {
     "NAME": "手足相残",
-    "DESCRIPTION": " 造成 !D! 点伤害 NL 丢弃所有手牌并获得 !M! 倍 的 roland:记忆计数 NL 消耗4点 roland:记忆计数 抽取 !M! 张牌 ",
-    "UPGRADE_DESCRIPTION": " 造成 !D! 点伤害 NL 丢弃所有手牌并获得 !M! 倍的 roland:记忆计数 NL 消耗6点 roland:记忆计数 抽取 !M! 张牌 "
+    "DESCRIPTION": "本回合，所有 roland:残像 的 NL 常驻效果触发两次。 NL 回合结束时，所有 NL roland:残像 roland:消散 。"
   },
 
   "MemoryPurple_Roland": {
     "NAME": "追忆·堇紫泪滴",
-    "DESCRIPTION": " roland:记忆 NL 造成 !D! 点伤害 NL 获得2点 roland:记忆计数 NL 受到 !M! 倍 roland:记忆计数 层数加成 NL 消耗4点 roland:记忆计数 获得 roland:记忆计数 层数的 格挡 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 造成 !D! 点伤害 NL 获得2点 roland:记忆计数 NL 受到 !M! 倍 roland:记忆计数 层数加成 NL 消耗4点 roland:记忆计数 获得 roland:记忆计数 层数的 格挡 "
+    "DESCRIPTION": "虚无 。 NL 造成 !D! 点伤害。 NL 唤起 roland:残像 · roland:堇紫泪滴 。"
   },
 
   "MemoryBlue_Roland": {
     "NAME": "追忆·苍蓝残响",
-    "DESCRIPTION": " roland:记忆 NL 获得2点 roland:记忆计数 NL 让目标失去2点 力量 NL 消耗 !M! 点 roland:记忆计数 抽两张牌 ",
-    "UPGRADE_DESCRIPTION": " roland:记忆 NL 获得2点 roland:记忆计数 NL 让目标失去2点 力量 NL 消耗 !M! 点 roland:记忆计数 抽两张牌 "
+    "DESCRIPTION": "让一名敌人在本回合内失去 !M! 点 力量 。 NL 唤起 roland:残像 · roland:苍蓝残响 。 NL 消耗 。"
   },
 
   "Transformation_Roland": {
     "NAME": "转化",
-    "DESCRIPTION": " 消耗 !M! 层 roland:记忆计数 ，获得 [E] ，抽1张牌 NL 否则，消耗 [E] ，获得 !M! 层 roland:记忆计数 ",
-    "UPGRADE_DESCRIPTION": " 消耗 !M! 层 roland:记忆计数 ，获得 [E] [E] ，抽1张牌 NL 否则，消耗 [E] ，获得 !M! 层 roland:记忆计数 "
+    "DESCRIPTION": "使一个 roland:残像 roland:消散 。 NL 获得10层 roland:杜兰达尔 。 NL 消耗 。"
   },
 
   "Indomitable_Roland": {
@@ -315,14 +296,12 @@
 
   "ArmorDS_Roland": {
     "NAME": "破甲弹",
-    "DESCRIPTION": " 造成 !D! 点伤害并清除目标所有 格挡 ",
-    "UPGRADE_DESCRIPTION": " 造成 !D! 点伤害并清除目标所有 格挡 "
+    "DESCRIPTION": "去除敌人的所有 格挡 。 NL 造成 !D! 点伤害。"
   },
 
   "Disappear_Roland": {
     "NAME": "隐于雾中",
-    "DESCRIPTION": " 获得 !M! 层 无实体 NL 所有敌人获得4点 力量 NL 对自己与敌人施加6层 roland:烟气 ",
-    "UPGRADE_DESCRIPTION": " 获得 !M! 层 无实体 NL 所有敌人获得4点 力量 NL 对自己与敌人施加6层 roland:烟气 "
+    "DESCRIPTION": "获得 !M! 层 无实体 NL 和4层 roland:烟气 。 NL 所有敌人获得4点 NL 力量 和6层 roland:烟气 。"
   },
 
   "WeaponsRecycle_Roland": {
@@ -375,14 +354,12 @@
 
   "DarkPower_Roland": {
     "NAME": "漆黑之束",
-    "DESCRIPTION": " 失去3点生命 NL 抽3张牌 ",
-    "UPGRADE_DESCRIPTION": " 失去3点生命 NL 抽3张牌 "
+    "DESCRIPTION": "失去3点生命。 NL 抽3张牌。 NL 给予一个 roland:残像 NL 1层 roland:漆黑之束 。 NL 消耗 。"
   },
 
   "WhitePower_Roland": {
     "NAME": "洁白之束",
-    "DESCRIPTION": " 恢复等同于当前 *漆黑噤默计数器 一半的 [E] NL 消耗 ",
-    "UPGRADE_DESCRIPTION": " 恢复等同于当前 *漆黑噤默计数器 一半的 [E] NL 消耗 "
+    "DESCRIPTION": "若 roland:漆黑噤默计数 满2， NL 罗兰获得计数一半的 NL 能量，向上取整。 NL 消耗 。"
   },
 
   "BESH_Roland": {
@@ -411,7 +388,34 @@
 
   "DecisiveBattle_Roland": {
     "NAME": "交战",
-    "DESCRIPTION": " 造成 !D! 点伤害 NL 获得6点 roland:记忆计数 NL 消耗一半的 roland:记忆计数 获取一半层数的 roland:杜兰达尔 ",
-    "UPGRADE_DESCRIPTION": " 造成 !D! 点伤害 NL 获得6点 roland:记忆计数 NL 消耗一半的 roland:记忆计数 获取等量层数的 roland:杜兰达尔 "
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 每个 roland:残像 对该敌人 NL 发动一次 roland:协同攻击 ， NL 基础伤害为 !M! 点。"
+  },
+  "Boundary_Roland": {
+    "NAME": "生死界限",
+    "DESCRIPTION": "造成4、44或444点伤害。 NL 本回合每打出一张牌， NL 造成44或444点伤害 NL 的几率各提高1%。 NL 消耗 。"
+  },
+  "Waltz_Roland": {
+    "NAME": "漆黑华尔兹",
+    "DESCRIPTION": "对所有敌人造成 NL !D! 点伤害。 NL 获得10层 roland:杜兰达尔 。 NL 发动 roland:纯白圆舞曲 。 NL 消耗 。"
+  },
+  "Pipe_Roland": {
+    "NAME": "烟管技艺",
+    "DESCRIPTION": "获得 [E] 。 NL 获得 !M! 层 roland:烟气 。"
+  },
+  "Trail_Roland": {
+    "NAME": "烟云轨迹",
+    "DESCRIPTION": "获得 !M! 层 roland:烟气 。 NL 获得等同于场上 NL roland:烟气 总层数的 格挡 。"
+  },
+  "HiddenBlade_Roland": {
+    "NAME": "隐蔽锋刃",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若你有至少3层 roland:烟气 ， NL 失去3层 roland:烟气 ， NL 获得6层 roland:杜兰达尔 。"
+  },
+  "SmokeJet_Roland": {
+    "NAME": "浓烟喷射",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 将敌人的 roland:烟气 翻倍。"
+  },
+  "DeepBreath_Roland": {
+    "NAME": "剧烈呼吸",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 若你有至少2层 roland:烟气 ， NL 失去2层 roland:烟气 ， NL 抽2张牌。"
   }
 }

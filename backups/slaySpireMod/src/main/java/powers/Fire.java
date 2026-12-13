@@ -73,7 +73,7 @@ public class Fire extends AbstractPower implements HealthBarRenderPower {
         this.description = DESCRIPTIONS[0] + tickDamage() + DESCRIPTIONS[1] + decay() + DESCRIPTIONS[2];
     }
 
-    private int tickDamage() {
+    public int tickDamage() {
         AbstractPower heart = owner.getPower(Burning_Heart.POWER_ID);
         return Math.max(0, amount - (heart == null ? 0 : heart.amount * 20));
     }

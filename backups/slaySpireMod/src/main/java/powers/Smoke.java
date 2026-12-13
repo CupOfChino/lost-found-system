@@ -18,6 +18,7 @@ import com.megacrit.cardcrawl.powers.StrengthPower;
 
 public class Smoke extends AbstractPower {
 
+    public static final int MAX_STACKS = 20;
     public static final String POWER_ID = "roland:Smoke";
     private static final PowerStrings powerStrings = CardCrawlGame.languagePack.getPowerStrings(POWER_ID);
     public static final String NAME = powerStrings.NAME;
@@ -29,7 +30,7 @@ public class Smoke extends AbstractPower {
         this.name = NAME;
         this.ID = POWER_ID;
         this.owner = owner;
-        this.amount = Math.min(amount, 20); // 确保初始层数不超过20
+        this.amount = Math.min(amount, MAX_STACKS);
         this.type = PowerType.BUFF;
 
         String path128 = "img/powers_Roland/Smoke128.png";
@@ -69,7 +70,7 @@ public class Smoke extends AbstractPower {
     @Override
     public void stackPower(int stackAmount) {
         super.stackPower(stackAmount);
-        this.amount = Math.min(this.amount, 20);
+        this.amount = Math.min(this.amount, MAX_STACKS);
         checkForStrengthPowers();
         checkDisappearPower();
     }

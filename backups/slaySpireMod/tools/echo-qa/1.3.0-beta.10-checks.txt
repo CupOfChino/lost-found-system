@@ -1,0 +1,209 @@
+GL at QA entry 1280
+CHECK 1 free page and four energy
+CHECK 2 automatic response
+CHECK 3 render restores title
+LINES LuoJi_Roland 4
+CHECK 4 joint 6 hits per target
+CHECK 5 single page count
+CHECK 6 cannot afford, keeps both bonds
+CHECK 7 normal support has no command bonus
+CHECK 8 last joint spends last energy
+CHECK 9 same name reprises
+CHECK 10 waltz pair
+CHECK 11 stable hover
+CHECK 12 preview executed
+CHECK 13 mark stacks after hit
+CHECK 14 per-hit mark
+CHECK 15 three smoke fixed six
+CHECK 16 trail includes its own smoke
+CHECK 17 breath spends smoke
+CHECK 18 finisher actual energy
+CHECK 19 capacity
+CHECK 20 all echoes commanded
+CHECK 21 double and dismiss
+CHECK 22 orlando outgoing
+CHECK 23 lethal prevention
+CHECK 24 exhaust add
+CHECK 25 rendered description updated
+CHECK 26 exhaust remove
+CHECK 27 native exhaust survives
+CHECK 28 all ten rendered and replaced
+CHECK 29 dawn block
+CHECK 30 burn target
+CHECK 31 shi damage
+CHECK 32 violet slash
+CHECK 33 pierce mark
+CHECK 34 base assist no order effect
+CHECK 35 all six hits give durandal
+CHECK 36 shared budget
+CHECK 37 predict ninth page
+CHECK 38 ninth page furioso
+CHECK 39 pinocchio flags
+CHECK 40 pinocchio cleanup
+CHECK 41 boundary 12 prior cards
+CHECK 42 finn energy on power
+CHECK 43 finn once
+CHECK 44 all burn
+CHECK 45 liu start
+CHECK 46 boundary in hand
+CHECK 47 permanent strength keeps durandal
+CHECK 48 orlando incoming intent doubles
+CHECK 49 orlando damage taken
+CHECK 50 orlando excludes thorns
+CHECK 51 death ward persists
+CHECK 52 cannot prevent twice
+CHECK 53 no partial smoke spend
+CHECK 54 double smoke
+CHECK 55 smoke cap
+CHECK 56 convert selected
+CHECK 57 reprise selected
+CHECK 58 same standing height as Roland
+CHECK 59 two full-size allies and distinct status bars
+CHECK 60 mirrored formation
+CHECK 61 seven Yujin poses replace generic Shi
+CHECK 62 all 61 action sprites loaded
+LINES Pipe_Roland 2
+CHECK 63 Pipe_Roland portrait
+LINES Trail_Roland 3
+CHECK 64 Trail_Roland portrait
+LINES HiddenBlade_Roland 4
+CHECK 65 HiddenBlade_Roland portrait
+LINES SmokeJet_Roland 2
+CHECK 66 SmokeJet_Roland portrait
+LINES DeepBreath_Roland 4
+CHECK 67 DeepBreath_Roland portrait
+LINES Boundary_Roland 5
+CHECK 68 Boundary_Roland portrait
+LINES Waltz_Roland 5
+CHECK 69 Waltz_Roland portrait
+GL after gallery 1280
+CHECK 70 Liu burns both enemies and summons 6
+CHECK 71 no scene or BGM change 6
+CHECK 72 Liu burns both enemies and summons 10
+CHECK 73 no scene or BGM change 10
+CHECK 74 Iron Lotus inactive including legacy action
+CHECK 75 no ink before Furioso or a shadow
+CHECK 76 Furioso uses first ink frame
+CHECK 77 109 frames at 30 fps, looped once on one texture
+CHECK 78 same ink texture and frame across actors
+CHECK 79 ink cache released between combats
+CHECK 80 smoke limited to 20
+CHECK 81 smoke 0 layers draws 0
+CHECK 82 smoke 1 layers draws 8
+CHECK 83 smoke 5 layers draws 15
+CHECK 84 smoke 10 layers draws 21
+CHECK 85 smoke 20 layers draws 27
+CHECK 86 every smoke curl follows the player sprite
+CHECK 87 foreground fog capped at 20 stacks
+CHECK 88 grey smoke removed with power
+CHECK 89 independent monster smoke 0
+CHECK 90 independent monster smoke 1
+CHECK 91 Argalia shares smoke even without echoes
+CHECK 92 no grey smoke after combat
+CHECK 93 release shared smoke texture on battle end
+CHECK 94 Dance displayed damage 7
+CHECK 95 Dance single hit on both 7
+CHECK 96 Dance reset and apply 4
+CHECK 97 Dance displayed damage 10
+CHECK 98 Dance single hit on both 10
+CHECK 99 Dance reset and apply 3
+GL before previews 1280
+CHECK 100 GL clean for Dance fast=false
+CHECK 101 Dance captures scene, returns 63
+CHECK 102 GL clean for Dance fast=true
+CHECK 103 Dance captures scene, returns 38
+CHECK 104 GL clean for Furioso fast=false
+CHECK 105 Furioso handoff 202
+CHECK 106 GL clean for Furioso fast=true
+CHECK 107 Furioso handoff 121
+CHECK 108 Dance holds full split for 18 frames at 60 fps, observed 18
+CHECK 109 Dance spans viewport from start through return
+CHECK 110 Dance closes by thickness to subpixel
+CHECK 111 Mook single card 150 percent
+CHECK 112 Mook in Furioso 150 percent
+PANEL @Bash 2 [易伤]
+PANEL Mo 6 [roland:漆黑噤默书页, [E], roland:杜兰达尔]
+PANEL @Shrug It Off 2 [格挡]
+PANEL Trail 3 [roland:烟气, 格挡]
+PANEL @Inflame 1 [力量]
+PANEL RemnantsPast 2 [虚无, roland:残像]
+PANEL BlueDance_Algaria 3 [roland:震颤]
+PANEL HiddenBlade 4 [roland:烟气, roland:杜兰达尔]
+PANEL MemoryFinen 3 [格挡, roland:残像, roland:芬恩, 消耗]
+PANEL MemoryZwei 2 [roland:反击, roland:残像, roland:zwei协会]
+PANEL MemorySun 3 [roland:残像, roland:黎明事务所]
+PANEL MemoryDeath 2 [roland:残像, roland:し协会]
+PANEL MemoryOlivier 3 [roland:残像, roland:奥利维耶, 消耗]
+PANEL MemoryShao 3 [roland:烧伤, roland:残像, roland:六协会]
+PANEL MemoryPurple 3 [虚无, roland:残像, roland:堇紫泪滴]
+PANEL MemoryBlue 4 [力量, roland:残像, roland:苍蓝残响, 消耗]
+PANEL LookBackDarkSlient 5 [roland:漆黑噤默书页, roland:残像, roland:漆黑噤默, 消耗]
+PANEL MemoryOfPianist 3 [roland:残像, roland:愤怒的奥兰多, 消耗]
+PANEL RemnantsPast 2 [虚无, roland:残像]
+PANEL MemoryWithHer 4 [roland:回忆, [E], 消耗]
+PANEL YardToYard 4 [格挡, roland:残像, roland:重现, 消耗]
+PANEL Cannibalism 4 [roland:残像, roland:消散]
+PANEL Transformation 3 [roland:残像, roland:消散, roland:杜兰达尔, 消耗]
+PANEL DecisiveBattle 4 [roland:残像, roland:协同攻击]
+PANEL ToStrong 3 [[E], 消耗]
+PANEL Boundary 5 [消耗]
+PANEL Waltz 5 [roland:杜兰达尔, roland:纯白圆舞曲, 消耗]
+PANEL DarkPower 5 [roland:残像, roland:漆黑之束, 消耗]
+PANEL WhitePower 4 [roland:漆黑噤默计数, 消耗]
+PANEL ProcessingOfDelegations 4 [roland:委托目标]
+PANEL FinishWork 4 []
+PANEL Rest 3 [格挡, 再生, 消耗]
+PANEL Pipe 2 [[E], roland:烟气]
+PANEL Trail 3 [roland:烟气, 格挡]
+PANEL HiddenBlade 4 [roland:烟气, roland:杜兰达尔]
+PANEL SmokeJet 2 [roland:烟气]
+PANEL DeepBreath 4 [格挡, roland:烟气]
+PANEL Disappear 4 [无实体, roland:烟气, 力量]
+PANEL ArmorDS 2 [格挡]
+PANEL Mo 6 [roland:漆黑噤默书页, [E], roland:杜兰达尔]
+PANEL MemoryFinen+ 3 [格挡, roland:残像, roland:芬恩, 消耗]
+PANEL MemoryZwei+ 2 [roland:反击, roland:残像, roland:zwei协会]
+PANEL MemorySun+ 3 [roland:残像, roland:黎明事务所]
+PANEL MemoryDeath+ 2 [roland:残像, roland:し协会]
+PANEL MemoryOlivier+ 3 [roland:残像, roland:奥利维耶, 消耗]
+PANEL MemoryShao+ 3 [roland:烧伤, roland:残像, roland:六协会]
+PANEL MemoryPurple+ 3 [虚无, roland:残像, roland:堇紫泪滴]
+PANEL MemoryBlue+ 4 [力量, roland:残像, roland:苍蓝残响, 消耗]
+PANEL LookBackDarkSlient+ 5 [roland:漆黑噤默书页, roland:残像, roland:漆黑噤默, 消耗]
+PANEL MemoryOfPianist+ 3 [roland:残像, roland:愤怒的奥兰多, 消耗]
+PANEL RemnantsPast+ 1 [roland:残像]
+PANEL MemoryWithHer+ 4 [roland:回忆, [E], 消耗]
+PANEL YardToYard+ 4 [格挡, roland:残像, roland:重现, 消耗]
+PANEL Cannibalism+ 4 [roland:残像, roland:消散]
+PANEL Transformation+ 3 [roland:残像, roland:消散, roland:杜兰达尔, 消耗]
+PANEL DecisiveBattle+ 4 [roland:残像, roland:协同攻击]
+PANEL ToStrong+ 3 [[E], 消耗]
+PANEL Boundary+ 5 [消耗]
+PANEL Waltz+ 5 [roland:杜兰达尔, roland:纯白圆舞曲, 消耗]
+PANEL DarkPower+ 5 [roland:残像, roland:漆黑之束, 消耗]
+PANEL WhitePower+ 4 [roland:漆黑噤默计数, 消耗]
+PANEL ProcessingOfDelegations+ 4 [roland:委托目标]
+PANEL FinishWork+ 4 []
+PANEL Rest+ 3 [格挡, 再生, 消耗]
+PANEL Pipe+ 2 [[E], roland:烟气]
+PANEL Trail+ 3 [roland:烟气, 格挡]
+PANEL HiddenBlade+ 4 [roland:烟气, roland:杜兰达尔]
+PANEL SmokeJet+ 2 [roland:烟气]
+PANEL DeepBreath+ 4 [格挡, roland:烟气]
+PANEL Disappear+ 4 [无实体, roland:烟气, 力量]
+PANEL ArmorDS+ 2 [格挡]
+PANEL Mo+ 6 [roland:漆黑噤默书页, [E], roland:杜兰达尔]
+CHECK 113 Mo_Roland inspection art
+CHECK 114 DeepBreath_Roland inspection art
+CHECK 115 RemnantsPast_Roland inspection art
+CHECK 116 popup restores projection between illustration, caption and cost
+CHECK 117 all ten Echo names and Echo tooltips before/after upgrade
+CHECK 118 Dance before/after upgrade
+CHECK 119 both ranks of 31 cards fit in five lines and Mook uses six intentional lines
+CHECK 120 native and custom keywords match text, Exhaust and Ethereal match flags
+CHECK 121 command base independent of modified attack
+CHECK 122 upgraded command base
+CHECK 123 small frame geometry
+CHECK 124 portrait texture shared by copies
+CHECK 125 aligned Roland plates registered for both sizes
+ECHO_QA_OK 125 1.8.0_144

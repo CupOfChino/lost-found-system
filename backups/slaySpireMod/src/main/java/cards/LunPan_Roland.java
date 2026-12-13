@@ -2,10 +2,10 @@ package cards;
 
 import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
-import com.megacrit.cardcrawl.actions.animations.VFXAction;
 import com.evacipated.cardcrawl.mod.stslib.actions.common.DamageCallbackAction;
 import com.megacrit.cardcrawl.actions.utility.ShakeScreenAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
+import vfx.RolandWeaponPose;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -17,7 +17,7 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import roland.patches.AbstractCardEnum;
 import powers.DarkSlientCount;
 import patches.WheelInterrupt;
-import vfx.LunPanEffect;
+import vfx.WorkshopImpactEffect;
 
 public class LunPan_Roland extends CustomCard implements ResourceBonus.DurandalPage {
     @Override
@@ -117,17 +117,17 @@ public class LunPan_Roland extends CustomCard implements ResourceBonus.DurandalP
         power.addPage(currentCardID);
 
         // 视觉特效
-        AbstractDungeon.actionManager.addToBottom(new VFXAction(new LunPanEffect(m), 0.25F));
-        AbstractDungeon.actionManager.addToBottom(
-                new ShakeScreenAction(0.25F, ScreenShake.ShakeDur.SHORT, ScreenShake.ShakeIntensity.MED));
+        if (m == null || m.isDeadOrEscaped()) return;
+        WorkshopImpactEffect slam = new WorkshopImpactEffect(m, WorkshopImpactEffect.Clip.WHEELS, p.flipHorizontal);
 
         int intentDamage = WheelInterrupt.attackDamage(m);
-        DamageInfo hit = new DamageInfo(p, damage, damageTypeForTurn);
+        DamageInfo hit = RolandWeaponPose.WHEELS.hit(p, damage, damageTypeForTurn, slam);
         addToBot(new DamageCallbackAction(m, hit, AbstractGameAction.AttackEffect.NONE, dealt -> {
             if (intentDamage >= 0 && dealt > intentDamage) {
                 WheelInterrupt.interrupt(m);
             }
         }));
+        addToBot(new ShakeScreenAction(0.25F, ScreenShake.ShakeDur.SHORT, ScreenShake.ShakeIntensity.MED));
     }
 
     @Override

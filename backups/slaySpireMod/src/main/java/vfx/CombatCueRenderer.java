@@ -337,6 +337,11 @@ public final class CombatCueRenderer {
     }
 
     public static void aura(SpriteBatch sb, AbstractPlayer player, boolean foreground) {
+        float h=310f*Settings.scale*1.85f;
+        if (roland.echo.EchoMist.draw(sb,player.drawX+player.animX,player.drawY+player.animY+5*Settings.scale,
+                h*800f/480f*CombatCueSettings.AURA_REACH,h,!player.flipHorizontal,foreground,
+                1f,CombatCueSettings.AURA)) return;
+        // 墨焰帧缺失时保留旧版程序烟雾。
         transform(player.hb.cX,player.hb.y,player.hb.height/300f,0);
         float t=time(), saved=sb.getPackedColor();
         if (!foreground) {

@@ -1,6 +1,6 @@
 import {assets, cards, cues, parameters, mookStages} from './model.mjs';
 import {render} from './draw.mjs';
-import {currentBeat,attackFrame} from './furioso.mjs';
+import {currentBeat,attackFrame,previewDuration} from './furioso.mjs';
 
 const $=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas');
@@ -16,8 +16,38 @@ const dirty=()=>values && Object.keys(parameters).some(k=>values[k]!==baseline[k
 
 function message(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
 function syncSave(){ $('save').disabled=busy||!dirty();$('reload').disabled=busy; }
+// 首次选择就绪演出时再读压缩帧。滑动时间轴时只解码当前目标，释放上一张位图。
+let inkFrames,inkPending=false,inkIndex=-1;
+async function readyFrame(index){
+  if(inkPending)return;
+  inkPending=true;
+  try{
+    if(!inkFrames){
+      const res=await fetch('/api/ready-mask');
+      if(!res.ok)throw new Error('找不到准备墨焰。');
+      const bytes=await res.arrayBuffer(),view=new DataView(bytes),frames=[];
+      let p=0;
+      while(p<bytes.byteLength){
+        const n=view.getUint32(p,true);p+=4;
+        if(!n || n>bytes.byteLength-p)throw new Error('准备墨焰帧长度错误。');
+        frames.push(new Uint8Array(bytes,p,n));p+=n;
+      }
+      if(frames.length!==cues.aura.frames)throw new Error('准备墨焰帧数不符。');
+      inkFrames=frames;
+    }
+    const bitmap=await createImageBitmap(new Blob([inkFrames[index]],{type:'image/png'}));
+    images.ink?.close();
+    images.ink=bitmap;inkIndex=index;
+  }catch(e){
+    if(key==='aura'){setPlaying(false);message(e.message,true);}
+    return;
+  }finally{inkPending=false;}
+  if(key==='aura')draw();
+}
 function draw(){
   if(!values)return;
+  $('capture').disabled=key==='aura'&&frame!==inkIndex;
+  if($('capture').disabled){readyFrame(frame);return;}
   render(canvas,images,key,choice[key],frame,cue().fps,values,$('background').value,storyboard,
     {unused:$('record').value==='unused',ready:$('resource').value==='ready'});
   $('timeline').value=frame;
@@ -26,7 +56,7 @@ function draw(){
   if(key==='furioso'){
     const seconds=frame/cue().fps,index=currentBeat(storyboard,seconds);
     $('beat').selectedIndex=index;
-    $('time').textContent+=' / '+storyboard.duration.toFixed(2)+' 秒 · 分镜 '+(index+1)+' / '+storyboard.beats.length;
+    $('time').textContent+=' / '+previewDuration(storyboard).toFixed(2)+' 秒 · '+(seconds>=storyboard.duration?'收刀余光':'分镜 '+(index+1)+' / '+storyboard.beats.length);
     const beat=storyboard.beats[index],attack=storyboard.attacks?.[beat.pose];
     if(attack){
       const end=storyboard.beats[index+1]?.time??storyboard.duration;
@@ -53,7 +83,7 @@ function setFrame(next){
 function tick(now){
   if(previousTime && playing && !document.hidden){
     steps+=(now-previousTime)/1000*cue().fps*Number($('speed').value);
-    if(steps>=1){const advance=Math.floor(steps);steps-=advance;frame=(frame+advance)%cue().frames;draw();}
+    if(steps>=1 && !(key==='aura' && inkPending)){const advance=Math.floor(steps);steps-=advance;frame=(frame+advance)%cue().frames;draw();}
   }
   previousTime=now;requestAnimationFrame(tick);
 }
@@ -87,9 +117,9 @@ function selectCue(id){
   $('fps').textContent=cue().fps+' 帧/秒';
   $('preview-note').textContent={
     death:'游戏原图集 · 第 0–71 帧 · 约 1.67 秒横斩命中。',
-    furioso:'琅琊突刺与轮盘下砸按游戏逐帧图集播放。预览以阿尔加利亚为受击目标，开场三枪命中其中心。',
+    furioso:'人物直接切位，刀光按分镜的命中点展开。编辑器以阿尔加利亚为靶，墨屑和高光以游戏内录像为准。',
     mook:'第 17 帧（0.34 秒）命中。用阿尔加利亚立绘作受击目标，连同身后的场景一起切片。游戏中按实际敌人的位置和大小取景。',
-    aura:'Furioso 在手时显示。使用模组原素材的画布预览，烟雾以游戏内渲染为准。'
+    aura:'Furioso 在手时显示。里恩的准备墨焰共 109 帧，背烟与脚前墨焰同步循环。'
   }[key]||'使用模组原素材的画布预览。粒子与混合效果以游戏内渲染为准。';
   const list=beats();
   $('control-title').textContent=list.length?'分镜':'参数';
@@ -175,7 +205,7 @@ async function start(){
     try{await sheet.decode();}catch{throw new Error('动作图集无法读取：'+file);}
     return sheet;
   }));
-  storyboard=board;cues.furioso.frames=Math.ceil(board.duration*cues.furioso.fps);
+  storyboard=board;cues.furioso.frames=Math.ceil(previewDuration(board)*cues.furioso.fps);
   revision=data.revision;values={...data.values};baseline={...values};
   const query=new URLSearchParams(location.search);
   selectCue(Object.hasOwn(cues,query.get('cue'))?query.get('cue'):'page');

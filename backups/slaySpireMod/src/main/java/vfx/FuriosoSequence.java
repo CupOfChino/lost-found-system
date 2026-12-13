@@ -18,29 +18,27 @@ import com.megacrit.cardcrawl.vfx.AbstractGameEffect;
 /** A blocking combat action. Only its own effect replaces the player's sprite. */
 public final class FuriosoSequence extends AbstractGameAction {
     private static final String ROOT = "img/effects_Roland/Furioso/";
-    private static Texture atlas;
+    private static Texture atlas, weaponInk;
     private static Texture[] attackSheets;
     private static Timeline timeline;
     private static final int HOME = -9;
     private static final class Timeline {
-        float duration, shotDuration, mookEndTime;
+        float duration, mookEndTime;
         int mookPose;
-        float[] shots;
         int edgePad;
         int[][] poses, outerPivots, edgeRects;
         float[][] reveals;
         Beat[] beats;
         String[] attackSheets;
         WeaponAttack[] attacks;
+        WorkshopImpactEffect.Clip[] impactClips;
     }
     private static final class WeaponAttack {
         int contactX;
         int[][] frames;
-        // 进度、朝前位移、向上位移、上扬角度，均以原姿势格的脚点为基准。
-        float[][] foot;
     }
     private static final class Beat {
-        float time, side, travel;
+        float time, side, strike, angle, curve;
         int pose;
         boolean mirror;
     }
@@ -48,6 +46,7 @@ public final class FuriosoSequence extends AbstractGameAction {
     private AbstractRoom room;
     private AbstractMonster focus;
     private MoAttackEffect mook;
+    private final FuriosoCuts cuts=new FuriosoCuts();
     private float clock, homeX, homeY, targetX, targetY, stride, scale, direction;
 
     public FuriosoSequence(AbstractPlayer actor) {
@@ -84,7 +83,8 @@ public final class FuriosoSequence extends AbstractGameAction {
             isDone = true;
             return;
         }
-        clock += Math.min(.10f, Gdx.graphics.getDeltaTime()) * (Settings.FAST_MODE ? 2f : 1f);
+        float speed = BattleAnimationTiming.playbackRate();
+        clock += Math.min(.10f, Gdx.graphics.getDeltaTime()) * speed;
         isDone = clock >= timeline.duration;
     }
 
@@ -97,6 +97,7 @@ public final class FuriosoSequence extends AbstractGameAction {
             timeline = new Gson().fromJson(Gdx.files.internal(ROOT + "timeline.json").readString("UTF-8"), Timeline.class);
         }
         if (atlas == null) atlas = ImageMaster.loadImage(ROOT + "poses.png");
+        if (weaponInk == null) weaponInk = ImageMaster.loadImage(ROOT + "weapon-ink.png");
         if (attackSheets == null) {
             Texture[] sheets = new Texture[timeline.attackSheets.length];
             for (int i = 0; i < sheets.length; i++) {
@@ -132,7 +133,7 @@ public final class FuriosoSequence extends AbstractGameAction {
         @Override public void render(SpriteBatch sb) {
             if (!isDone && AbstractDungeon.actionManager != null
                     && AbstractDungeon.actionManager.currentAction == FuriosoSequence.this && inCurrentCombat()) {
-                renderAt(sb, clock);
+                renderActorAt(sb, clock);
             }
         }
         @Override public void dispose() { }
@@ -157,25 +158,15 @@ public final class FuriosoSequence extends AbstractGameAction {
     private void pose(SpriteBatch sb, Beat beat, float x, float y, float progress) {
         int[] rect = timeline.poses[beat.pose];
         boolean flip = beat.mirror ^ (direction < 0f);
-        float facing = flip ? -1f : 1f;
-        float angle = 0f;
         WeaponAttack attack = timeline.attacks[beat.pose];
-        if (attack != null && progress >= 0f) {
-            float[][] keys = attack.foot;
-            int k = 0;
-            while (k + 2 < keys.length && progress > keys[k + 1][0]) k++;
-            float[] a = keys[k], b = keys[k + 1];
-            float u = MathUtils.clamp((progress - a[0]) / (b[0] - a[0]), 0f, 1f);
-            x += facing * scale * MathUtils.lerp(a[1], b[1], u);
-            y += scale * MathUtils.lerp(a[2], b[2], u);
-            angle = facing * MathUtils.lerp(a[3], b[3], u);
-        }
         int anchorX = flip ? rect[2] - rect[4] : rect[4];
         float left = x - anchorX * scale, bottom = y - rect[5] * scale;
         int[] pivot = timeline.outerPivots[beat.pose];
         float[] sweep = timeline.reveals[beat.pose];
-        boolean drawStroke = attack == null && beat.pose != timeline.mookPose && progress >= 0f;
-        if (attack != null && progress >= 0f) {
+        boolean sharedImpact = timeline.impactClips[beat.pose] != null;
+        // 开场三枪只在靶点画命中，跳过姿势图集配套的枪口笔触。
+        boolean drawStroke = beat.pose > 1 && !sharedImpact && attack == null && beat.pose != timeline.mookPose && progress >= 0f;
+        if (!sharedImpact && attack != null && progress >= 0f) {
             int frame = Math.min(attack.frames.length - 1, (int)(progress * attack.frames.length));
             int[] f = attack.frames[frame];
             // 帧坐标以未翻面的姿势左上角为原点，翻面时整块墨迹跟随脚点。
@@ -187,9 +178,14 @@ public final class FuriosoSequence extends AbstractGameAction {
             FuriosoStrokes.draw(sb, timeline.edgeRects[beat.pose], pivot, sweep, progress,
                     left, bottom, scale, flip, timeline.edgePad);
         }
-        sb.draw(atlas, left, bottom, anchorX * scale, rect[5] * scale,
-                rect[2] * scale, rect[3] * scale, 1f, 1f, angle,
+        sb.draw(atlas, left, bottom, rect[2]*scale, rect[3]*scale,
                 rect[0], rect[1], rect[2], rect[3], flip, false);
+        // 原画贴刃的墨迹和人物共用脚点及仰角；轮盘在接近触地时带出墨迹。
+        if (sharedImpact && progress >= 0f &&
+                (timeline.impactClips[beat.pose] != WorkshopImpactEffect.Clip.WHEELS || progress >= .35f)) {
+            sb.draw(weaponInk, left, bottom, rect[2]*scale, rect[3]*scale,
+                    rect[0], rect[1], rect[2], rect[3], flip, false);
+        }
         if (drawStroke) {
             FuriosoStrokes.draw(sb, rect, pivot, sweep, progress, left, bottom, scale, flip, 0);
         }
@@ -205,46 +201,53 @@ public final class FuriosoSequence extends AbstractGameAction {
         return (seconds - beats[first].time) / (end - beats[first].time);
     }
 
-    /** Sample the same timeline as combat after the first update has captured the stage. */
+    /** 预览与实战只走这一份分镜。每道余光拥有独立的起点和寿命。 */
     public void renderAt(SpriteBatch sb, float seconds) {
-        if (atlas == null || room == null || seconds < 0f || seconds >= timeline.duration) return;
-        Beat[] beats = timeline.beats;
-        int i = 0;
-        while (i + 1 < beats.length && seconds >= beats[i + 1].time) i++;
-        Beat beat = beats[i], previous = beats[Math.max(0, i - 1)];
-        float t = beat.travel == 0f ? 1f : MathUtils.clamp((seconds - beat.time) / beat.travel, 0f, 1f);
-        float eased = t * t * (3f - 2f * t);
-        float x = MathUtils.lerp(xAt(previous), xAt(beat), eased);
-        float y = MathUtils.lerp(yAt(previous), yAt(beat), eased);
-        Color color = sb.getColor();
-        float r = color.r, g = color.g, b = color.b, a = color.a;
+        if (room!=null && focus!=null && timeline!=null) renderActorAt(sb,seconds);
+    }
+
+    private void renderActorAt(SpriteBatch sb, float seconds) {
+        if (atlas==null || room==null || seconds<0f || seconds>=timeline.duration) return;
+        Beat[] beats=timeline.beats;
+        int i=0;
+        while (i+1<beats.length && seconds>=beats[i+1].time) i++;
+        Beat beat=beats[i];
+        float age=seconds-beat.time, x=xAt(beat), y=yAt(beat);
+        float end=i+1<beats.length?beats[i+1].time:timeline.duration;
+        float progress=timeline.attacks[beat.pose]==null?strokeProgress(beats,i,seconds):age/(end-beat.time);
+        float old=sb.getPackedColor();
         try {
-            if (t < 1f && Math.abs(xAt(beat) - xAt(previous)) > 50f * Settings.scale) {
-                for (int j = 2; j >= 1; j--) {
-                    float back = Math.max(0f, eased - j * .17f);
-                    sb.setColor(.50f, .52f, .57f, .22f / j);
-                    pose(sb, beat, MathUtils.lerp(xAt(previous), xAt(beat), back),
-                            MathUtils.lerp(yAt(previous), yAt(beat), back), -1f);
+            cuts.begin(sb,focus,scale,direction);
+            if (i>0) {
+                Beat prev=beats[i-1];
+                float dx=x-xAt(prev);
+                if (age<.085f && Math.abs(dx)>65*scale) {
+                    // 人物不插值。只有离开位置的淡墨和沿途的细线保留上一个方向。
+                    sb.setColor(.08f,.09f,.12f,.34f*(1-SlashInk.out(age/.085f)));
+                    pose(sb,prev,xAt(prev),yAt(prev),-1);
+                    cuts.blink(xAt(prev),yAt(prev),x,y,age);
                 }
             }
+            cuts.accent(i,seconds-beat.strike);
             sb.setColor(Color.WHITE);
-            float end = i + 1 < beats.length ? beats[i + 1].time : timeline.duration;
-            float progress = timeline.attacks[beat.pose] == null ? strokeProgress(beats, i, seconds)
-                    : (seconds - beat.time) / (end - beat.time);
-            pose(sb, beat, x, y, progress);
-            if (beat.pose == timeline.mookPose) {
-                // 相同拔刀姿势的连续位移共享进度。收刀切镜时立即还原战场。
-                mook.renderInFurioso(sb, focus, progress * timeline.mookEndTime);
-            }
-            for (float shot : timeline.shots) {
-                float age = seconds - shot;
-                if (age >= 0f && age < timeline.shotDuration) {
-                    LuoJiAttackEffect.drawImpact(sb, focus.hb.cX, focus.hb.cY, Settings.scale,
-                            Math.min(1f, age / .022f));
+            pose(sb,beat,x,y,progress);
+            if(beat.pose==timeline.mookPose) mook.renderInFurioso(sb,focus,progress*timeline.mookEndTime);
+            for(int j=Math.max(0,i-3);j<=i;j++) {
+                Beat hit=beats[j];
+                float elapsed=seconds-hit.strike;
+                if (elapsed<0f) continue;
+                WorkshopImpactEffect.Clip clip=timeline.impactClips[hit.pose];
+                if (clip!=null) {
+                    // 大招中的白光压到本拍内，常规单卡的播放速度和持续时间不变。
+                    float life=j==beats.length-1?.36f:hit.pose==6?.27f:.164f;
+                    float k=elapsed/life;
+                    if (k<1) clip.draw(sb,focus,xAt(hit)>focus.hb.cX,
+                            k*(hit.pose==6?.49f:.78f),(hit.pose==6||j==beats.length-1?1f:.41f)
+                                    *(1-SlashInk.ease((k-.42f)/.58f)));
                 }
+                if (j<3) cuts.shot(j,elapsed);
+                else cuts.hit(j,hit.pose,hit.angle,hit.curve,elapsed);
             }
-        } finally {
-            sb.setColor(r, g, b, a);
-        }
+        } finally { sb.setColor(old); }
     }
 }

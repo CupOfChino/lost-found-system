@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import vfx.BattlePortraitMotion;
+import vfx.CounterAttackEffect;
 import vfx.AbilityAuras;
 import vfx.CombatCueRenderer;
 import com.badlogic.gdx.graphics.Color;
@@ -26,7 +27,7 @@ import roland.patches.ThmodClassEnum;
 
 import java.util.ArrayList;
 
-public class Algaria extends CustomPlayer {
+public class Algaria extends CustomPlayer implements CounterAttackEffect.Animated {
     private static final int ENERGY_PER_TURN = 3;
     //以下图片依次作用为[篝火休息处的角色背影2，篝火休息处的角色背影1，角色死亡后倒下的图片，角色平常站立时的图片]
     private static final String Algaria_SHOULDER_2 = "img/char_Roland/Algaria/shoulder2.png";
@@ -51,7 +52,7 @@ public class Algaria extends CustomPlayer {
     // 待机图高 556，靴底为第 434 行，镰刃最低点为第 529 行（从 0 起）。
     private static final int FOOT = 556 - 435;
     private static final int SCYTHE_MARGIN = 556 - 530;
-    private final BattlePortraitMotion portrait = new BattlePortraitMotion(3.32f, FOOT, SCYTHE_MARGIN,
+    private final BattlePortraitMotion portrait = new BattlePortraitMotion(3.32f, FOOT, SCYTHE_MARGIN, false,
             "img/char_Roland/Algaria/Algaria-hit.png");
     private static final String SLASH_PATH = "img/char_Roland/Algaria/Algaria-attack.png";
     private static Texture slashPose;
@@ -118,6 +119,12 @@ public class Algaria extends CustomPlayer {
         }
         if (score) AbilityAuras.score(sb, this, bodyY, beat, true);
         AbilityAuras.dissonance(sb, this, beat, torsoX, torsoY);
+    }
+
+    @Override
+    public void useCounterAttackAnimation() {
+        if (usesStandingPortrait()) portrait.startCounterAttack();
+        else super.useFastAttackAnimation();
     }
 
     @Override

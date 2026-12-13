@@ -20,8 +20,8 @@ public class Rest_Roland extends CustomCard {
     public static final String ID = "Rest_Roland";
     public static final String IMG_PATH = "img/cards_Roland/Rest_Roland.png";
 
-    private static final int BLOCK_AMT = 9;
-    private static final int UPGRADE_PLUS_BLOCK = 5;
+    private static final int BLOCK_AMT = 7;
+    private static final int UPGRADE_PLUS_BLOCK = 3;
 
     private static final int UPGRADE_MAGIC_NUMBER = 1;
     private static final int BASE_MAGIC = 2;

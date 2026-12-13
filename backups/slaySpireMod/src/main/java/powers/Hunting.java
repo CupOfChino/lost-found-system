@@ -33,6 +33,7 @@ public class Hunting extends AbstractPower implements CloneablePowerInterface {
         this.ID = POWER_ID;
         this.owner = owner;
         this.type = PowerType.DEBUFF;
+        this.amount = 1;
 
         Texture normal128 = new Texture(IMG_PATH_128);
         Texture normal48 = new Texture(IMG_PATH_48);
@@ -45,20 +46,29 @@ public class Hunting extends AbstractPower implements CloneablePowerInterface {
 
     @Override
     public float atDamageReceive(float damage, DamageInfo.DamageType type) {
-        if (type == DamageInfo.DamageType.NORMAL) {
-            int increase = AbstractDungeon.cardRandomRng.random(3, 6);
-            return damage + increase;
+        return type == DamageInfo.DamageType.NORMAL ? damage + amount : damage;
+    }
+
+    @Override
+    public int onAttacked(DamageInfo info, int remaining) {
+        if (info.owner == AbstractDungeon.player && info.type == DamageInfo.DamageType.NORMAL && info.output > 0) {
+            flashWithoutSound();
+            roland.echo.Echoes.buff(new Durandal(info.owner, amount));
+            roland.echo.EchoView.mark(owner);
         }
-        return damage;
+        return remaining;
     }
 
     @Override
     public void updateDescription() {
-        this.description = DESCRIPTIONS[0];
+        this.description = DESCRIPTIONS[0] + amount + DESCRIPTIONS[1] + amount + DESCRIPTIONS[2];
     }
 
     @Override
     public AbstractPower makeCopy() {
-        return new Hunting(owner);
+        Hunting copy = new Hunting(owner);
+        copy.amount = amount;
+        copy.updateDescription();
+        return copy;
     }
 }

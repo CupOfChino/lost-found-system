@@ -220,30 +220,21 @@ function card(c,images,key,art,t,p,page){
   else {if(smoke)pageSmoke(c,t,p,true);if(page.unused)c.drawImage(images.counter,-168,-153,70,67);}
   c.restore();
 }
-function aura(c,images,t,p){
-  c.save();c.translate(480,420);c.scale(1,-1);
-  for(let i=0;i<34;i++){
-    const phase=frac(t*(.20+i%5*.015)+i*.618),side=i%2===0?-1:1;
-    cloud(c,side*p.auraReach*((48+i%9*26)*(1-.65*phase)+13*Math.sin(9*phase+i)),
-      -5+phase*(48+i%6*14)+12*Math.sin(i+phase*7),89+54*Math.sin(Math.PI*phase),52+59*phase,i+phase,
-      p.auraIntensity*(.16+.53*Math.sin(Math.PI*phase)));
-  }
-  for(const front of [false,true]){
-    if(front){c.save();c.scale(1,-1);c.drawImage(images.roland,-164,-314,329,320);c.restore();}
-    for(let i=0;i<(front?9:21);i++){
-      const side=i%2===0?-1:1,phase=frac(t*(front?.38:.24)+i*.618);
-      const reach=p.auraReach*(front?114+i%4*26:250+i%7*35),high=front?8+i%3*13:20+i%8*55;
-      let prev;
-      for(let j=0;j<=16;j++){
-        const v=j/16,u=.57*phase+.42*v,s=1-u,flutter=Math.sin(8*u+t*1.6+i)*Math.sin(Math.PI*u);
-        const point=[side*(12+s*s*reach),front?4+s*high+10*flutter:120+(high-120)*s+flutter*(12+i%3*8)];
-        if(prev) segment(c,...prev,...point,Math.max(.2,(front?6:8+i%5)*Math.sin(Math.PI*v)*s),
-          'rgba(8,6,13,'+clamp((front?.76:.47)*Math.sin(Math.PI*phase)*Math.sin(Math.PI*v)*p.auraIntensity)+')');
-        prev=point;
-      }
+function aura(c,images,p){
+  const h=310*1.85,w=h*800/480*p.auraReach;
+  const layer=srcY=>{
+    if(!w)return;
+    c.save();
+    c.translate(480,400);c.scale(-1,1);
+    for(let a=p.auraIntensity;a>0;a--){
+      c.globalAlpha=Math.min(1,a);
+      c.drawImage(images.ink,0,srcY,360,216,-426*w/800,-369*h/480,w,h);
     }
-  }
-  c.restore();
+    c.restore();
+  };
+  layer(0);
+  c.drawImage(images.roland,480-images.roland.width/2,400-images.roland.height+5);
+  layer(216);
 }
 function glove(c,images,t,p){
   c.drawImage(images.bareRoland,480-160,106,320,320);
@@ -279,7 +270,7 @@ export function render(canvas,images,key,art,frame,fps,p,bg,storyboard,page={unu
   else{c.fillStyle=bg==='light'?'#afb5b8':'#2a3036';c.fillRect(0,0,960,540);}
   const t=frame/fps;
   if(key==='page'||key==='staff')card(c,images,key,art,t,p,page);
-  else if(key==='aura')aura(c,images,t,p);
+  else if(key==='aura')aura(c,images,p);
   else if(key==='glove')glove(c,images,t,p);
   else if(key==='furioso')drawFurioso(c,images,storyboard,t);
   else if(key==='mook')drawMook(c,images,t);

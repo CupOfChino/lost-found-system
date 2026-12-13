@@ -1,63 +1,31 @@
 package cards;
 
-import basemod.abstracts.CustomCard;
-import com.megacrit.cardcrawl.actions.AbstractGameAction;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
-import com.megacrit.cardcrawl.actions.common.DamageAllEnemiesAction;
-import com.megacrit.cardcrawl.actions.common.DrawCardAction;
-import com.megacrit.cardcrawl.actions.common.LoseHPAction;
+import com.megacrit.cardcrawl.actions.common.*;
 import com.megacrit.cardcrawl.cards.AbstractCard;
-import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.core.AbstractCreature;
-import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
-import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import com.megacrit.cardcrawl.powers.AbstractPower;
-import com.megacrit.cardcrawl.powers.StrengthPower;
-import com.megacrit.cardcrawl.powers.VulnerablePower;
-import roland.patches.AbstractCardEnum;
-import patches.CardsTagsEnum;
-import powers.DarkSlientCount;
+import roland.echo.Echoes;
 
-public class DarkPower_Roland extends CustomCard {
-
-    private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings("DarkPower_Roland");
-    public static final String NAME = cardStrings.NAME;
-    public static final String DESCRIPTION = cardStrings.DESCRIPTION;
-    public static final String UPGRADE_DESCRIPTION = cardStrings.UPGRADE_DESCRIPTION;
+public class DarkPower_Roland extends EchoCard {
     public static final String ID = "DarkPower_Roland";
-    public static final String IMG_PATH = "img/cards_Roland/DarkPower_Roland.png";
-
-    public static final int BASE_MAGIC = 3;
 
     public DarkPower_Roland() {
-        super(ID, NAME, IMG_PATH, 1, DESCRIPTION, CardType.SKILL, AbstractCardEnum.Roland_COLOR, CardRarity.COMMON, CardTarget.SELF);
-        this.baseMagicNumber = BASE_MAGIC;
-        this.magicNumber = this.baseMagicNumber;
+        super(ID, 1, CardType.SKILL, CardRarity.COMMON, CardTarget.SELF);
+        exhaust = true;
     }
 
-    @Override
-    public AbstractCard makeCopy() {
-        return new DarkPower_Roland();
+    @Override public AbstractCard makeCopy() { return new DarkPower_Roland(); }
+
+    @Override public void upgrade() {
+        if (upgraded) return;
+        upgradeName();
+        upgradeBaseCost(0);
+        refreshText();
     }
 
-    @Override
-    public void upgrade() {
-        if (!this.upgraded) {
-            upgradeName();
-            upgradeBaseCost(0);
-            initializeDescription();
-        }
-    }
-
-    @Override
-    public void use(AbstractPlayer abstractPlayer, AbstractMonster abstractMonster) {
-        DamageInfo damageInfo = new DamageInfo(abstractPlayer, this.magicNumber, DamageInfo.DamageType.THORNS);
-
-        this.addToBot(new LoseHPAction(abstractPlayer, abstractPlayer, 3));
-
-        addToBot((AbstractGameAction)new DrawCardAction((AbstractCreature)abstractPlayer, 3));
+    @Override public void use(AbstractPlayer p, AbstractMonster m) {
+        addToBot(new LoseHPAction(p, p, 3));
+        addToBot(new DrawCardAction(p, 3));
+        Echoes.choose(Echoes.Order.BIND);
     }
 }

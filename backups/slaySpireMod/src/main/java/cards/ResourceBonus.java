@@ -6,7 +6,6 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import powers.Durandal;
 import powers.Durandal_Erupt;
-import powers.MemoryCount;
 
 /** 手牌提示和打牌结算共用的资源门槛。查询不会排入动作或改变层数。 */
 public interface ResourceBonus {
@@ -34,11 +33,4 @@ public interface ResourceBonus {
         }
     }
 
-    interface MemoryCard extends ResourceBonus {
-        @Override
-        default boolean resourceBonusReady(AbstractPlayer player) {
-            AbstractPower stacks = player.getPower(MemoryCount.POWER_ID);
-            return stacks != null && stacks.amount >= requiredStacks();
-        }
-    }
 }

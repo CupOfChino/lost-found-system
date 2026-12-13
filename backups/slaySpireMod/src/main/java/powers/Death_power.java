@@ -46,7 +46,7 @@ public class Death_power extends AbstractPower {
     }
 
     public void onUseCard(AbstractCard card, UseCardAction action) {
-        if (cards.MemoryDeath_Roland.ID.equals(card.cardID)) {
+        if (cards.Boundary_Roland.ID.equals(card.cardID)) {
             addToTop(new com.megacrit.cardcrawl.actions.common.ReducePowerAction(owner, owner, this, 1));
         }
     }

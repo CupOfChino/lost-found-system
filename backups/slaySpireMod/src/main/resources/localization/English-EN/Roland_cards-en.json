@@ -85,8 +85,7 @@
 
   "FinishWork_Roland": {
     "NAME": "Finisher",
-    "DESCRIPTION": " The next Attack you play deals double damage.",
-    "UPGRADE_DESCRIPTION": " Draw 1 card. NL The next Attack you play deals double damage. "
+    "DESCRIPTION": "Deal !D! damage. Double it if you have no energy left after playing this."
   },
 
   "GlowBlade_Roland": {
@@ -103,18 +102,14 @@
 
   "MemoryWithHer_Roland": {
     "NAME": "Recollection",
-    "DESCRIPTION": "roland:memory NL Gain [E] . Draw !M! card. Gain !M! roland:recollection. Add *Recollection *- *Black *Silence to your hand. NL Exhaust.",
-    "UPGRADE_DESCRIPTION": "roland:memory NL Gain [E] [E] . Draw !M! cards. Gain !M! roland:recollection. Add *Recollection *- *Black *Silence+ to your hand. NL Exhaust."
+    "DESCRIPTION": "Gain !M! Reminiscence. NL Gain [E] . Draw !M! card(s). NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "Gain !M! Reminiscence. NL Gain [E] [E] . Draw !M! card(s). NL Exhaust."
   },
 
   "LookBackDarkSlient_Roland": {
     "NAME": "Recollection - Black Silence",
-    "DESCRIPTION": " roland:memory NL Deal !D! damage !M! times. NL Gain 1 roland:memory_count. NL Return to your draw pile after use and increase the number of hits for cards with the same name. NL Retain. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Deal !D! damage !M! times. NL Gain 1 roland:memory_count. NL Return to your draw pile after use and increase the number of hits for cards with the same name. NL Retain. ",
-    "EXTENDED_DESCRIPTION": [
-      " NL You have used this card ",
-      " times. "
-    ]
+    "DESCRIPTION": "Add a random Black Silence page to your hand. It costs 0 this turn. NL Summon roland:echo — Black Silence. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "Choose 1 of 3 Black Silence pages to add to your hand. It costs 0 this turn. NL Summon roland:echo — Black Silence. NL Exhaust."
   },
 
   "HotAttack_Roland": {
@@ -131,20 +126,17 @@
 
   "YardToYard_Roland": {
     "NAME": "Yard To Yard",
-    "DESCRIPTION": " Gain !B! Block. NL Draw 1 cards. NL Gain !M! roland:memory_count. ",
-    "UPGRADE_DESCRIPTION": " Gain !B! Block. NL Draw 1 cards. NL Gain !M! roland:memory_count. "
+    "DESCRIPTION": "Gain !B! Block. Draw 1 card. NL Reprise an Echo of your choice. NL Exhaust."
   },
 
   "ProcessingOfDelegations_Roland": {
     "NAME": "Contract",
-    "DESCRIPTION": " Deal !D! damage. NL Apply roland:assigned_target to the enemy. NL If this card kills an enemy with roland:assigned_target, gain 20 gold.",
-    "UPGRADE_DESCRIPTION": " Deal !D! damage. NL Apply roland:assigned_target to the enemy. NL If this card kills an enemy with roland:assigned_target, gain 20 gold."
+    "DESCRIPTION": "Deal !D! damage. Apply 1 roland:assigned_target . NL If this kills, gain 20 Gold."
   },
 
   "MemoryOfPianist_Roland": {
     "NAME": "The Day...",
-    "DESCRIPTION": "roland:memory NL Gain 4 roland:memory_count and add *Rage *Unbound into your hand. NL Try to spend 8 roland:memory_count to skip both turns. NL Exhaust.",
-    "UPGRADE_DESCRIPTION": "roland:memory NL Gain 4 roland:memory_count and add *Rage *Unbound into your hand. NL Try to spend 8 roland:memory_count to skip both turns. NL Exhaust."
+    "DESCRIPTION": "Summon roland:echo — Orlando Furioso. NL Exhaust."
   },
 
   "Unquenchable_Roland": {
@@ -160,15 +152,13 @@
   },
 
   "MemoryFinen_Roland": {
-    "NAME": "Memory - Yun’s Office",
-    "DESCRIPTION": " roland:memory NL Gain !B! Block and 2 roland:memory_count NL Consume !M! roland:memory_count to add 1 *Perseverance into your hand NL Exhaust ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Gain !B! Block and 2 roland:memory_count NL Consume !M! roland:memory_count to add 1 *Perseverance into your hand. "
+    "NAME": "Memory - Finn",
+    "DESCRIPTION": "Gain !B! Block. NL Summon roland:echo — Finn. NL Exhaust."
   },
 
   "ToStrong_Roland": {
     "NAME": "Perseverance",
-    "DESCRIPTION": "Gain [E] [E] . NL Draw 2 cards. NL Exhaust Retain.",
-    "UPGRADE_DESCRIPTION": "Gain [E] [E] . NL Draw 2 cards. NL Exhaust Retain."
+    "DESCRIPTION": "Gain [E] . Draw 1 card. NL Exhaust."
   },
 
   "Revenge_Roland": {
@@ -179,8 +169,7 @@
 
   "MemoryZwei_Roland": {
     "NAME": "Memory - Zwei Association",
-    "DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count. NL Gain !M! roland:counterattack at the end of your turn. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count. NL Gain !M! roland:counterattack at the end of your turn. "
+    "DESCRIPTION": "Gain !M! Counter. NL Summon roland:echo — Zwei Association."
   },
 
   "HundredSlaughtered_Roland": {
@@ -197,56 +186,48 @@
 
   "RemnantsPast_Roland": {
     "NAME": "Fragments of the past",
-    "DESCRIPTION": "Whenever you play a roland:memory card, draw 1 card.",
-    "UPGRADE_DESCRIPTION": "Whenever you play a roland:memory card, draw 1 card."
+    "DESCRIPTION": "Ethereal. NL Gain 1 additional Echo slot.",
+    "UPGRADE_DESCRIPTION": "Gain 1 additional Echo slot."
   },
 
   "MemorySun_Roland": {
     "NAME": "Memory - Dawn Office",
-    "DESCRIPTION": " roland:memory NL Deal !D! damage. NL Apply !M! roland:burn to all enemies and gain 2 roland:memory_count NL Consume 4 roland:memory_count to apply 2 Weak and roland:burn. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Deal !D! damage. Apply !M! roland:burn to all enemies and gain 2 roland:memory_count NL Consume 4 roland:memory_count to apply 2 Weak and roland:burn. "
+    "DESCRIPTION": "Deal !D! damage. NL Summon roland:echo — Dawn Office."
   },
 
   "MemoryShao_Roland": {
     "NAME": "Memory - Liu Association",
-    "DESCRIPTION": " roland:memory NL All enemies roland:burn is doubled. NL Apply !M! roland:burn stacks to all enemies. NL Consume 8 roland:memory_count to double their roland:burn again. NL Exhaust. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL All enemies roland:burn is treble. NL Apply !M! roland:burn stacks to all enemies. NL Consume 8 roland:memory_count to treble their roland:burn again. NL Exhaust. "
+    "DESCRIPTION": "Apply !M! Burn to ALL enemies. NL Summon roland:echo — Liu Association."
   },
 
   "MemoryDeath_Roland": {
     "NAME": "Memory - Shi Association",
-    "DESCRIPTION": " roland:memory NL Gain 1 roland:memory_count NL Deal 444 damage with a 4% chance. NL Deal 44 damage with a 25% chance. NL Otherwise, deal 4 damage. NL Exhaust. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Gain 1 roland:memory_count NL Deal 444 damage with a 4% chance. NL Deal 44 damage with a 25% chance. NL Otherwise, deal 4 damage. NL Shuffle into your draw pile after playing."
+    "DESCRIPTION": "Deal !D! damage !M! times. NL Summon roland:echo — Shi Association."
   },
 
   "MemoryOlivier_Roland": {
     "NAME": "Memory - Olivier",
-    "DESCRIPTION": "roland:memory NL Gain !M! roland:memory_count NL Add a *Double-edged *Rencounter into your hand. NL Draw !M! cards. NL Exhaust. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Gain !M! roland:memory_count NL Add a *Double-edged *Rencounter into your hand. NL Draw !M! cards. NL Exhaust. "
+    "DESCRIPTION": "Draw !M! card(s). NL Summon roland:echo — Olivier. NL Exhaust."
   },
 
   "Cannibalism_Roland": {
     "NAME": "Double-edged Rencounter",
-    "DESCRIPTION": " Deal !D! damage. NL Discard all cards in your hand. Gain roland:memory_count equal to !M! times the number of cards discarded NL Try to spend 4 roland:memory_count to draw 3 cards. ",
-    "UPGRADE_DESCRIPTION": " Deal !D! damage. NL Discard all cards in your hand. Gain roland:memory_count equal to !M! times the number of cards discarded NL Try to spend 4 roland:memory_count to draw 3 cards. "
+    "DESCRIPTION": "Double all passive Echo effects this turn. At the end of your turn, dismiss all Echoes."
   },
 
   "MemoryPurple_Roland": {
     "NAME": "Memory - The Purple Tear",
-    "DESCRIPTION": " roland:memory NL Deal !D! damage and gain 2 roland:memory_count NL Take !M! x damage based on your current roland:memory_count. NL Spend 4 roland:memory_count to gain Block equal to your roland:memory_count. ",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Deal !D! damage and gain 2 roland:memory_count NL Take !M! x damage based on your current roland:memory_count. NL Spend 4 roland:memory_count to gain Block equal to your roland:memory_count. "
+    "DESCRIPTION": "Ethereal. NL Deal !D! damage. NL Summon roland:echo — The Purple Tear."
   },
 
   "MemoryBlue_Roland": {
     "NAME": "Memory - The Blue Reverberation",
-    "DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count make the enemy lose 2 Strength. NL Spend !M! roland:memory_count to draw 2 cards.",
-    "UPGRADE_DESCRIPTION": " roland:memory NL Gain 2 roland:memory_count make the enemy lose 2 Strength. NL Spend !M! roland:memory_count to draw 2 cards."
+    "DESCRIPTION": "Target loses !M! Strength this turn. NL Summon roland:echo — The Blue Reverberation. NL Exhaust."
   },
 
   "Transformation_Roland": {
     "NAME": "Transformation",
-    "DESCRIPTION": "If you have !M! stacks of roland:memory_count , consume !M! stacks to gain [E] and draw 1 card. NL Otherwise, consume [E] to gain !M! stacks of roland:memory_count ",
-    "UPGRADE_DESCRIPTION": "If you have !M! stacks of roland:memory_count , consume !M! stacks to gain [E] [E] and draw 1 card. NL Otherwise, consume [E] to gain !M! stacks of roland:memory_count "
+    "DESCRIPTION": "Dismiss an Echo to gain 10 Durandal. NL Exhaust."
   },
 
   "Indomitable_Roland": {
@@ -315,14 +296,12 @@
 
   "ArmorDS_Roland": {
     "NAME": "Armor Piercer",
-    "DESCRIPTION": "Deal !D! damage. NL Remove all Block from the enemy.",
-    "UPGRADE_DESCRIPTION": "Deal !D! damage. NL Remove all Block from the enemy."
+    "DESCRIPTION": "Remove ALL Block from the target. NL Deal !D! damage."
   },
 
   "Disappear_Roland": {
     "NAME": "Vanish in the Fog",
-    "DESCRIPTION": "Gain !M! Intangible. NL All enemies gain 4 Strength. NL Apply 6 roland:smoke to everyone.",
-    "UPGRADE_DESCRIPTION": "Gain !M! Intangible. NL All enemies gain 4 Strength. NL Apply 6 roland:smoke to everyone."
+    "DESCRIPTION": "Gain !M! Intangible and 4 Smoke. NL ALL enemies gain 4 Strength and 6 Smoke."
   },
 
   "WeaponsRecycle_Roland": {
@@ -375,14 +354,12 @@
 
   "DarkPower_Roland": {
     "NAME": "Dark Bond",
-    "DESCRIPTION": " Lose 3 hp. NL Draw 3 cards ",
-    "UPGRADE_DESCRIPTION": " Lose 3 hp. NL Draw 3 cards "
+    "DESCRIPTION": "Lose 3 HP. Draw 3 cards. NL Grant Black Bond to an Echo. NL Exhaust."
   },
 
   "WhitePower_Roland": {
     "NAME": "Ashen Bond",
-    "DESCRIPTION": " Restore [E] equal to to half of your current BlackSilenceCounter. NL Exhaust. ",
-    "UPGRADE_DESCRIPTION": " Restore [E] equal to to half of your current BlackSilenceCounter. NL Exhaust. "
+    "DESCRIPTION": "If at least 2 pages are recorded, Roland gains half the count in Energy, rounded up. NL Exhaust."
   },
 
   "BESH_Roland": {
@@ -411,7 +388,34 @@
 
   "DecisiveBattle_Roland": {
     "NAME": "Decisive Battle",
-    "DESCRIPTION": "Deal !D! damage NL Gain 6 roland:memory_count NL Consume half of roland:memory_count to gain half as many stacks of roland:durandal.",
-    "UPGRADE_DESCRIPTION": "Deal !D! damage NL Gain 6 roland:memory_count NL Consume half of roland:memory_count to gain an equal number of stacks of roland:durandal."
+    "DESCRIPTION": "Deal !D! damage. NL Each Echo performs a coordinated attack for !D! damage."
+  },
+  "Boundary_Roland": {
+    "NAME": "Boundary of Death",
+    "DESCRIPTION": "Deal !D! , 44 or 444 damage. Each prior card this turn adds 1% to each higher tier. NL Exhaust."
+  },
+  "Waltz_Roland": {
+    "NAME": "Black Waltz",
+    "DESCRIPTION": "Deal !D! damage to ALL enemies. Gain 10 Durandal. NL Angelica joins with White Waltz. NL Exhaust."
+  },
+  "Pipe_Roland": {
+    "NAME": "Smoking Pipe",
+    "DESCRIPTION": "Gain [E] . NL Gain !M! Smoke."
+  },
+  "Trail_Roland": {
+    "NAME": "Trace of Fumes",
+    "DESCRIPTION": "Gain !M! Smoke. NL Gain Block equal to the total Smoke in combat."
+  },
+  "HiddenBlade_Roland": {
+    "NAME": "Hidden Blade",
+    "DESCRIPTION": "Deal !D! damage. NL Spend 3 Smoke to gain 6 Durandal."
+  },
+  "SmokeJet_Roland": {
+    "NAME": "Smoke Blast",
+    "DESCRIPTION": "Deal !D! damage. NL Double the target’s Smoke."
+  },
+  "DeepBreath_Roland": {
+    "NAME": "Deep Drag",
+    "DESCRIPTION": "Gain !B! Block. NL Spend 2 Smoke to draw 2 cards."
   }
 }

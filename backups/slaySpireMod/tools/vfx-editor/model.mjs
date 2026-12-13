@@ -13,7 +13,7 @@ export const parameters = {
 export const cues = {
   page: { name: '书页双剑与资源黑气', actor: '罗兰', fps: 60, frames: 240, image: 'durandal', params: ['pageSmokeIntensity','pageSmokeReach','cardFaceCoverage'] },
   staff: { name: '心灵震颤', actor: '阿尔加利亚', fps: 60, frames: 360, image: 'largo', params: ['staffIntensity','staffSpeed','cardFaceCoverage'] },
-  aura: { name: 'Furioso 就绪', actor: '罗兰', fps: 60, frames: 240, image: 'roland', params: ['auraIntensity','auraReach'] },
+  aura: { name: 'Furioso 就绪', actor: '罗兰', fps: 30, frames: 109, image: 'roland', params: ['auraIntensity','auraReach'] },
   glove: { name: '手套第三次攻击', actor: '罗兰', fps: 60, frames: 44, image: 'gloves', params: ['gloveReach'] },
   death: { name: '生死界限', actor: '444 伤害', fps: 20, frames: 72, image: 'deathIcon', params: ['deathWidth'] },
   furioso: { name: 'Furioso 连击', actor: '罗兰', fps: 120, frames: 1, image: 'furiosoCard', params: [] },
@@ -36,6 +36,9 @@ export const assets = {
   furiosoCard: 'cards_Roland/Furious_Roland_p.png', furiosoPoses: 'effects_Roland/Furioso/poses.png',
   furiosoOuter: 'effects_Roland/Furioso/outer.png', workshopShot: 'effects_Roland/LuoJi_attack.png',
   furiosoEdge: 'effects_Roland/Furioso/outer-edge.png',
+  weaponInk: 'effects_Roland/Furioso/weapon-ink.png',
+  RISING: 'effects_Roland/WeaponStrikes/RISING.png', FALLING: 'effects_Roland/WeaponStrikes/FALLING.png',
+  WHEELS: 'effects_Roland/WeaponStrikes/WHEELS.png',
   scene: 'scence/Scence2_Roland.png',
   death0: 'effects_Roland/DeathLimit/death-limit-0.png',
   death1: 'effects_Roland/DeathLimit/death-limit-1.png',
